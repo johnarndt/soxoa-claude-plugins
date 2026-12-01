@@ -1,0 +1,13 @@
+{
+  "name": "intakra",
+  "displayName": "Intakra",
+  "version": "1.1.0",
+  "description": "Score supplied buying-signal evidence or connect your workspace to review account changes.",
+  "author": {"name": "Soxoa LLC", "email": "hello@intakra.com"},
+  "homepage": "https://intakra.com/agents",
+  "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "skills": "skills/",
+  "mcpServers": ".mcp.json"
+}
