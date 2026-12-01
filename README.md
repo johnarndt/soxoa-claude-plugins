@@ -18,6 +18,8 @@ Nine Claude plugins, one folder each. Seven connect Claude to one of Soxoa LLC's
 
 Where a product offers an address that works without an account, the plugin uses it: anyone gets the public tools right away, and customers sign in from `/mcp` in Claude Code the first time an account tool is used (MentionedOn, Intakra, Portravo, Ocolta). Intakra also runs `https://intakra.com/api/mcp`, which demands sign-in when added; the plugin does not use it, because people without an Intakra account would get no tools at all. Postedly has no anonymous address, so its plugin signs in when it connects. RegSentry's account tools need an API key header, which a plugin cannot hold, so its plugin uses the public tools and its README shows how to add the key yourself. Each plugin's README explains its choice.
 
+[Intakra setup for Claude Desktop, ChatGPT and Cursor](intakra/#connect-from-other-clients).
+
 ## Install in Claude Code
 
 ```

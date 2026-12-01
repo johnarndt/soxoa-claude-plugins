@@ -2,9 +2,11 @@
 
 # Intakra
 
-Intakra watches the companies a B2B team tracks and records dated public findings about them: leadership changes, hiring, filings, website changes. When a finding matters for what the team sells, it becomes a lead: a dated reason to look at that account, with the link to check it and who to reach. This plugin connects Claude to Intakra in two ways:
+[![MCP registry](https://img.shields.io/badge/MCP-registry-blue)](https://registry.modelcontextprotocol.io/v0.1/servers/com.intakra%2Fbuying-signal-review/versions/latest) [![Source license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-- **Your workspace (sign-in):** ask which tracked accounts are worth a call today, what changed this week, who owns a lead, add accounts, or update what you sell. Claude reads saved, dated records from the workspace you connect.
+Intakra watches the companies a B2B team tracks and records findings about them: leadership changes, hiring, filings, website changes. When a finding matters for what the team sells, it becomes a lead: a reason to look at that account, with the link to check it and who to reach. This plugin connects Claude to Intakra in two ways:
+
+- **Your workspace (sign-in):** ask which tracked accounts are worth a call today, what changed this week, who owns a lead, add accounts, or update what you sell. Claude reads saved records from the workspace you connect.
 - **Public evidence tools (no account):** score account-fit and buying-signal evidence you supply and prepare a review-only why-now brief. Nothing is researched, stored or sent.
 
 A lead is a reason to look, not confirmed need, budget or purchase intent. No tool drafts or sends outreach.
@@ -56,6 +58,20 @@ Do not paste personal, confidential or login data into the public tools. Use bus
 | `account-list-triage` | A short pasted list of accounts with evidence, scored one by one and ranked (public tools) |
 | `fit-criteria-definition` | Define your offer, ideal-customer profile and up to 8 fit criteria |
 
+## Connect from other clients
+
+| Client | Setup |
+| --- | --- |
+| Claude Desktop | Open Settings → Connectors → Add custom connector. Paste `https://intakra.com/api/mcp` and authorize the workspace you want to read. |
+| ChatGPT | Add a custom MCP connector using `https://intakra.com/api/mcp` with OAuth to read your workspace. For the public evidence workflow, use `https://intakra.com/mcp` without credentials. Connector creation depends on your plan and administrator settings. |
+| Cursor | Add the following HTTP entry to your project's `.cursor/mcp.json` for the public scorer. |
+
+```json
+{"mcpServers":{"intakra":{"url":"https://intakra.com/mcp"}}}
+```
+
+Try “Score the hiring evidence I pasted for Northline.example. Which parts of the conclusion still need a source?” Include your offer, fit criteria, the event and its date. [Client setup and tool reference](https://intakra.com/agents).
+
 ## Setup
 
 - **Claude Code marketplace:** `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install intakra@soxoa-plugins`. For workspace tools, run `/mcp`, pick `intakra` and sign in.
@@ -66,8 +82,8 @@ Do not paste personal, confidential or login data into the public tools. Use bus
 
 - "Who on my Intakra list is worth a call today, and why?"
 - "Anything happening on my account list this week?"
-- "Who should I reach at acme.com about that lead?"
-- "Add stripe.com and ramp.com to my Intakra list."
+- "Who should I reach at northline.example about that lead?"
+- "Add northline.example and ridgeway.example to my Intakra list."
 - "Score this account against our ICP: we sell patient intake automation to clinic groups with 5 or more locations."
 
 ### Test prompts with expected outcomes
@@ -90,7 +106,7 @@ With a connected workspace:
 
 ## Limits and boundaries
 
-- Workspace tools read saved, dated records. They do not run new research or open links, and no findings is not proof of no activity.
+- Workspace tools read saved records. They do not run new research or open links, and no findings is not proof of no activity.
 - A lead or score is a triage aid, not a prediction that anyone will buy. Budget, authority and intent are never stated as fact.
 - No tool drafts or sends outreach, emails or sequences. Lead marking, watching and CRM push are not available through this connection.
 - Adding accounts, requesting suggestions and replacing the offering always ask you first.
