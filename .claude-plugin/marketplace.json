@@ -6,7 +6,7 @@
     "url": "https://soxoa.com"
   },
   "metadata": {
-    "description": "Claude plugins for Soxoa LLC's seven products (MentionedOn, Intakra, Soxoa, Postedly, Portravo, Ocolta and RegSentry), each pairing the product's live remote MCP server with skills, plus two skills-only plugins: Soxoa Ops (operating routines) and Soxoa Growth (SEO, GEO and AEO checks and competitor teardowns).",
+    "description": "Claude plugins for Soxoa LLC's eight products (MentionedOn, Intakra, Soxoa, Postedly, Portravo, Ocolta, RegSentry and VitalHound), each pairing the product's live remote MCP server with skills, plus two skills-only plugins: Soxoa Ops (operating routines) and Soxoa Growth (SEO, GEO and AEO checks and competitor teardowns).",
     "version": "1.1.0"
   },
   "plugins": [
@@ -51,6 +51,12 @@
       "source": "./regsentry",
       "description": "Check which trackers a site you own loads before and after consent, compare runs, export reports and get playbooks. Technical evidence, not legal advice.",
       "category": "security"
+    },
+    {
+      "name": "vitalhound",
+      "source": "./vitalhound",
+      "description": "Audit how ready a public website is for AI agents and turn the failing checks into a fix plan.",
+      "category": "productivity"
     },
     {
       "name": "soxoa-ops",
