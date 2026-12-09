@@ -1,6 +1,6 @@
 ---
 name: track-postedly-orders
-description: Use when the user asks about a Postedly order they already placed or a send they started, for example "did my fax go through", "was my letter mailed", "where is my certified mail", "check my Postedly orders", "what's the tracking number", "I paid but nothing happened", "the checkout timed out, did it work", or "cancel my order". Read-only status checks for fax, letter, certified mail, postcard, handwritten card and paper check orders. To export a delivery evidence report, use delivery-report.
+description: Use when the user asks about a Postedly order they already placed or a send they started, for example "did my fax go through", "was my letter mailed", "where is my certified mail", "check my Postedly orders", "what's the tracking number", "I paid but nothing happened", "the checkout timed out, did it work", or "cancel my order". Read-only status checks for fax, letter, certified mail, postcard and handwritten card orders. To export a delivery evidence report, use delivery-report.
 ---
 
 # Track Postedly orders

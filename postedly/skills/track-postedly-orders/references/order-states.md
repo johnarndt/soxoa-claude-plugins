@@ -5,7 +5,7 @@
 If `postedly_orders` and `postedly_order_status` are missing, the Postedly server is not connected:
 
 - Claude (web or desktop): Customize > Connectors, add or enable Postedly, then sign in on Postedly's page.
-- Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/send`, then `/mcp` to authenticate.
+- Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/correspondence`, then `/mcp` to authenticate.
 - Without a connection the user can check orders at https://postedly.com/orders or https://postedly.com/track .
 
 Never ask for a password, token or email code in chat. If the client reports `SESSION_EXPIRED`, let it refresh once and retry the read once; if that fails, the user reconnects through normal sign-in.
