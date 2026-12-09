@@ -1,8 +1,16 @@
-![Portravo](assets/icon.png)
-
 # Portravo for Claude
 
 Portravo turns construction plan PDFs into AI takeoffs: quantities by trade, each with a confidence score and the extractor's notes. An estimator reviews every line, maps assemblies, and prices the estimate in Portravo, then downloads it as an Excel (XLSX) workbook. This plugin connects Claude to your Portravo account so you can start a takeoff from a plan, see what still needs review, check where all your estimates stand, draft scope questions, and download reviewed estimates. Before any takeoff runs, Claude checks the exact number of existing credits the selected trades need and asks you to approve that quote. The plugin never buys credits. Takeoff quantities are a starting point for review, not a bid.
+
+## AI models that write the takeoff
+
+Portravo does not write takeoffs itself. When you run a takeoff, Portravo sends your plan PDF and the selected trades to other AI models, and those models write the takeoff lines (quantities, confidence and notes) that Claude reads back to you:
+
+- **OpenAI** runs the main takeoff model, GPT-6 Astra.
+- **Anthropic** runs the Claude models Portravo uses for some reading, checking and summary steps.
+- Requests reach both providers through **OpenRouter** (OpenRouter, Inc.), Portravo's model router.
+
+Portravo does not use your documents to train its own models. The providers' terms and Portravo's configured settings govern how they handle the data; see https://portravo.com/privacy. Your conversation with Claude is covered by Anthropic's terms.
 
 ## What it connects to
 
@@ -10,7 +18,7 @@ Portravo turns construction plan PDFs into AI takeoffs: quantities by trade, eac
 - **Authentication:** OAuth 2.0 with PKCE and dynamic client registration. You sign in to Portravo and approve these permissions: `projects:read`, `projects:write`, `plans:write`, `extractions:write`, `estimates:read`, `offline_access`. The plugin stores no credentials; your Claude client holds the OAuth token.
 - **Data sent to Portravo:** the tool arguments Claude sends on your behalf: project names, optional site addresses and pricing market codes, trade selections, project ids, idempotency keys, your approval to use credits with the approved credit ceiling, and plan PDFs you choose to attach (stored privately in your Portravo project).
 - **Data returned to Claude:** your account name and email, trade availability, credit requirements and existing balance, upload limits, published prices, project names and statuses, takeoff progress and completion limitations, takeoff lines (trade, description, quantity, unit, confidence, review status, notes), plan file names and page counts, pricing markets, and short-lived workbook download links.
-- Portravo processes plans with a third-party AI provider to produce takeoffs, as described in its privacy policy. Your conversation with Claude is covered by Anthropic's terms.
+- **AI processing:** Portravo sends plan PDFs and trade selections through OpenRouter to models run by OpenAI (GPT-6 Astra) and Anthropic (Claude), which write the takeoff lines. See "AI models that write the takeoff" above.
 
 ## Tools
 
