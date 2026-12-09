@@ -1,5 +1,3 @@
-![Portravo](.claude-plugin/icon.png)
-
 # Portravo for Claude
 
 Portravo turns construction plan PDFs into AI takeoffs: quantities by trade, each with a confidence score and the extractor's notes. An estimator reviews every line, maps assemblies, and prices the estimate in Portravo, then downloads it as an Excel (XLSX) workbook. This plugin connects Claude to your Portravo account so you can start a takeoff from a plan, see what still needs review, check where all your estimates stand, draft scope questions, and download reviewed estimates. Before any takeoff runs, Claude checks the exact number of existing credits the selected trades need and asks you to approve that quote. The plugin never buys credits. Takeoff quantities are a starting point for review, not a bid.
