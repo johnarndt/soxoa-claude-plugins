@@ -1,0 +1,26 @@
+{
+  "name": "vitalhound",
+  "displayName": "VitalHound",
+  "version": "1.0.0",
+  "description": "Check how ready a public website is for AI agents: a score out of 100, the failing checks with evidence and concrete fixes, saved reports and before/after comparisons. Audits read public files only; nothing on the site is changed.",
+  "author": {
+    "name": "Soxoa LLC",
+    "email": "hi@vitalhound.com",
+    "url": "https://vitalhound.com"
+  },
+  "homepage": "https://vitalhound.com/docs/mcp",
+  "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "website-audit",
+    "agent-readiness",
+    "llms-txt",
+    "robots-txt",
+    "structured-data",
+    "technical-seo"
+  ],
+  "privacyPolicyUrl": "https://vitalhound.com/privacy",
+  "documentationUrl": "https://vitalhound.com/docs/mcp",
+  "supportUrl": "https://vitalhound.com/support",
+  "termsOfServiceUrl": "https://vitalhound.com/terms"
+}

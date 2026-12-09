@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "vitalhound": {
+      "type": "http",
+      "url": "https://vitalhound.com/mcp"
+    }
+  }
+}

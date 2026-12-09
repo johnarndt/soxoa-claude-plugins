@@ -21,7 +21,7 @@ const rel = (p) => path.relative(root, p);
 
 // Words that look like tool names: a known verb (or a product prefix) followed by snake_case.
 // Argument names and enum values such as `confirm_credit_use` or `review_now` do not match.
-const TOOL_PATTERN = /\b(?:postedly|get|list|run|create|attach|export|preflight|inspect|draft|verify|score|prepare|prioritize|add|set|request|estimate|build|analyze|summarize|interpret|compare|mark|watch|push|delete|save|upload|fetch|search|evaluate)_[a-z0-9_]*[a-z0-9]\b/g;
+const TOOL_PATTERN = /\b(?:postedly|get|list|run|create|attach|export|preflight|inspect|draft|verify|score|prepare|prioritize|add|set|request|estimate|build|analyze|summarize|interpret|compare|mark|watch|push|delete|save|upload|fetch|search|evaluate|audit)_[a-z0-9_]*[a-z0-9]\b/g;
 
 // URLs that are not pages to visit: reserved example domains and placeholders.
 const SKIP_URL = [
@@ -65,9 +65,7 @@ if (marketplace) {
     if (!manifest) continue;
     if (manifest.name !== entry.name) fail(`${rel(manifestPath)}: name ${manifest.name} does not match marketplace entry ${entry.name}`);
     if (!/^\d+\.\d+\.\d+$/.test(manifest.version ?? '')) fail(`${rel(manifestPath)}: missing or invalid version`);
-    if (marketplace.metadata?.version && manifest.version !== marketplace.metadata.version) {
-      fail(`${rel(manifestPath)}: version ${manifest.version} differs from marketplace ${marketplace.metadata.version}`);
-    }
+    // Each plugin keeps its own version: the plugin directory picks up a new version only when that plugin's number changes.
     const mcpPath = path.join(dir, '.mcp.json');
     const mcp = fs.existsSync(mcpPath) ? readJson(mcpPath) : null;
     const servers = Object.entries(mcp?.mcpServers ?? {}).map(([name, s]) => ({ name, ...s }));
