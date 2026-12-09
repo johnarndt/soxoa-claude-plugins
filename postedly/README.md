@@ -1,5 +1,3 @@
-![Postedly](.claude-plugin/icon.png)
-
 # Postedly for Claude
 
 Postedly sends real faxes, letters, certified mail, postcards and handwritten cards in the US. This plugin connects Claude to Postedly's MCP server and adds skills that walk Claude through each kind of send: check what is available, transfer the exact finished PDF (or pick a card, handwriting style and message), get a quote with the final proof, and hand you a private review link. You check the proof, recipient and total on Postedly's page, approve, and pay on Postedly's hosted Stripe Checkout. Claude can also keep a private address book and saved drafts for you and export a delivery report for an order. Nothing is sent until you approve and pay, and Claude can then check the order status for you.
