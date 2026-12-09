@@ -1,7 +1,7 @@
 {
   "name": "postedly",
   "displayName": "Postedly",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Send real faxes, letters, certified mail, postcards and handwritten cards in the US from Claude, with saved contacts, drafts and delivery reports. You approve and pay on a Postedly review page; Claude never approves, pays or sends.",
   "author": {
     "name": "Soxoa LLC",
@@ -11,7 +11,6 @@
   "homepage": "https://postedly.com/developers",
   "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
   "license": "MIT",
-  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "fax",
     "mail",
