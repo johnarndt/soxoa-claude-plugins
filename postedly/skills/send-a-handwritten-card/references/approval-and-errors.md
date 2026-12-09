@@ -4,12 +4,12 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 
 ## Connection
 
-- MCP server: `https://postedly.com/mcp/send` (the path `/mcp` alone is not the server).
+- MCP server: `https://postedly.com/mcp/correspondence` (the path `/mcp` alone is not the server).
 - Auth: OAuth 2.0 with dynamic client registration. Scopes: `orders:read` (read the connected account's orders), `quotes:write` (upload documents, prepare upload handoffs, create quotes), `checkout:write` (get review links).
 - The client runs the sign-in. The user verifies their email and approves scopes on Postedly's own consent page in a browser. Never ask for a password, token, authorization code or email verification code in chat.
 - Not connected? The tools `postedly_services`, `postedly_quote` and so on will be missing. Tell the user:
   - Claude (web or desktop): Customize > Connectors, add or enable Postedly, then sign in.
-  - Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/send`, then run `/mcp` and authenticate.
+  - Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/correspondence`, then run `/mcp` and authenticate.
   - Or send manually on the website at https://postedly.com/send .
 - Without the connection you can still draft and check content, gather addresses and explain requirements. Never say a quote, price, proof or order exists when no tool ran.
 

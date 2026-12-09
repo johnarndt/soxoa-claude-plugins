@@ -2,7 +2,7 @@
   "mcpServers": {
     "postedly": {
       "type": "http",
-      "url": "https://postedly.com/mcp/send"
+      "url": "https://postedly.com/mcp/correspondence"
     }
   }
 }
