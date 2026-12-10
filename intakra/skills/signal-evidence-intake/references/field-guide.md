@@ -20,7 +20,7 @@ All limits below come from the live tool schema. Both Intakra tools (`score_buyi
 | `criterion` | yes | 1 to 240 chars. One trait, phrased as a test: "Fleet of 50 to 500 trucks" |
 | `assessment` | yes | `match`, `mismatch`, or `unknown` |
 | `evidence` | yes | 1 to 600 chars. The fact behind the assessment. For `unknown`, say what is missing |
-| `sourceUrl` | no | up to 2048 chars, credential-free `https://` only. Not opened or verified |
+| `sourceUrl` | no | up to 2048 chars, secure (https) links with no login details only. Not opened or verified |
 
 ## signals item
 
@@ -29,7 +29,7 @@ All limits below come from the live tool schema. Both Intakra tools (`score_buyi
 | `kind` | yes | one enum value, see below |
 | `evidence` | yes | 1 to 600 chars. The observed event, stated plainly |
 | `observedAt` | no | `YYYY-MM-DD`. Missing or stale dates reduce the signal's weight |
-| `sourceUrl` | no | up to 2048 chars, credential-free `https://` only. `http://` is rejected |
+| `sourceUrl` | no | up to 2048 chars, secure (https) links with no login details only. `http://` is rejected |
 | `relevanceToOffer` | yes | 1 to 600 chars. Specific and hedged: why it may matter for this offer |
 | `confidence` | yes | `high`, `medium`, `low`. The user's confidence in the observation, not verification |
 
@@ -69,4 +69,4 @@ Rejected or weak:
 
 - People's personal data (home addresses, personal emails, phone numbers, health or family details).
 - Private CRM notes, deal sizes, pricing quotes, internal forecasts, anything marked confidential.
-- Credentials, signed or tokenized URLs, login pages.
+- Passwords, signed or single-use links, login pages.

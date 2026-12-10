@@ -18,4 +18,4 @@ description: Use when the user wants to know which companies on their Intakra li
 - Saved, dated evidence only. Do not describe it as new research, live data or confirmed intent. No findings is not proof of no activity.
 - Never invent a score, lead or date that the tools did not return.
 - No tool sends outreach. Do not claim anything was sent, pushed to a CRM or marked.
-- Not connected? Tell the user to run `/mcp` in Claude Code and sign in to `intakra` (https://intakra.com/agents).
+- Not connected? Ask the user to connect the Intakra connector in their Claude client and sign in.

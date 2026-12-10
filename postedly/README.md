@@ -9,10 +9,10 @@ Postedly sends real faxes, letters, certified mail, postcards and handwritten ca
 | Item | Detail |
 | --- | --- |
 | MCP server | `https://postedly.com/mcp/correspondence` (remote, Streamable HTTP) |
-| Auth | OAuth 2.0 with dynamic client registration. Scopes: `orders:read`, `quotes:write`, `checkout:write`, `contacts:read`, `contacts:write`, `drafts:read`, `drafts:write`. The server answers 401 until you sign in, so Claude Code lists it as needing authentication until you run `/mcp` and sign in. This plugin points at `/mcp/correspondence`, Postedly's address for listed connectors: it offers the correspondence tools only, with no paper checks and no sending under a standing mandate. Every Postedly tool needs sign-in, so there is no anonymous address to choose instead. You sign in and consent on Postedly's own page; the plugin contains no keys or credentials |
+| Auth | OAuth 2.0 with dynamic client registration. Scopes: `orders:read`, `quotes:write`, `checkout:write`, `contacts:read`, `contacts:write`, `drafts:read`, `drafts:write`. The server answers 401 until you sign in. This plugin points at `/mcp/correspondence`, Postedly's address for listed connectors: it offers the correspondence tools only, with no paper checks and no sending under a standing mandate. Every Postedly tool needs sign-in, so there is no anonymous address to choose instead. You sign in and consent on Postedly's own page; the plugin contains no keys or credentials |
 | Data sent to postedly.com | The bytes of each document you choose to send (PDF), recipient details (name, postal address or fax number), sender details (name, return or billing address; your account's verified email is filled in by Postedly), handwritten card choices and message text, and contacts and drafts you ask Claude to save |
 | Payment | Only on Postedly's hosted Stripe Checkout page, after you approve on Postedly's review page. Card details and email verification codes never go through Claude or this chat |
-| Claude Code uploads | When Claude can read the file on your machine, the skills ask you to confirm the file, then send only that PDF to a single-use upload address on `https://postedly.com/api/document-handoffs/` (for example with `curl`). Claude refuses any upload address outside postedly.com |
+| Large files | When a document is too large to send from chat, Claude gives you a single-use Postedly page to upload it yourself |
 | Anything else | Nothing. The plugin itself contacts no other service. Postedly passes what is needed to its fax, print-and-mail and handwriting providers to fulfill an order you approve, as described in its privacy policy |
 
 ## Tools
@@ -51,18 +51,7 @@ Postedly sends real faxes, letters, certified mail, postcards and handwritten ca
 
 ## Setup
 
-- **Claude directory:** once the listing is approved, install Postedly from the plugin directory, then sign in to Postedly when Claude asks.
-- **Claude Code marketplace:**
-  ```
-  /plugin marketplace add johnarndt/soxoa-claude-plugins
-  /plugin install postedly@soxoa-plugins
-  ```
-  Then run `/mcp` and authenticate Postedly.
-- **MCP only (no skills):**
-  ```
-  claude mcp add --transport http postedly https://postedly.com/mcp/correspondence
-  ```
-- **Claude web or desktop custom connector:** Customize > Connectors > Add custom connector, URL `https://postedly.com/mcp/correspondence`.
+Add Postedly from the Claude plugin directory, then sign in to Postedly when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
 
 First sign-in verifies your email and asks you to approve the scopes above on postedly.com.
 
@@ -76,7 +65,7 @@ First sign-in verifies your email and asks you to approve the scopes above on po
 
 ### Synthetic no-send test sequence
 
-Uses only the reviewer's existing Postedly sign-in (no new keys or credentials), synthetic content, and stops before approval. Nothing is charged or sent at any step.
+Uses only the reviewer's existing Postedly sign-in (nothing new to create), synthetic content, and stops before approval. Nothing is charged or sent at any step.
 
 1. "Which Postedly services are available right now?"
    Expected: `postedly_services` with `{}`; live availability and starting prices. Nothing is created.

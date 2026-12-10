@@ -19,4 +19,4 @@ Reads the leads in today's Intakra note. Each lead is a dated, linked reason to 
 - A lead is a reason to look, not confirmed need, budget or purchase intent. Never upgrade it to fact.
 - Keep the event date separate from the date Intakra recorded it.
 - Intakra never writes or sends messages, and neither does this skill. If the user wants an email drafted, that is their own writing step outside Intakra; do not present a draft as something Intakra produced or sent.
-- If a tool says the workspace is not connected, tell the user to connect: in Claude Code run `/mcp`, pick `intakra` and sign in; in Claude apps sign in when asked. Connection steps and plans: https://intakra.com/agents. Do not guess at leads.
+- If a tool says the workspace is not connected, ask the user to connect the Intakra connector in their Claude client and sign in. Do not guess at leads.

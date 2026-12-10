@@ -1,7 +1,7 @@
 {
   "name": "regsentry",
   "displayName": "RegSentry",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Check which trackers a website you own loads before and after cookie consent: static and browser-based inspections, evidence grading, before/after comparisons, plain-text reports and tracker playbooks. Technical evidence only, never legal advice.",
   "author": {
     "name": "Soxoa LLC",

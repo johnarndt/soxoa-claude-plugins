@@ -6,8 +6,8 @@ Ocolta helps property managers, lenders and other careful reviewers check bank s
 
 ## What it connects to
 
-- **One remote MCP server:** `https://app.ocolta.com/mcp` (Streamable HTTP). The plugin contacts nothing else and contains no scripts, hooks, or local servers.
-- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration (public client, no client secret). You approve the connection in the browser where you bought Ocolta reviews and choose one existing purchase. Permissions requested: `openid` (identify the purchase you select), `reviews:list` (list its recoverable Deep Reviews) and `reviews:read` (read categorical summaries from those reviews). A connection lasts up to 30 days, and you can revoke it at https://app.ocolta.com/oauth/connections. The plugin stores no credentials; your Claude client holds the OAuth token.
+- **One remote MCP server:** `https://app.ocolta.com/mcp` (Streamable HTTP). The plugin contacts nothing else and runs no code on your computer.
+- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration (public client, no client secret). You approve the connection in the browser where you bought Ocolta reviews and choose one existing purchase. Permissions requested: `openid` (identify the purchase you select), `reviews:list` (list its recoverable Deep Reviews) and `reviews:read` (read categorical summaries from those reviews). A connection lasts up to 30 days, and you can revoke it at https://app.ocolta.com/oauth/connections. The plugin stores no sign-in data; your Claude client keeps the connection.
 - **Data sent to Ocolta:** only the tool calls Claude makes for you and, for a summary, the review ID that Ocolta itself returned. No document, file name, applicant detail or free text is sent through this connection.
 - **Data returned to Claude:** a purchase label, whether it is a synthetic reviewer fixture, the number of unused reviews, review IDs, and for each review its status, review priority, confidence, fraud and AI-generation assessments, indicator and limitation counts, and a fixed disclaimer. No source document, personal fields, payment details, account identifiers or report text are returned.
 - Your conversation with Claude is covered by Anthropic's terms. Claude may keep summaries it received in the conversation after you revoke access.
@@ -33,9 +33,7 @@ Ocolta helps property managers, lenders and other careful reviewers check bank s
 
 You need an existing Ocolta Deep Review purchase, made in the Ocolta workspace at https://app.ocolta.com/workspace. Ocolta has no accounts: access belongs to the browser that made the purchase, so approve the connection in that same browser.
 
-- **Claude directory:** once the listing is approved, install Ocolta from the plugin directory, then approve the connection in your purchasing browser when Claude asks.
-- **Claude Code marketplace:** run `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install ocolta@soxoa-plugins`. Run `/mcp` and authenticate Ocolta.
-- **Connector only:** `claude mcp add --transport http ocolta https://app.ocolta.com/mcp` in Claude Code, or add `https://app.ocolta.com/mcp` under Customize > Connectors in Claude apps.
+Add Ocolta from the Claude plugin directory, then approve the connection in your purchasing browser when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
 
 Connection details from Ocolta: https://app.ocolta.com/workspace/integrations
 

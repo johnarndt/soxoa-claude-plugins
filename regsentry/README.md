@@ -6,10 +6,10 @@ RegSentry shows which third-party trackers a website loads, and when: before a v
 
 ## What it connects to
 
-- **One remote MCP server:** `https://regsentry.com/mcp` (Streamable HTTP). The plugin contains no scripts, hooks or local servers and contacts nothing else.
+- **One remote MCP server:** `https://regsentry.com/mcp` (Streamable HTTP). The plugin runs no code on your computer and contacts nothing else.
 - **Authentication:** none. The six public tools work without an account or key.
-- **Why the anonymous address:** RegSentry's account tools (monitored sites, scheduled scans, findings, deploy checks) use the same address but need an API key sent as `Authorization: Bearer rs_live_...`. A plugin cannot hold your key, so this plugin connects without one. To add the account tools for your own sites, create an API key in your RegSentry dashboard (read tools from the Monitor plan; scans and deploy checks on Team or Protect) and add the server yourself, as RegSentry's agent page shows: `claude mcp add --transport http regsentry https://regsentry.com/mcp --header "Authorization: Bearer $REGSENTRY_API_KEY"`. The skills in this plugin use only the public tools. Plans: https://regsentry.com/pricing.
-- **What the server does:** `inspect_site_tracking` makes one bounded GET of the homepage of the domain you name. `inspect_runtime_consent` loads that homepage in three temporary browser sessions, blocks non-GET requests and supplies no credentials; page scripts and consent buttons may still make public GET requests with remote effects. The other four tools make no network requests and store nothing.
+- **Why the anonymous address:** RegSentry's account tools (monitored sites, scheduled scans, findings, deploy checks) use the same address but need a RegSentry account key, which a plugin cannot hold, so this plugin connects without one. The repository README shows how to add the account tools for your own sites yourself. The skills in this plugin use only the public tools. Plans: https://regsentry.com/pricing.
+- **What the server does:** `inspect_site_tracking` makes one bounded GET of the homepage of the domain you name. `inspect_runtime_consent` loads that homepage in three temporary browser sessions, blocks non-GET requests and signs in nowhere; page scripts and consent buttons may still make public GET requests with remote effects. The other four tools make no network requests and store nothing.
 - **Data sent:** a domain, your confirmation that you are authorized to inspect it, redacted tracker observations you supply, tracker names, and runtime snapshots returned earlier.
 - **Data returned:** tracker markup and consent signals, per-phase tracker request attempts with dates and limitations, evidence grades, comparisons, report text and playbook steps.
 
@@ -35,9 +35,7 @@ RegSentry shows which third-party trackers a website loads, and when: before a v
 
 ## Setup
 
-- **Claude Code marketplace:** `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install regsentry@soxoa-plugins`.
-- **Connector only (Claude Code):** `claude mcp add --transport http regsentry https://regsentry.com/mcp`
-- **Connector only (Claude apps):** Customize > Connectors, add a custom connector with `https://regsentry.com/mcp`.
+Add RegSentry from the Claude plugin directory. The public tools need no sign-in. Claude Code marketplace and connector-only setup are in the repository README.
 
 ## Example prompts
 

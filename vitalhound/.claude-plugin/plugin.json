@@ -1,7 +1,7 @@
 {
   "name": "vitalhound",
   "displayName": "VitalHound",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check how ready a public website is for AI agents: a score out of 100, the failing checks with evidence and concrete fixes, saved reports and before/after comparisons. Audits read public files only; nothing on the site is changed.",
   "author": {
     "name": "Soxoa LLC",

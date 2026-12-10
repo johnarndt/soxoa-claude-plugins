@@ -11,9 +11,9 @@ A lead is a reason to look, not confirmed need, budget or purchase intent. No to
 
 ## What it connects to
 
-- **One remote MCP server:** `https://intakra.com/mcp` (Streamable HTTP). The plugin contains no scripts, hooks or local servers and contacts nothing else.
-- **Authentication:** none to connect. The two public tools work right away. The 13 workspace tools are listed too; the first time one is used, Claude asks you to sign in to Intakra with OAuth (in Claude Code: run `/mcp`, pick `intakra`, sign in in the browser), choose a workspace and approve `accounts:read`, `accounts:write` and `offering:write`. Revoke at https://intakra.com/oauth/connections.
-- **Why this address:** `/mcp` lets anyone use the public tools right away and signs customers in with OAuth the first time a workspace tool is used. Lead marking, watching and CRM push need a workspace API key; they are not part of this plugin and these skills do not use them.
+- **One remote MCP server:** `https://intakra.com/mcp` (Streamable HTTP). The plugin runs no code on your computer and contacts nothing else.
+- **Authentication:** none to connect. The two public tools work right away. The 13 workspace tools are listed too; the first time one is used, Claude asks you to sign in to Intakra with OAuth, choose a workspace and approve `accounts:read`, `accounts:write` and `offering:write`. Revoke at https://intakra.com/oauth/connections.
+- **Why this address:** This address lets anyone use the public tools right away and signs customers in with OAuth the first time a workspace tool is used. Lead marking, watching and CRM push need a separate workspace connection; they are not part of this plugin and these skills do not use them.
 - **Price:** the public tools are free. Workspace tools are included in every Intakra plan and the trial: from $199/month after a 14-day trial on 150 companies, with no per-call fees (see https://intakra.com/agents).
 - **Data sent:** the tool arguments Claude builds from the conversation: company domains or names, lead ids, dates, your offering text when you change it, and for the public tools the account name, offer, ideal-customer profile, fit criteria and dated signals you supply.
 - **Data returned:** for the workspace, your tracked accounts, dated findings with source links, leads, suggested accounts, your stored offering and, for a lead, the most likely owner (name, role, LinkedIn, and a verified work email when Intakra has one, never for EU, EEA or UK companies). The public tools return a scorecard or brief built only from what you supplied.
@@ -58,9 +58,7 @@ Do not paste personal, confidential or login data into the public tools. Use bus
 
 ## Setup
 
-- **Claude Code marketplace:** `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install intakra@soxoa-plugins`. For workspace tools, run `/mcp`, pick `intakra` and sign in.
-- **Connector only (Claude Code):** `claude mcp add --transport http intakra https://intakra.com/mcp`
-- **Connector only (Claude apps):** Customize > Connectors, add a custom connector with `https://intakra.com/mcp`.
+Add Intakra from the Claude plugin directory. The public tools need no sign-in; sign in to Intakra when Claude asks to use a workspace tool. Claude Code marketplace and connector-only setup are in the repository README.
 
 ## Example prompts
 
@@ -94,14 +92,14 @@ With a connected workspace:
 - A lead or score is a triage aid, not a prediction that anyone will buy. Budget, authority and intent are never stated as fact.
 - No tool drafts or sends outreach, emails or sequences. Lead marking, watching and CRM push are not available through this connection.
 - Adding accounts, requesting suggestions and replacing the offering always ask you first.
-- Public tools: one account per call; up to 8 fit criteria and 10 signals; dates as `YYYY-MM-DD`; credential-free `https://` source links.
+- Public tools: one account per call; up to 8 fit criteria and 10 signals; dates as `YYYY-MM-DD`; secure (https) source links with no login details.
 
 ## Privacy, terms, support
 
 - Connect and pricing: [intakra.com/agents](https://intakra.com/agents)
 - Privacy: [intakra.com/privacy](https://intakra.com/privacy)
 - Terms: [intakra.com/terms](https://intakra.com/terms)
-- Support: [intakra.com/contact](https://intakra.com/contact) or hello@intakra.com. Send the client name, request ID and a non-sensitive error message. Never send API keys or private data.
+- Support: [intakra.com/contact](https://intakra.com/contact) or hello@intakra.com. Send the client name, request ID and a non-sensitive error message. Never send passwords or private data.
 
 ## License
 

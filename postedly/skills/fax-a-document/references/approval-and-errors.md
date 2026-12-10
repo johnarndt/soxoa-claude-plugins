@@ -4,13 +4,10 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 
 ## Connection
 
-- MCP server: `https://postedly.com/mcp/correspondence` (the path `/mcp` alone is not the server).
+- Connector: Postedly's correspondence connector, which sends letters, faxes, postcards and cards.
 - Auth: OAuth 2.0 with dynamic client registration. Scopes: `orders:read` (read the connected account's orders), `quotes:write` (upload documents, prepare upload handoffs, create quotes), `checkout:write` (get review links).
-- The client runs the sign-in. The user verifies their email and approves scopes on Postedly's own consent page in a browser. Never ask for a password, token, authorization code or email verification code in chat.
-- Not connected? The tools `postedly_services`, `postedly_quote` and so on will be missing. Tell the user:
-  - Claude (web or desktop): Customize > Connectors, add or enable Postedly, then sign in.
-  - Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/correspondence`, then run `/mcp` and authenticate.
-  - Or send manually on the website at https://postedly.com/send .
+- The client runs the sign-in. The user verifies their email and approves scopes on Postedly's own consent page in a browser. Never ask for a password or any sign-in or email verification code in chat.
+- Not connected? The tools `postedly_services`, `postedly_quote` and so on will be missing. Ask the user to connect the Postedly connector in their Claude client and sign in on Postedly's page, or to send it themselves on the Postedly website.
 - Without the connection you can still draft and check content, gather addresses and explain requirements. Never say a quote, price, proof or order exists when no tool ran.
 
 ## Sender email
@@ -56,7 +53,7 @@ A tool failure is never permission to silently change the document, card, text, 
 
 ## Make & send an object (beta)
 
-`postedly_services` also lists `object`: simple plastic 3D printed objects, `beta: true`, `priceType: "custom"`, `quoteMode: "manual"`, `available: false`, with a `quoteUrl` such as `/send?service=object`. If the user asks for this, give them the `quoteUrl` resolved against `https://postedly.com` (for example `https://postedly.com/send?service=object`). The form prepares an email the user sends from their own mail app with a ready STL or 3MF model, or a request for paid design help. Never upload model files with the document tools, and never call `postedly_quote` or `postedly_checkout` for `object`. Postedly replies with a custom quote that the user approves separately.
+`postedly_services` also lists `object`: simple plastic 3D printed objects, `beta: true`, `priceType: "custom"`, `quoteMode: "manual"`, `available: false`, with a `quoteUrl` for its request page. If the user asks for this, give them the `quoteUrl` as a link on the Postedly website. The form prepares an email the user sends from their own mail app with a ready STL or 3MF model, or a request for paid design help. Never upload model files with the document tools, and never call `postedly_quote` or `postedly_checkout` for `object`. Postedly replies with a custom quote that the user approves separately.
 
 ## Order states
 

@@ -33,7 +33,7 @@ The input is the same as the scoring tool:
 | `signals[]` | yes | 1 to 10: `kind`, `evidence` (max 600), `relevanceToOffer` (max 600), `confidence` (`high`/`medium`/`low`), optional `observedAt` (`YYYY-MM-DD`), optional `sourceUrl` |
 | `asOfDate` | no | `YYYY-MM-DD`, defaults to the current California date |
 
-`kind` is one of `leadership_change`, `hiring`, `funding`, `product_launch`, `expansion`, `technology_change`, `partnership`, `regulatory_event`, `other`. `sourceUrl` must be credential-free `https://`. No other fields are accepted.
+`kind` is one of `leadership_change`, `hiring`, `funding`, `product_launch`, `expansion`, `technology_change`, `partnership`, `regulatory_event`, `other`. `sourceUrl` must be a secure (https) link with no login details. No other fields are accepted.
 
 ## Workflow
 
@@ -89,6 +89,6 @@ Keep the brief under one screen. Add at most two sentences of your own, and only
 
 ## If the Intakra server is not connected
 
-Tell the user the brief needs the Intakra connector: in Claude, Customize > Connectors and add `https://intakra.com/mcp` (no sign-in); in Claude Code, `claude mcp add --transport http intakra https://intakra.com/mcp`. Without it you may give a plain evidence table and list the obvious gaps, clearly titled "Not run through Intakra", with no disposition.
+Tell the user the brief needs the Intakra connector, which they can add in their Claude client with no sign-in. Without it you may give a plain evidence table and list the obvious gaps, clearly titled "Not run through Intakra", with no disposition.
 
 See `references/worked-example.md` for a complete example.

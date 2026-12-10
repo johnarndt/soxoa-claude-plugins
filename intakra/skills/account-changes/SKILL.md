@@ -17,4 +17,4 @@ description: Use when the user asks what changed at the companies they track in 
 - A finding can describe an older event recorded recently; always show both dates.
 - No findings is not proof of no activity. Say "no saved findings in this period".
 - Do not call a finding a buying signal, need or intent unless the tool returns it as an open lead, and even then it is a reason to look.
-- Not connected? Tell the user to run `/mcp` in Claude Code and sign in to `intakra` (https://intakra.com/agents).
+- Not connected? Ask the user to connect the Intakra connector in their Claude client and sign in.

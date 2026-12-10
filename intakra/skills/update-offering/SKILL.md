@@ -17,4 +17,4 @@ description: Use when the user wants to see or change what Intakra thinks they s
 - Always call `get_offering` before `set_offering`; the write replaces the current description.
 - Never call `set_offering` without a yes to the exact text in this conversation.
 - Changing the offering changes which future findings become leads. It does not rescore past leads; do not claim it does.
-- Not connected? Tell the user to run `/mcp` in Claude Code and sign in to `intakra` (https://intakra.com/agents).
+- Not connected? Ask the user to connect the Intakra connector in their Claude client and sign in.

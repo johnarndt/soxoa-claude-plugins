@@ -4,7 +4,7 @@ VitalHound checks how ready a public website is for AI agents: whether AI crawle
 
 ## What it connects to
 
-- **One remote MCP server:** `https://vitalhound.com/mcp` (Streamable HTTP). The plugin contains no scripts, hooks or local servers and contacts nothing else.
+- **One remote MCP server:** `https://vitalhound.com/mcp` (Streamable HTTP). The plugin runs no code on your computer and contacts nothing else.
 - **Authentication:** none. Both tools work without an account or key. VitalHound limits audits to 20 per hour per network address.
 - **What an audit does to the site:** `audit_domain` makes ordinary public GET requests to the homepage and to well-known files such as `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/.well-known/mcp.json`, `/.well-known/agent.json` and `/openapi.json`. It submits no forms, signs in nowhere and changes nothing on the site. Private network and loopback addresses are refused.
 - **Reports are public by link:** a new audit saves a report at `https://vitalhound.com/report/<id>`. Anyone with the link can open it. A recent audit of the same domain may be returned instead of a new one.
@@ -33,9 +33,7 @@ VitalHound's scores, checks and fixes come from its own deterministic probes and
 
 ## Setup
 
-- **Claude Code marketplace:** `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install vitalhound@soxoa-plugins`.
-- **Connector only (Claude Code):** `claude mcp add --transport http vitalhound https://vitalhound.com/mcp`
-- **Connector only (Claude apps):** Customize > Connectors, add a custom connector with `https://vitalhound.com/mcp`.
+Add VitalHound from the Claude plugin directory. It needs no sign-in. Claude Code marketplace and connector-only setup are in the repository README.
 
 ## Example prompts
 
