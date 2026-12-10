@@ -11,7 +11,7 @@ Do not use this skill when:
 - The user only wants a letter drafted or edited. Write it, and do not quote or upload anything unless they ask to mail it.
 - The user wants to email a PDF, or send a handwritten card (use the handwritten card skill) or a postcard (use the postcard skill).
 - Either address is outside the 50 states and DC. International addresses and US territories are not supported.
-- The user wants a physical object made and shipped (3D print beta). See "Make & send an object" in `references/approval-and-errors.md`.
+- The user wants a physical object made and shipped (3D print beta). See "Make and send an object" in `references/approval-and-errors.md`.
 - The user needs a return receipt, a signature or restricted delivery. The certified service is described as certified mail with tracking. Do not promise any extra service the quote does not show.
 
 If the Postedly tools are not available, read `references/approval-and-errors.md` (Connection) and tell the user how to connect. You can still write the letter and export and check the PDF. Never claim a quote or mailing exists.
@@ -100,7 +100,7 @@ User: "Write a letter to my landlord, Pine Street Properties, 410 Pine St, Suite
 4. Quote:
 
 - `service`: `certified`
-- `documentId`: `doc_...`
+- `documentId`: the ID the upload returned
 - `recipient`: `name` "Pine Street Properties"; `address1` "410 Pine St"; `address2` "Suite 200"; `city` `Sacramento`; `state` `CA`; `postalCode` `95814`; `country` `US`
 - `sender`: `name` "Jordan Reyes"; `address1` "1500 J St"; `address2` "Apt 12"; `city` `Sacramento`; `state` `CA`; `postalCode` `95811`; `country` `US`
 

@@ -19,22 +19,22 @@ If the Postedly tools are not available, read `references/approval-and-errors.md
 
 | Need | Maps to | Rules |
 | --- | --- | --- |
-| Card | the options `productId` | Exact `id` string from `postedly_products` (digits, for example `"60539"`). Must be `available` true |
-| Handwriting style | the options `fontLabel` | Exact `label` from that card's the options `handwritingStyles` (for example `"Casual David"`). The style `id` is not accepted here |
-| Message | the options `message` | Required, plain text, not blank, at most the card's the options `maxMessageLength` (never above 1000) |
-| Closing | the options `wishes` | Optional, default `""`, at most the options `maxWishesLength` (never above 200) |
-| Quantity | the options `quantity` | Always `1` |
+| Card | the `productId` option | Exact `id` string from `postedly_products` (digits, for example `"60539"`). Must be `available` true |
+| Handwriting style | the `fontLabel` option | Exact `label` from that card's `handwritingStyles` (for example `"Casual David"`). The style `id` is not accepted here |
+| Message | the `message` option | Required, plain text, not blank, at most the card's `maxMessageLength` (never above 1000) |
+| Closing | the `wishes` option | Optional, default `""`, at most the `maxWishesLength` option (never above 200) |
+| Quantity | the `quantity` option | Always `1` |
 | Recipient | the recipient `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | All required except `address2`. `country` is `US` |
 | Sender | the sender `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | All required except `address2`. `country` is `US` |
 | Sender email | the sender `email` | Omit it. The connected account's verified email is used |
 
-Length rule: `message.length + wishes.length` (raw characters, spaces and line breaks count, nothing is trimmed or added) must be at most the card's the options `combinedCharacterLimit`. Count before quoting. Details and examples: `references/cards-and-styles.md`.
+Length rule: The message and the closing together (raw characters, spaces and line breaks count, nothing is trimmed or added) must fit within the card's `combinedCharacterLimit` option. Count before quoting. Details and examples: `references/cards-and-styles.md`.
 
 ## Workflow
 
 1. **Check availability.** `postedly_services` with no arguments. Find `id` `handwritten`. If `available` is false, report `unavailableReason` and stop.
 2. **List cards.** `postedly_products` with `service` `handwritten`. Show the available cards (name, description, image link). Visible does not mean orderable: use only cards with `available` true.
-3. **Choose a style.** Show style labels from the chosen card's the options `handwritingStyles`, with their sample `imageUrl` links. Let the user pick. If they do not care, suggest two or three and let them choose; do not pick silently.
+3. **Choose a style.** Show style labels from the chosen card's `handwritingStyles`, with their sample `imageUrl` links. Let the user pick. If they do not care, suggest two or three and let them choose; do not pick silently.
 4. **Write the message with the user.** Draft it, show the exact text and closing, count characters against the card's limits, and get an explicit OK. Use only facts the user gave you.
 5. **Quote.** `postedly_quote` (arguments below). On errors, see `references/approval-and-errors.md`.
 6. **Review.** Read back the quote `handwritten`: `cardName`, `fontLabel`, `message`, `wishes`, `sender`, `recipient`, plus `cardImageUrl` and `fontImageUrl`. These images show the card design and a style sample, not the finished message. The review page can show a rendered preview of the actual message.
@@ -52,7 +52,7 @@ No `documentId`. Do not add other keys inside `options` for handwritten cards; t
 
 ## Reading the output
 
-- Product: `id`, `name`, `description`, `imageUrl`, `available`, `options.handwritingStyles[] {id, label, imageUrl}`, the options `maxMessageLength`, the options `maxWishesLength`, the options `combinedCharacterLimit`.
+- Product: `id`, `name`, `description`, `imageUrl`, `available`, the `handwritingStyles` option (each style has `id`, `label` and `imageUrl`), the `maxMessageLength` option, the `maxWishesLength` option, the `combinedCharacterLimit` option.
 - Quote: `id`, `amountCents` (USD cents, includes US postage), `lineItems`, `expiresAt`, `estimatedDelivery`, and the immutable `handwritten` snapshot.
 - Checkout: `url`, `requiresBrowserApproval`, `expiresAt`.
 

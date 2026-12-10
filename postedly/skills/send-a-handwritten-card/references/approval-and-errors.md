@@ -51,7 +51,7 @@ Tool failures come back with `isError` true and `structuredContent.error.{code, 
 
 A tool failure is never permission to silently change the document, card, text, address or service.
 
-## Make & send an object (beta)
+## Make and send an object (beta)
 
 `postedly_services` also lists `object`: simple plastic 3D printed objects, `beta` true, `priceType` `custom`, `quoteMode` `manual`, `available` false, with a `quoteUrl` for its request page. If the user asks for this, give them the `quoteUrl` as a link on the Postedly website. The form prepares an email the user sends from their own mail app with a ready STL or 3MF model, or a request for paid design help. Never upload model files with the document tools, and never call `postedly_quote` or `postedly_checkout` for `object`. Postedly replies with a custom quote that the user approves separately.
 
