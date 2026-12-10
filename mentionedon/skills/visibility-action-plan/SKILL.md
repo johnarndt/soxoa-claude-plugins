@@ -92,7 +92,7 @@ Not included at this budget: <omittedActionCount> more item(s).
 
 ## If the MentionedOn tools are not connected
 
-If `build_visibility_action_plan` is not available, tell the user the MentionedOn connector is not connected. In Claude, add `https://mentioned-on.com/mcp` under Customize > Connectors (no sign-in). In Claude Code run `claude mcp add --transport http mentionedon https://mentioned-on.com/mcp`. Without it you can still organize the findings and explain each fix using the playbook, but say that the order is your own suggestion, not the MentionedOn rubric, and do not show rank, phase, or priority scores as if a tool produced them.
+If `build_visibility_action_plan` is not available, tell the user the MentionedOn connector is not connected. Ask them to connect the MentionedOn connector in their Claude client; the public tools need no sign-in. Without it you can still organize the findings and explain each fix using the playbook, but say that the order is your own suggestion, not the MentionedOn rubric, and do not show rank, phase, or priority scores as if a tool produced them.
 
 ## Worked example
 

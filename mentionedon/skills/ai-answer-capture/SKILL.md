@@ -78,7 +78,7 @@ Unavailable capture: `sourceLabel`, `surfaceType`, `prompt`, `observedAt` as abo
 
 ## If the MentionedOn tools are not connected
 
-This skill does not need the connector until the report step. You can build the prompt set, the log, and the cadence without it. For the report, the user needs the connector: in Claude, add `https://mentioned-on.com/mcp` under Customize > Connectors (no sign-in); in Claude Code, `claude mcp add --transport http mentionedon https://mentioned-on.com/mcp`. Without it, you can count rows by hand for the user, but label the counts as your own tally.
+This skill does not need the connector until the report step. You can build the prompt set, the log, and the cadence without it. For the report, ask the user to connect the MentionedOn connector in their Claude client (the public tools need no sign-in). Without it, you can count rows by hand for the user, but label the counts as your own tally.
 
 ## Worked example
 

@@ -17,10 +17,9 @@ This skill answers "where do my estimates stand?" using `get_profile` and `list_
 
 Tell the user the Portravo connection is not active and how to add it:
 
-- Claude apps: Customize > Connectors, add Portravo (or install this plugin), then sign in.
-- Claude Code: `claude mcp add --transport http portravo https://portravo.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
 
-Without the connection you cannot see their projects. Do not list or guess project names. They can also see every project at https://portravo.com after signing in.
+Without the connection you cannot see their projects. Do not list or guess project names. They can also see every project in Portravo after signing in.
 
 ## Inputs
 
@@ -46,7 +45,7 @@ If a call fails with `invalid_token`, ask the user to reconnect Portravo and sig
 
 ## Reading the output
 
-Each item in `projects` has `id`, `name`, `address` (or null), `status`, `metroCode` (or null), and `updatedAt` (ISO time). The project page is `https://portravo.com/projects/<id>`, the same form as the `reviewUrl` other tools return.
+Each item in `projects` has `id`, `name`, `address` (or null), `status`, `metroCode` (or null), and `updatedAt` (ISO time). Each project has a project page in Portravo, the same page as the `reviewUrl` other tools return.
 
 What each `status` means and the next step to offer:
 
@@ -104,7 +103,7 @@ User: "Which of my Portravo estimates are still in review?"
 
 ```
 1 project is in review:
-- Riverside workshop (Sacramento): updated Oct 17. https://portravo.com/projects/prj_egt4e8mosuhwbnuw
+- Riverside workshop (Sacramento): updated Oct 17. <project page link>
 
 Also: Oak Lane duplex is priced, and Garage addition is still a draft.
 Want me to summarize what needs review on Riverside workshop?

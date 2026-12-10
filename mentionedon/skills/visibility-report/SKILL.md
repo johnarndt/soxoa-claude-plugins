@@ -20,4 +20,4 @@ Reads saved, dated checks. No tool here runs a new scan or costs anything per ca
 - Always give the check date. Results are dated, not live, and other people may see different answers.
 - Do not promise rankings, mentions, citations, traffic or revenue.
 - Never imply a new scan ran. If the user wants fresh results, new checks happen on MentionedOn's own schedule.
-- Not connected? These tools need a MentionedOn account. In Claude Code run `/mcp`, pick `mentionedon` and sign in. Local is $99/month for one business, with a 7-day trial for first-time subscribers (https://mentioned-on.com/developers/mcp). Without an account, offer the public `ai-discovery-audit` or `ai-mention-report` skills.
+- Not connected? These tools need a MentionedOn account. Ask the user to connect the MentionedOn connector in their Claude client and sign in. Local is $99/month for one business, with a 7-day trial for first-time subscribers. Without an account, offer the public `ai-discovery-audit` or `ai-mention-report` skills.

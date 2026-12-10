@@ -26,7 +26,7 @@ Where a product offers an address that works without an account, the plugin uses
 /plugin install mentionedon@soxoa-plugins
 ```
 
-Swap `mentionedon` for any plugin name above. For a plugin with sign-in, run `/mcp`, pick the server and authenticate. Each plugin's README lists its tools, skills, what data it sends, and its privacy, terms and support links.
+Swap `mentionedon` for any plugin name above. For a plugin with sign-in, run `/mcp`, pick the server and authenticate. To add only a connector without the skills, run `claude mcp add --transport http <name> <address>` with the name and address from the table above, or add the address under Customize > Connectors in Claude apps. Each plugin's README lists its tools, skills, what data it sends, and its privacy, terms and support links.
 
 ## Checking the plugins against the live servers
 

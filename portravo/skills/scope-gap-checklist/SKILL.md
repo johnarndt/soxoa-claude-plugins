@@ -19,8 +19,7 @@ It does not decide scope. Portravo's extractor only lists items it found evidenc
 
 Tell the user the Portravo connection is not active and how to add it:
 
-- Claude apps: Customize > Connectors, add Portravo (or install this plugin), then sign in.
-- Claude Code: `claude mcp add --transport http portravo https://portravo.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
 
 If the user pastes takeoff lines or Portravo's scope notes, build the checklist from that text and say so. Without either, you can offer a generic pre-bid checklist for their trade, clearly labeled as general guidance and not based on their plans.
 
@@ -130,5 +129,5 @@ Draft RFIs
    Question: Are insulation and paint required at the interior partitions? None are shown on the wall types.
    Why it matters: neither is in the current takeoff.
 
-Review and update lines in Portravo: https://portravo.com/projects/prj_7k2m9q
+Review and update lines in Portravo: <reviewUrl>
 ```

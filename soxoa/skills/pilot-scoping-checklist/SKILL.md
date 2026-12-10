@@ -78,8 +78,7 @@ Draft plan from tool: <offer the Markdown plan if build_workflow_pilot ran, or "
 
 The checklist does not depend on the tools. Note that the posture check, baseline value, and draft plan were not run, and tell the user how to connect if they want them:
 
-- Claude apps: Customize > Connectors, add a custom connector with URL `https://soxoa.com/mcp`, no authentication.
-- Claude Code: `claude mcp add --transport http soxoa https://soxoa.com/mcp`
+- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
 
 Do not state a recommendation, score, or value as if a tool produced it.
 
