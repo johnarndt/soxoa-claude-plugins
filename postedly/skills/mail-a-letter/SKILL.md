@@ -41,7 +41,7 @@ Never infer an address, pick a different recipient, or fill in a unit number the
 
 ## Workflow
 
-1. **Check availability.** `postedly_services` with `{}`. Find `letter` or `certified`. If `available` is false, report `unavailableReason` and stop. Use `startingPriceCents` only as a starting price.
+1. **Check availability.** `postedly_services` with no arguments. Find `letter` or `certified`. If `available` is false, report `unavailableReason` and stop. Use `startingPriceCents` only as a starting price.
 2. **Get the real letter as a PDF.**
    - The user has a PDF: identify the exact file and keep its bytes unchanged unless they ask for edits.
    - You are writing it: follow `references/writing-and-checking-the-letter.md`. Finish the real letter with confirmed facts, export it to PDF, and render and inspect every page.
@@ -50,19 +50,15 @@ Never infer an address, pick a different recipient, or fill in a unit number the
 4. **Transfer the bytes.** Follow `references/file-transfer.md` with the chosen `service`. Confirm `document.pages` and `document.sha256`.
 5. **Quote.** `postedly_quote` (arguments below). On an address error, follow `references/approval-and-errors.md` (Address problems). On page or size errors, fix the PDF with the user and upload again.
 6. **Review the proof.** The quote's `document` is the final print proof including the address page. Check every page you can access. Show the user the recipient as quoted (it may include a postal correction), the total and the expiry, plus any `addressWarnings`.
-7. **Get the review link.** `postedly_checkout` with `{"quoteId": "<quote.id>"}`. Give the user the `url`. They review, approve and pay there. Stop and wait.
+7. **Get the review link.** `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the `url`. They review, approve and pay there. Stop and wait.
 8. **Track.** Later, `postedly_order_status` or `postedly_orders`. For certified mail, report any tracking evidence the order returns.
 
 Quote arguments:
 
-```json
-{
-  "service": "certified",
-  "documentId": "<documentId>",
-  "recipient": { "name": "...", "address1": "...", "address2": "...", "city": "...", "state": "CA", "postalCode": "...", "country": "US" },
-  "sender": { "name": "...", "address1": "...", "city": "...", "state": "CA", "postalCode": "...", "country": "US" }
-}
-```
+- `service`: `certified`
+- `documentId`: `<documentId>`
+- `recipient`: `name` (fill in); `address1` (fill in); `address2` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
+- `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 
 Leave out `address2` when there is none. Add `options.sendAsEntered` only in the exact case described in the reference.
 
@@ -103,13 +99,9 @@ User: "Write a letter to my landlord, Pine Street Properties, 410 Pine St, Suite
 3. `postedly_services` shows `certified` available. Upload with `service: "certified"`.
 4. Quote:
 
-```json
-{
-  "service": "certified",
-  "documentId": "doc_...",
-  "recipient": { "name": "Pine Street Properties", "address1": "410 Pine St", "address2": "Suite 200", "city": "Sacramento", "state": "CA", "postalCode": "95814", "country": "US" },
-  "sender": { "name": "Jordan Reyes", "address1": "1500 J St", "address2": "Apt 12", "city": "Sacramento", "state": "CA", "postalCode": "95811", "country": "US" }
-}
-```
+- `service`: `certified`
+- `documentId`: `doc_...`
+- `recipient`: `name` "Pine Street Properties"; `address1` "410 Pine St"; `address2` "Suite 200"; `city` `Sacramento`; `state` `CA`; `postalCode` `95814`; `country` `US`
+- `sender`: `name` "Jordan Reyes"; `address1` "1500 J St"; `address2` "Apt 12"; `city` `Sacramento`; `state` `CA`; `postalCode` `95811`; `country` `US`
 
 5. Present the proof page count, total from `amountCents`, and estimate, then the `postedly_checkout` link: "Nothing is mailed until you approve and pay on that page. I'll check tracking afterward."

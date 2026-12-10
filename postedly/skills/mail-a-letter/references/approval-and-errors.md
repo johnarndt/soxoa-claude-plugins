@@ -20,7 +20,7 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 ## Approval and payment
 
 1. `postedly_quote` returns a time-limited quote. Quoting never approves, charges or sends.
-2. `postedly_checkout` with `{"quoteId": "<quote.id>"}` returns `{url, requiresBrowserApproval: true, expiresAt, instructions}`. It creates no order, approval or payment. Do not pass `acceptedTerms` or `confirmedDocument`; they are deprecated and ignored.
+2. `postedly_checkout` with the quote's `id` as `quoteId` returns `url`, `requiresBrowserApproval` (true), `expiresAt` and `instructions`. It creates no order, approval or payment. Do not pass `acceptedTerms` or `confirmedDocument`; they are deprecated and ignored.
 3. Give the user the `url`. On that private Postedly page they review the exact proof or card, recipient, total and terms, verify their receipt email if needed, approve, and then pay on hosted Stripe Checkout.
 4. You cannot approve or pay for the user. Payment details never go in chat. OAuth consent and tool approval in Claude are not order approval.
 5. Keep the review link private: do not post it anywhere public.
@@ -32,7 +32,7 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 - Only when the error has `details.canSendAsEntered: true` for a role:
   1. Show the unchanged address and the verifier's warning.
   2. Ask: correct the address, or mail to it exactly as entered and accept the risk of failed delivery?
-  3. Only after an explicit "as entered" answer, request a new `postedly_quote` with the same address and `options.sendAsEntered: {"recipient": true}` or `{"sender": true}` (both true only if the user confirmed both).
+  3. Only after an explicit "as entered" answer, request a new `postedly_quote` with the same address and `options.sendAsEntered: {"recipient": true}` or with `sender` `true` (both true only if the user confirmed both).
   4. Show every entry of the returned `addressWarnings` (`role`, `code`, `message`, `address`) with the proof and total. The user accepts the delivery risk on the review page, not in chat.
 - `sendAsEntered` is for postal mail only (letter, certified, postcard) and only after an eligible failed check. It never fixes malformed data, missing fields, unsupported destinations or provider outages.
 

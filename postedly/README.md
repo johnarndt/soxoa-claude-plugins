@@ -49,9 +49,9 @@ Postedly sends real faxes, letters, certified mail, postcards and handwritten ca
 | `saved-contacts` | "Save Dr. Lee's fax number", "use my saved return address", "delete that contact" |
 | `correspondence-drafts` | "Save this letter as a draft", "pick up my draft to the landlord" |
 
-## Setup
+## Signing in
 
-Add Postedly from the Claude plugin directory, then sign in to Postedly when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
+Sign in to Postedly the first time Claude asks.
 
 First sign-in verifies your email and asks you to approve the scopes above on postedly.com.
 

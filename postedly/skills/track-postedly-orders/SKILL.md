@@ -18,8 +18,8 @@ If the Postedly tools are not available, read `references/order-states.md` (Not 
 
 | Tool | Input | Returns |
 | --- | --- | --- |
-| `postedly_orders` | `{}`, or filters: `query` (recipient name or order ID), `service`, `fulfillmentStatus`, `createdAfter` / `createdBefore` (ISO 8601 with offset), `offset`, `limit` (up to 50) | Matching orders for this account, newest first, and `nextOffset` for another page |
-| `postedly_order_status` | `{"orderId": "<id>"}` (required) | One order with its timeline and any provider evidence |
+| `postedly_orders` | with no arguments, or filters: `query` (recipient name or order ID), `service`, `fulfillmentStatus`, `createdAfter` / `createdBefore` (ISO 8601 with offset), `offset`, `limit` (up to 50) | Matching orders for this account, newest first, and `nextOffset` for another page |
+| `postedly_order_status` | with `orderId` `<id>` (required) | One order with its timeline and any provider evidence |
 
 Both are read-only. You may call them as often as needed.
 
@@ -64,8 +64,8 @@ Use plain words, for example "Payment is on hold until the fax goes through" for
 
 User: "I approved the certified letter to my landlord yesterday. Was it mailed?"
 
-1. `postedly_orders` `{}` returns one `certified` order to "Pine Street Properties" created yesterday, `id` "ord_8f2...".
-2. `postedly_order_status` `{"orderId": "ord_8f2..."}` returns `paymentStatus: "paid"`, `fulfillmentStatus: "processing"`, a timeline with "submitted" and "printing" entries, and no tracking evidence yet.
+1. `postedly_orders` with no arguments returns one `certified` order to "Pine Street Properties" created yesterday, `id` "ord_8f2...".
+2. `postedly_order_status` with `orderId` `ord_8f2...` returns `paymentStatus: "paid"`, `fulfillmentStatus: "processing"`, a timeline with "submitted" and "printing" entries, and no tracking evidence yet.
 3. Answer:
 
 "Order ord_8f2... (certified mail to Pine Street Properties)
