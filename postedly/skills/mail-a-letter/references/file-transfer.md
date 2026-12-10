@@ -21,9 +21,9 @@ Document services: `fax`, `letter`, `certified`, `postcard`. All need a valid, u
 
 Compute both yourself from the exact bytes of the file the user chose. Never ask the user to run anything to produce them.
 
-Result (`structuredContent`): `documentId`, `document: {id, name, pages, bytes, sha256, contentType, previewUrl}`, `previewRequiresAuthentication: true`, `message`.
+Result (`structuredContent`): `documentId`, `document` (with `id`, `name`, `pages`, `bytes`, `sha256`, `contentType` and `previewUrl`), `previewRequiresAuthentication` true, `message`.
 
-Check that `document.sha256` equals your hash and that `document.pages` matches the page count you expect. A matching hash proves the bytes arrived intact; it does not prove the wording is right.
+Check that the document `sha256` equals your hash and that the document `pages` matches the page count you expect. A matching hash proves the bytes arrived intact; it does not prove the wording is right.
 
 Base64 is about one third larger than the file. If the file is too large to pass comfortably in a tool call, use Path B.
 

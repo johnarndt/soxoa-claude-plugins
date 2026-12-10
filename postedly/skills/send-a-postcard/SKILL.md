@@ -20,18 +20,18 @@ If the Postedly tools are not available, read `references/approval-and-errors.md
 | Need | Maps to | Rules |
 | --- | --- | --- |
 | Two-page postcard PDF | upload | Page 1 front, page 2 back. Landscape. Exact size and bleed from the live catalog. Unencrypted, at most 10 MiB |
-| Recipient name and full US address | `recipient.name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Name 2 to 120 characters. `address2` only for a real unit. `country` is `US` |
-| Sender name and full return address | `sender.name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Same rules |
-| Sender email | `sender.email` | Omit it. The connected account's verified email is used |
+| Recipient name and full US address | the recipient `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Name 2 to 120 characters. `address2` only for a real unit. `country` is `US` |
+| Sender name and full return address | the sender `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Same rules |
+| Sender email | the sender `email` | Omit it. The connected account's verified email is used |
 
-The message belongs in the artwork (on the back, inside the safe area). Do not put it in `options.message`.
+The message belongs in the artwork (on the back, inside the safe area). Do not put it in the options `message`.
 
 ## Workflow
 
-1. **Check availability and the template.** `postedly_services` with no arguments. Find `id: "postcard"`. If `available` is false, report `unavailableReason` and stop. Read its `documentRequirements`: `pageCount`, `orientation`, `bleedInches`, `finishedSizeInches`, `artworkSizeInches`, `templateUrl`. Always use these live values; the size can change.
+1. **Check availability and the template.** `postedly_services` with no arguments. Find `id` `postcard`. If `available` is false, report `unavailableReason` and stop. Read its `documentRequirements`: `pageCount`, `orientation`, `bleedInches`, `finishedSizeInches`, `artworkSizeInches`, `templateUrl`. Always use these live values; the size can change.
 2. **Get or make the artwork.** If the user has a PDF, check it against the requirements. If you are making it, follow `references/postcard-artwork.md`.
 3. **Render and inspect both pages.** Right size, landscape, front then back, text inside the safe area, the back's address and barcode area left clear (see the template), no clipping or placeholder text.
-4. **Transfer the bytes.** `references/file-transfer.md` with `service: "postcard"`. Confirm `document.pages` is 2 and the hash matches.
+4. **Transfer the bytes.** `references/file-transfer.md` with `service` `postcard`. Confirm the document `pages` is 2 and the hash matches.
 5. **Quote.** `postedly_quote`:
 
 - `service`: `postcard`
@@ -41,7 +41,7 @@ The message belongs in the artwork (on the back, inside the safe area). Do not p
 
    Size or page errors: fix the artwork and upload again. Address errors: `references/approval-and-errors.md` (Address problems).
 6. **Review the proof.** The quote's `document` is the two-page final proof with the postal address placed on the back. Check both pages for overlaps between your design and the address block.
-7. **Review link.** `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the `url`. Stop and wait.
+7. **Review link.** `postedly_checkout` with `quoteId` `<quote id>`. Give the user the `url`. Stop and wait.
 8. **Track** later with `postedly_order_status` or `postedly_orders`.
 
 ## Reading the output
@@ -56,7 +56,7 @@ Answer template:
 Postcard ready for your review (not mailed yet)
 To: <recipient as quoted>
 Proof: front and back, with the address placed on the back
-Total: <amountCents / 100> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
+Total: <total in dollars> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
 Review and approve here: <checkout url>
 Check both sides before you approve. Payment happens on that page, not in this chat.
 ```
@@ -77,5 +77,5 @@ User: "Make a postcard that says 'Happy 40th anniversary, Mom and Dad! Love, Sam
 
 1. `postedly_services`: postcard available; requirements say 2 pages, landscape, 6 x 4 finished, 6.25 x 4.25 artwork, 0.125 bleed (example values; use what the call returns).
 2. Build `anniversary-postcard.pdf`: page 1 the photo full-bleed at 6.25 x 4.25 in, page 2 the message on the left half, the address area on the right left blank per the template. Render both pages and check them. Show the user and get an OK.
-3. Upload with `service: "postcard"`, quote with the recipient "Mom and Dad Ortiz" (ask the user for the exact name line they want) and the sender address.
+3. Upload with `service` `postcard`, quote with the recipient "Mom and Dad Ortiz" (ask the user for the exact name line they want) and the sender address.
 4. Present the total and the review link, and remind the user to check both sides.

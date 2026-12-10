@@ -30,12 +30,12 @@ If the user says "send it" without saying how, ask. Certified mail costs more; r
 | Need | Maps to | Rules |
 | --- | --- | --- |
 | The finished letter as PDF | upload | Portrait US Letter (8.5 x 11 in), unencrypted, at most 10 MiB. At most six physical sheets including the added address sheet |
-| Recipient name | `recipient.name` | Required, 2 to 120 characters |
-| Recipient street | `recipient.address1`, `recipient.address2` | `address1` required. Put apartment or suite in `address2` (120 max each) |
-| Recipient city, state, ZIP | `recipient.city`, `recipient.state`, `recipient.postalCode` | Required. Two-letter state |
-| Recipient country | `recipient.country` | `US` |
-| Sender name and full return address | `sender.name`, `sender.address1`, `sender.address2`, `sender.city`, `sender.state`, `sender.postalCode`, `sender.country` | All required except `address2`. `country` is `US` |
-| Sender email | `sender.email` | Omit it. The connected account's verified email is used |
+| Recipient name | the recipient `name` | Required, 2 to 120 characters |
+| Recipient street | the recipient `address1`, the recipient `address2` | `address1` required. Put apartment or suite in `address2` (120 max each) |
+| Recipient city, state, ZIP | the recipient `city`, the recipient `state`, the recipient `postalCode` | Required. Two-letter state |
+| Recipient country | the recipient `country` | `US` |
+| Sender name and full return address | the sender `name`, the sender `address1`, the sender `address2`, the sender `city`, the sender `state`, the sender `postalCode`, the sender `country` | All required except `address2`. `country` is `US` |
+| Sender email | the sender `email` | Omit it. The connected account's verified email is used |
 
 Never infer an address, pick a different recipient, or fill in a unit number the user did not give.
 
@@ -47,10 +47,10 @@ Never infer an address, pick a different recipient, or fill in a unit number the
    - You are writing it: follow `references/writing-and-checking-the-letter.md`. Finish the real letter with confirmed facts, export it to PDF, and render and inspect every page.
    - Never upload a sample, placeholder, outline or instructions to write a letter. A form that asks for a letter is not the letter.
 3. **Check the PDF.** Every page must be the right content, portrait US Letter, nothing clipped, no leftover template text. Count pages against the six-sheet limit (the address sheet uses one).
-4. **Transfer the bytes.** Follow `references/file-transfer.md` with the chosen `service`. Confirm `document.pages` and `document.sha256`.
+4. **Transfer the bytes.** Follow `references/file-transfer.md` with the chosen `service`. Confirm the document `pages` and the document `sha256`.
 5. **Quote.** `postedly_quote` (arguments below). On an address error, follow `references/approval-and-errors.md` (Address problems). On page or size errors, fix the PDF with the user and upload again.
 6. **Review the proof.** The quote's `document` is the final print proof including the address page. Check every page you can access. Show the user the recipient as quoted (it may include a postal correction), the total and the expiry, plus any `addressWarnings`.
-7. **Get the review link.** `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the `url`. They review, approve and pay there. Stop and wait.
+7. **Get the review link.** `postedly_checkout` with `quoteId` `<quote id>`. Give the user the `url`. They review, approve and pay there. Stop and wait.
 8. **Track.** Later, `postedly_order_status` or `postedly_orders`. For certified mail, report any tracking evidence the order returns.
 
 Quote arguments:
@@ -60,7 +60,7 @@ Quote arguments:
 - `recipient`: `name` (fill in); `address1` (fill in); `address2` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 - `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 
-Leave out `address2` when there is none. Add `options.sendAsEntered` only in the exact case described in the reference.
+Leave out `address2` when there is none. Add the options `sendAsEntered` only in the exact case described in the reference.
 
 ## Reading the output
 
@@ -75,7 +75,7 @@ Answer template after quoting:
 To: <recipient name and address as quoted>
 From: <sender name and address>
 Proof: <N> pages including the address page
-Total: <amountCents / 100> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
+Total: <total in dollars> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
 <Address warnings, if any, quoted exactly>
 Review and approve here: <checkout url>
 Check every page of the proof before you approve. Payment happens on that page, not in this chat.
@@ -96,7 +96,7 @@ User: "Write a letter to my landlord, Pine Street Properties, 410 Pine St, Suite
 
 1. Ask for anything missing (for example, the forwarding address is given, so ask only whether there is a lease date or deadline to cite). Draft the letter, show the text, get the user's OK.
 2. Export `deposit-request.pdf`, render both pages to images, inspect them, and fix any layout problems.
-3. `postedly_services` shows `certified` available. Upload with `service: "certified"`.
+3. `postedly_services` shows `certified` available. Upload with `service` `certified`.
 4. Quote:
 
 - `service`: `certified`

@@ -37,7 +37,7 @@ This is the most important case. Before anything else, call `postedly_orders`.
 
 - If an order exists for that send, report its state. Do not start a new quote or checkout for the same item.
 - If no order exists and the user only had a quote or review link, nothing was bought. The existing review link may still work until its `expiresAt`; otherwise a new quote is needed, and only if the user wants it.
-- `fulfillmentStatus: submission_unknown` means Postedly is reconciling with the provider. Never send again. Suggest contacting support with the order ID if it does not resolve.
+- `fulfillmentStatus` `submission_unknown` means Postedly is reconciling with the provider. Never send again. Suggest contacting support with the order ID if it does not resolve.
 
 ## Answer template
 
@@ -65,7 +65,7 @@ Use plain words, for example "Payment is on hold until the fax goes through" for
 User: "I approved the certified letter to my landlord yesterday. Was it mailed?"
 
 1. `postedly_orders` with no arguments returns one `certified` order to "Pine Street Properties" created yesterday, `id` "ord_8f2...".
-2. `postedly_order_status` with `orderId` `ord_8f2...` returns `paymentStatus: "paid"`, `fulfillmentStatus: "processing"`, a timeline with "submitted" and "printing" entries, and no tracking evidence yet.
+2. `postedly_order_status` with `orderId` `ord_8f2...` returns `paymentStatus` `paid`, `fulfillmentStatus` `processing`, a timeline with "submitted" and "printing" entries, and no tracking evidence yet.
 3. Answer:
 
 "Order ord_8f2... (certified mail to Pine Street Properties)
