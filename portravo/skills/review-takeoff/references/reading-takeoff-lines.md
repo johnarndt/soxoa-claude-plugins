@@ -5,7 +5,7 @@
 | Field | Type | How to use it |
 | --- | --- | --- |
 | `id` | string | Internal line id. Do not show it unless the user asks. |
-| `page` | integer or null | Plan page the line came from. Show as "p.3". Null means no single page. |
+| `page` | integer or null | Plan page the line came from. Show as "page 3". Null means no single page. |
 | `trade` | string | Group the summary by this (for example framing, electrical, plumbing, drywall, concrete, roofing). |
 | `category` | string | Material category. Use it only when it adds meaning. |
 | `description` | string | The scope item, as extracted. Quote it; do not rename it. |
