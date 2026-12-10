@@ -28,7 +28,7 @@ If the user pastes takeoff lines or an exported sheet, you can summarize that te
 
 | Need | Tool argument | Rules |
 | --- | --- | --- |
-| Which project | `get_takeoff.project_id` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. |
+| Which project | `project_id` for `get_takeoff` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. |
 
 If the user names a project instead of giving an id, call `list_projects` (from `offset` 0, then `nextOffset` while it is not null) and match on `name` or `address`. If more than one matches, list them with status and last update and ask. If none match, say so; do not guess.
 
@@ -69,7 +69,7 @@ By trade
 - <trade>: <n> lines. Biggest items: <description> <qty> <unit> (<confidence>%), ...
 
 Check first
-1. <description>: <qty> <unit>, <confidence>% confidence, p.<page>. Why: <low confidence / note says assumed / no assembly mapped>.
+1. <description>: <qty> <unit>, <confidence>% confidence, page <page>. Why: <low confidence / note says assumed / no assembly mapped>.
 2. ...
 
 Before pricing

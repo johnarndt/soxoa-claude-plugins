@@ -27,8 +27,8 @@ If the user pastes takeoff lines or Portravo's scope notes, build the checklist 
 
 | Need | Tool argument | Rules |
 | --- | --- | --- |
-| Which project | `get_takeoff.project_id` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. Resolve a name with `list_projects`. |
-| Scope notes (if available) | `get_takeoff_status.project_id` | Use the completion limitations `get_takeoff_status` reports, or notes the user pastes. Quote them as given. Never run a takeoff to get them. |
+| Which project | `project_id` for `get_takeoff` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. Resolve a name with `list_projects`. |
+| Scope notes (if available) | `project_id` for `get_takeoff_status` | Use the completion limitations `get_takeoff_status` reports, or notes the user pastes. Quote them as given. Never run a takeoff to get them. |
 | Trades the user bids (optional) | none | Ask "which trades are you pricing?" only if it changes the list. Use it to filter. |
 | Recipient (optional) | none | Architect, engineer, GC, or owner. Used only to phrase the RFIs. |
 
@@ -53,7 +53,7 @@ Scope check: <project name>  (<lines> lines, <files> plan file(s), <pageCount> p
 Based only on Portravo's takeoff notes and confidence. Verify against the plans.
 
 Assumptions to confirm
-- [ ] <description> (<qty> <unit>, p.<page>): <quoted note>. Confirm <the assumed value>.
+- [ ] <description> (<qty> <unit>, page <page>): <quoted note>. Confirm <the assumed value>.
 
 Low confidence
 - [ ] <description> (<qty> <unit>, <confidence>%): <why, from notes>.
@@ -65,7 +65,7 @@ Scope Portravo did not take off
 - [ ] <quoted or closely paraphrased scope note>
 
 Pages with no takeoff lines
-- [ ] p.<n>: check whether this sheet carries scope.
+- [ ] page <n>: check whether this sheet carries scope.
 
 Draft RFIs
 1. RFI: <subject>
