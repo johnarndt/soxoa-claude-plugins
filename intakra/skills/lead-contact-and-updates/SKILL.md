@@ -16,4 +16,4 @@ description: Use when the user asks about open leads in Intakra or one lead in p
 - Who and why only. Intakra never writes or sends messages; do not present outreach as sent or as Intakra's.
 - Do not guess a contact, email or phone number the tool did not return.
 - Marking, watching or pushing a lead to a CRM is not available on this OAuth connection. Point the user to the Intakra website for those, and do not claim they were done.
-- Not connected? Tell the user to run `/mcp` in Claude Code and sign in to `intakra` (https://intakra.com/agents).
+- Not connected? Ask the user to connect the Intakra connector in their Claude client and sign in.

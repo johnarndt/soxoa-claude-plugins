@@ -75,7 +75,7 @@ Also give the criteria as a JSON skeleton the user can reuse, with `assessment` 
 
 ## If the Intakra server is not connected
 
-This skill does not need the server. Complete the workflow and give the user the text and JSON. When they want to score accounts, tell them to connect Intakra: in Claude, Customize > Connectors and add `https://intakra.com/mcp` (no sign-in); in Claude Code, `claude mcp add --transport http intakra https://intakra.com/mcp`.
+This skill does not need the server. Complete the workflow and give the user the text and JSON. When they want to score accounts, tell them to connect Intakra, which they can add in their Claude client with no sign-in.
 
 ## Worked example
 

@@ -17,7 +17,7 @@ It never decides whether to approve or deny, never characterizes the applicant, 
 
 ## If the Ocolta tools are not available
 
-This skill works without the connection. Ask the user what the review reported (or what they observed), the document type, and the decision it supports, then build the checklist. Say the checklist is based on what they told you, not on a live Ocolta read. To connect Ocolta: Customize > Connectors in Claude apps, or `claude mcp add --transport http ocolta https://app.ocolta.com/mcp` in Claude Code.
+This skill works without the connection. Ask the user what the review reported (or what they observed), the document type, and the decision it supports, then build the checklist. Say the checklist is based on what they told you, not on a live Ocolta read. To connect Ocolta, the user adds the Ocolta connector in their Claude client.
 
 ## Inputs to gather
 
@@ -65,7 +65,7 @@ Why: <one line from the review result, e.g. "high priority, 2 fraud-risk indicat
 4. Record
    - [ ] <what to write down>
 
-Do not: ask for login credentials or one-time codes, use contact details from the document, or tell the applicant what you suspect.
+Do not: ask for passwords or one-time codes, use contact details from the document, or tell the applicant what you suspect.
 Ocolta results are signals for human follow-up, not proof of fraud, authenticity, intent, identity, account ownership or AI generation, and not a basis on their own for approval or denial.
 ```
 
@@ -102,7 +102,7 @@ Why: high priority, 2 fraud-risk indicators, medium confidence, 1 limitation
 4. Record
    - [ ] Note each observation in narrow factual terms, what you requested, and every confirmation
 
-Do not: ask for login credentials or one-time codes, use contact details from the document, or tell the applicant what you suspect.
+Do not: ask for passwords or one-time codes, use contact details from the document, or tell the applicant what you suspect.
 Ocolta results are signals for human follow-up, not proof of fraud, authenticity, intent, identity, account ownership or AI generation, and not a basis on their own for approval or denial.
 ```
 

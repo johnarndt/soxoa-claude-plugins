@@ -67,7 +67,7 @@ All names and links are fictional. The result is the real shape returned by the 
     "Do not treat the score as verified buyer intent or purchase probability.",
     "Do not claim budget or decision authority without direct evidence.",
     "Do not send outreach or update a CRM from this public tool.",
-    "Do not include personal, confidential, credentialed, or private workspace data."
+    "Do not include personal, confidential, login-protected, or private workspace data."
   ],
   "sourceVerificationPerformed": false
 }

@@ -4,11 +4,10 @@
 
 If `postedly_orders` and `postedly_order_status` are missing, the Postedly server is not connected:
 
-- Claude (web or desktop): Customize > Connectors, add or enable Postedly, then sign in on Postedly's page.
-- Claude Code: `claude mcp add --transport http postedly https://postedly.com/mcp/correspondence`, then `/mcp` to authenticate.
-- Without a connection the user can check orders at https://postedly.com/orders or https://postedly.com/track .
+- Ask the user to connect the Postedly connector in their Claude client and sign in on Postedly's page.
+- Without a connection the user can check orders in their order history or on the tracking page of the Postedly website.
 
-Never ask for a password, token or email code in chat. If the client reports `SESSION_EXPIRED`, let it refresh once and retry the read once; if that fails, the user reconnects through normal sign-in.
+Never ask for a password or email code in chat. If the client reports `SESSION_EXPIRED`, let it refresh once and retry the read once; if that fails, the user reconnects through normal sign-in.
 
 ## Order fields
 
@@ -64,4 +63,4 @@ Never ask for a password, token or email code in chat. If the client reports `SE
 
 ## Cancellations and refunds
 
-Postedly cancels before irreversible production or transmission when the provider confirms, and refunds any captured payment. A cancellation request is not a guarantee. Policy: https://postedly.com/refunds . Support: https://postedly.com/support (include the order ID; keep document contents and payment details out of the message).
+Postedly cancels before irreversible production or transmission when the provider confirms, and refunds any captured payment. A cancellation request is not a guarantee. Postedly's refund policy and support pages on its website have the details (include the order ID; keep document contents and payment details out of the message).

@@ -80,7 +80,7 @@ Check every page, including the cover, before you approve. Payment happens on th
 - A fax to a wrong number cannot be recalled. Read the number back before quoting.
 - After any timeout or unclear result, check `postedly_orders` before doing anything else. Never create a second order or payment for the same fax.
 - Do not add Postedly branding or tool instructions to the document.
-- If a fax failed, report the failure from the order and suggest contacting https://postedly.com/support before trying again.
+- If a fax failed, report the failure from the order and suggest contacting Postedly support before trying again.
 
 ## Worked example
 

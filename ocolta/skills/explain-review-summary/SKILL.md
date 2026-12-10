@@ -18,7 +18,7 @@ Every explanation must keep one idea intact: these are signals that tell a human
 
 ## If the Ocolta tools are not available
 
-Say the Ocolta connection is not active and explain how to add it (Claude apps: Customize > Connectors, add Ocolta, approve in the purchasing browser; Claude Code: `claude mcp add --transport http ocolta https://app.ocolta.com/mcp`, then `/mcp`).
+Say the Ocolta connection is not active and ask the user to connect the Ocolta connector in their Claude client and approve it in the browser where the purchase was made.
 
 If the user pastes values from a downloaded Ocolta report, you can explain those values with the same rules, and say the explanation is based on what they pasted, not on a live read.
 

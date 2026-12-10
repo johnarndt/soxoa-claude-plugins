@@ -14,7 +14,7 @@ Use this skill when the user has raw material (notes, pasted articles, job posts
 Do not use it to:
 - Research the account. Neither this skill nor the Intakra server looks anything up. Work only from what the user gives you.
 - Write outreach, emails, call scripts, sequences, LinkedIn messages, or any messaging. The Intakra plugin stops at evidence and review. If asked, say so plainly and offer to continue the evidence review instead.
-- Handle personal or confidential data. Account names are business names only. Leave out people's personal details, private CRM notes, deal values, credentials, and anything the user marks confidential.
+- Handle personal or confidential data. Account names are business names only. Leave out people's personal details, private CRM notes, deal values, passwords, and anything the user marks confidential.
 
 If the user already has structured evidence and just wants a score, use the `buying-signal-scoring` skill. If they need to define what a good-fit customer looks like first, use `fit-criteria-definition`.
 
@@ -43,7 +43,7 @@ The allowed `kind` values are exactly: `leadership_change`, `hiring`, `funding`,
 2. **Split facts from opinions.** For each sentence, decide: is it a fit fact (a stable trait such as size, industry, location, tooling), a signal (a dated event or change), or an opinion (a guess about budget, intent, or readiness)? Opinions do not become evidence.
 3. **Build `fitCriteria`.** One criterion per ICP trait, at most 8. Use `match` or `mismatch` only when the user's material states the fact. Use `unknown` when nothing supports either way, and say so in `evidence` (for example "No public information supplied about current tooling.").
 4. **Build `signals`.** One entry per distinct event, at most 10. Keep `evidence` to the observed fact. Put the reasoning in `relevanceToOffer` and hedge it ("may", "could", "might"). Copy the date the user gave into `observedAt`. Only use dates the material states; if the date is missing, leave `observedAt` out and list it as a gap.
-5. **Check every `sourceUrl`.** It must be a credential-free `https://` link. The server rejects `http://` links with an "Invalid params" error. Remove tracking tokens, login links, and signed URLs; if a link is not https or carries credentials, leave it out and note the gap.
+5. **Check every `sourceUrl`.** It must be a secure (https) link with no login details in it. The server rejects `http://` links with an "Invalid params" error. Remove tracking parameters, login links, and signed links; if a link is not https or carries login details, leave it out and note the gap.
 6. **Set `confidence` from the user's own certainty**, not yours: `high` for a primary source they read (company press release, filing), `medium` for secondhand reporting or an undated post, `low` for rumor or inference. Ask if unclear.
 7. **Show the structured evidence back** as a table and list the gaps (missing dates, missing sources, unknown fit traits). Ask the user to confirm or correct before any tool call.
 8. **Offer the next step.** With confirmation, call `score_buying_signal_evidence` (score) or `prepare_why_now_review` (review brief) with the exact JSON. Do not call either without the user asking for it or agreeing.
@@ -77,6 +77,6 @@ Ready to score? I can send this to Intakra's score_buying_signal_evidence tool.
 
 ## If the Intakra server is not connected
 
-Intake does not need the server. Do steps 1 to 7 and give the user the finished JSON. Tell them scoring needs the Intakra connector: in Claude, Customize > Connectors and add `https://intakra.com/mcp`; in Claude Code, `claude mcp add --transport http intakra https://intakra.com/mcp`. Do not present any score or disposition, because none was computed.
+Intake does not need the server. Do steps 1 to 7 and give the user the finished JSON. Tell them scoring needs the Intakra connector, which they can add in their Claude client with no sign-in. Do not present any score or disposition, because none was computed.
 
 See `references/worked-example.md` for a full example from pasted notes to tool-ready JSON.

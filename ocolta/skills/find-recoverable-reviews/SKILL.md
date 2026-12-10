@@ -10,15 +10,14 @@ This skill calls `list_recent_reviews` to show which completed Deep Reviews on t
 ## When not to use this skill
 
 - The user already has a review ID and wants it explained: go straight to `explain-review-summary`.
-- The user wants to run a new review or upload a document: that happens only in the Ocolta workspace (https://app.ocolta.com/workspace). Claude cannot start one.
+- The user wants to run a new review or upload a document: that happens only in the Ocolta workspace. Claude cannot start one.
 - The user wants reviews from a different purchase: the connection reads only the purchase chosen when connecting. They must reconnect and pick the other purchase.
 
 ## If the Ocolta tools are not available
 
 Say the Ocolta connection is not active and explain how to add it:
 
-- Claude apps: Customize > Connectors, add Ocolta (or install this plugin), then approve it in the purchasing browser.
-- Claude Code: `claude mcp add --transport http ocolta https://app.ocolta.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Ocolta connector in their Claude client and approve it in the browser where the Ocolta purchase was made.
 
 Without the tool, do not list or invent review IDs. You can still explain the recovery window below.
 

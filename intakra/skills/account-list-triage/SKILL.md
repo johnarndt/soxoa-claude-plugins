@@ -66,6 +66,6 @@ Not scored: <names and why (no signals, could not score)>
 
 ## If the Intakra server is not connected
 
-Explain that scoring needs the Intakra connector: in Claude, Customize > Connectors and add `https://intakra.com/mcp` (no sign-in); in Claude Code, `claude mcp add --transport http intakra https://intakra.com/mcp`. You can still organize the list into the shared frame and per-account evidence tables and point out which accounts lack dates, sources, or signals. Do not rank them or assign scores.
+Explain that scoring needs the Intakra connector, which they can add in their Claude client with no sign-in. You can still organize the list into the shared frame and per-account evidence tables and point out which accounts lack dates, sources, or signals. Do not rank them or assign scores.
 
 See `references/worked-example.md` for a three-account example.

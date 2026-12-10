@@ -11,14 +11,13 @@ This skill calls `get_connected_purchase` and tells the user, in one or two line
 
 - The user wants to see their completed reviews: use `find-recoverable-reviews`.
 - The user wants a specific review explained: use `explain-review-summary`.
-- The user wants to buy reviews, upload a document or run a new review. None of that is possible through the connection. Point them to the Ocolta workspace at https://app.ocolta.com/workspace, in the browser where they bought their reviews.
+- The user wants to buy reviews, upload a document or run a new review. None of that is possible through the connection. Point them to the Ocolta workspace, in the browser where they bought their reviews.
 
 ## If the Ocolta tools are not available
 
 Say the Ocolta connection is not active in this conversation, and explain how to add it:
 
-- Claude apps: Customize > Connectors, add Ocolta (or install this plugin), then approve the connection in the browser where the Ocolta purchase was made.
-- Claude Code: `claude mcp add --transport http ocolta https://app.ocolta.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Ocolta connector in their Claude client and approve it in the browser where the Ocolta purchase was made.
 
 Do not guess a review count or a purchase label. Without the tool you can only explain what the connection would show.
 
@@ -64,7 +63,7 @@ If `availableReviews` is 0, say so plainly. It does not mean the connection is b
 
 ## Worked example
 
-User: "Is Ocolta hooked up? How many reviews do I have?"
+User: "Is Ocolta connected? How many reviews do I have?"
 
 1. Call `get_connected_purchase` with `{}`.
 2. Result: `{ "label": "Ocolta existing review purchase", "synthetic": false, "availableReviews": 3, "access": "Categorical summaries from recoverable completed reviews" }`.

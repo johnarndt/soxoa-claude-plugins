@@ -17,4 +17,4 @@ description: Use when the user wants to change or grow the list of companies Int
 - Never call `add_accounts` or `request_accounts` without the user's yes to the exact domains or criteria in this conversation.
 - The plan's account limit applies. If the tool reports a limit, say so; do not retry around it.
 - Do not claim an added account already has findings or leads.
-- Not connected? Tell the user to run `/mcp` in Claude Code and sign in to `intakra` (https://intakra.com/agents).
+- Not connected? Ask the user to connect the Intakra connector in their Claude client and sign in.

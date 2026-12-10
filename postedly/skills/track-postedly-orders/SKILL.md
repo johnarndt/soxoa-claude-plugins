@@ -9,10 +9,10 @@ Read the payment and fulfillment status of orders that belong to the connected P
 
 Do not use this skill to:
 - Start a new send. Use the fax, letter, postcard or handwritten card skills.
-- Look up orders made from a different Postedly account or browser session. The tools only see orders owned by this connection. Orders the user paid for through a review link are also visible in their order history at https://postedly.com/orders .
+- Look up orders made from a different Postedly account or browser session. The tools only see orders owned by this connection. Orders the user paid for through a review link are also visible in their order history on the Postedly website.
 - Promise delivery dates or outcomes.
 
-If the Postedly tools are not available, read `references/order-states.md` (Not connected) and tell the user how to connect, or point them to https://postedly.com/track . Do not guess a status.
+If the Postedly tools are not available, read `references/order-states.md` (Not connected) and tell the user how to connect, or point them to Postedly's tracking page. Do not guess a status.
 
 ## Tools
 
@@ -29,7 +29,7 @@ Both are read-only. You may call them as often as needed.
 2. Read `paymentStatus` and `fulfillmentStatus` separately, then `timeline` and `evidence`. Use the tables in `references/order-states.md`.
 3. Answer with the template below. Quote dates and evidence exactly as returned.
 4. If `paymentStatus` is `checkout_pending` and the order has a `checkoutUrl`, the user has not finished paying. Tell them they can finish there. If `checkoutUrl` is null, say checkout has not been set up yet and suggest checking again shortly.
-5. If the user wants to cancel: report `canCancel` (a snapshot, not a guarantee). There is no cancel tool in this connection. Point them to their order page at https://postedly.com/orders or https://postedly.com/support with the order ID. A cancellation is confirmed only when the order shows it.
+5. If the user wants to cancel: report `canCancel` (a snapshot, not a guarantee). There is no cancel tool in this connection. Point them to their order page on the Postedly website, or Postedly support, with the order ID. A cancellation is confirmed only when the order shows it.
 
 ## After a timeout or "did it work?"
 

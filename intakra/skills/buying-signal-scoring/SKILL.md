@@ -37,7 +37,7 @@ Send no other fields. The schema rejects extras.
 ## Workflow
 
 1. **Check required inputs.** If `vendor.offer`, `vendor.idealCustomerProfile`, at least one fit criterion, or at least one signal is missing, ask. Do not invent any of them.
-2. **Pre-flight the evidence.** Confirm every `sourceUrl` starts with `https://` and has no credentials or tokens; drop it otherwise and tell the user. Confirm dates are `YYYY-MM-DD`. Trim any field over its limit (keep the facts, cut the filler). Rewrite `relevanceToOffer` in hedged terms if it states budget or intent as fact, and tell the user you did.
+2. **Pre-flight the evidence.** Confirm every `sourceUrl` starts with `https://` and has no login details in it; drop it otherwise and tell the user. Confirm dates are `YYYY-MM-DD`. Trim any field over its limit (keep the facts, cut the filler). Rewrite `relevanceToOffer` in hedged terms if it states budget or intent as fact, and tell the user you did.
 3. **Confirm with the user** if you restructured their material. A short "Here is what I will send" table is enough.
 4. **Call `score_buying_signal_evidence`** once with the JSON. Pass `asOfDate` only if the user named a review date or wants a reproducible result.
 5. **On error.** "Invalid params" means the input broke the schema. Check, in order: a non-https `sourceUrl`, a date not in `YYYY-MM-DD`, a `kind`/`assessment`/`confidence` value outside the enum, an empty or over-length string, more than 8 fit criteria or 10 signals, or an extra field. Fix and retry once. The tool is deterministic and stores nothing, so retrying the same input is safe and returns the same result for the same `asOfDate`. If it still fails or the server is unreachable, stop and tell the user. Never fill in a score yourself.
@@ -85,6 +85,6 @@ Intakra scored only what you supplied. It did not open any source, check any fac
 
 ## If the Intakra server is not connected
 
-Say the scorecard needs the Intakra connector: in Claude, Customize > Connectors and add `https://intakra.com/mcp` (no sign-in needed); in Claude Code, `claude mcp add --transport http intakra https://intakra.com/mcp`. You can still structure and pre-flight the evidence and list obvious gaps (missing dates, missing sources, unknown fit traits). Do not produce scores, a disposition, or anything that looks like tool output.
+Say the scorecard needs the Intakra connector, which they can add in their Claude client with no sign-in. You can still structure and pre-flight the evidence and list obvious gaps (missing dates, missing sources, unknown fit traits). Do not produce scores, a disposition, or anything that looks like tool output.
 
 See `references/worked-example.md` for a full request, call, and answer.
