@@ -19,8 +19,7 @@ The tool is read-only and uses no credits.
 
 Tell the user the Portravo connection is not active and how to add it:
 
-- Claude apps: Customize > Connectors, add Portravo (or install this plugin), then sign in.
-- Claude Code: `claude mcp add --transport http portravo https://portravo.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
 
 They can also download the workbook from the project page in Portravo after signing in. Do not produce a link or file yourself.
 
@@ -99,7 +98,7 @@ User: "Download the Excel estimate for Oak Lane duplex."
 1. `list_projects` with `{}` finds `{ "id": "prj_q81wz0kd2m5a7c3e", "name": "Oak Lane duplex", "status": "priced" }`.
 2. `export_reviewed_estimate` with `{ "project_id": "prj_q81wz0kd2m5a7c3e" }` returns:
    ```json
-   { "downloadUrl": "https://portravo.com/...", "filename": "Oak Lane duplex.xlsx", "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "expiresAt": "2026-10-18T17:05:00.000Z", "reviewUrl": "https://portravo.com/projects/prj_q81wz0kd2m5a7c3e" }
+   { "downloadUrl": "<workbook link>", "filename": "Oak Lane duplex.xlsx", "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "expiresAt": "2026-10-18T17:05:00.000Z", "reviewUrl": "<project page link>" }
    ```
 3. Reply with the success template, showing the link and that it expires in about five minutes.
 

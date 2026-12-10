@@ -71,7 +71,7 @@ Look at: FAQ page or sections, service pages.
 
 ## first_party_evidence: First-party evidence (weight 8)
 
-Look at: credentials, license numbers, insurance, policies, methods, dated case studies or project write-ups, named team members.
+Look at: qualifications, license numbers, insurance, policies, methods, dated case studies or project write-ups, named team members.
 - present: material claims ("licensed", "20 years", "award-winning") are backed by checkable details on the site.
 - partial: some claims backed, others unsupported.
 - missing: claims with no support, or no claims at all.

@@ -1,16 +1,16 @@
 # Portravo tool errors and what to do
 
-A failed Portravo tool call returns an error object with a `code` and a `message`, for example `{"error":{"code":"review_required","message":"Review every line and price the estimate in Portravo before exporting it.","reviewUrl":"https://portravo.com/projects"}}`. Read the `code`, act on the table below, and show the user the server's `message` in plain words. Do not guess at causes the message does not state.
+A failed Portravo tool call returns an error object with a `code` and a `message`, for example `{"error":{"code":"review_required","message":"Review every line and price the estimate in Portravo before exporting it.","reviewUrl":"<project page link>"}}`. Read the `code`, act on the table below, and show the user the server's `message` in plain words. Do not guess at causes the message does not state.
 
-These are the codes Portravo's connection can return today. If you see a code that is not listed, report the message as given and point the user to https://portravo.com/support.
+These are the codes Portravo's connection can return today. If you see a code that is not listed, report the message as given and point the user to Portravo support.
 
 ## Connection and account
 
 | Code | Meaning | What to do |
 | --- | --- | --- |
-| `invalid_token` | Not connected yet, or the connection expired or was revoked. | Ask the user to connect or reconnect Portravo and sign in again (Claude apps: Customize > Connectors; Claude Code: `/mcp`). Then retry read-only calls. For `run_takeoff`, follow "After a timeout or reconnect" below before any retry. |
+| `invalid_token` | Not connected yet, or the connection expired or was revoked. | Ask the user to connect or reconnect Portravo and sign in again (in their Claude client's connector list). Then retry read-only calls. For `run_takeoff`, follow "After a timeout or reconnect" below before any retry. |
 | `insufficient_scope` | The connection was approved without the permission this tool needs. | Ask the user to reconnect and approve the requested permissions. |
-| `onboarding_required` | The Portravo account has not finished setup. | Ask the user to sign in at https://portravo.com and complete account setup, then retry. |
+| `onboarding_required` | The Portravo account has not finished setup. | Ask the user to sign in to Portravo and complete account setup, then retry. |
 | `api_unavailable` | Portravo has external access turned off right now. | Tell the user the connection is temporarily unavailable; suggest trying later or contacting support. |
 | `service_unavailable` | Temporary server problem. | Retry once with the same `idempotency_key` and the same arguments. For `run_takeoff`, check `get_takeoff_status` and refresh the quote first (see below). If it fails again, stop and tell the user. |
 
@@ -27,7 +27,7 @@ These are the codes Portravo's connection can return today. If you see a code th
 
 ## Plan file problems (`attach_plan_pdf`)
 
-When a plan cannot be attached from chat, the error also carries the project page link (`uploadUrl` and `reviewUrl`, for example `https://portravo.com/projects/<id>`). Give the user that link and ask them to upload the PDF there. Then call `get_takeoff` to confirm the file and `preflight_takeoff` for the quote before `run_takeoff`.
+When a plan cannot be attached from chat, the error also carries the project page link (`uploadUrl` and `reviewUrl`). Give the user that link and ask them to upload the PDF there. Then call `get_takeoff` to confirm the file and `preflight_takeoff` for the quote before `run_takeoff`.
 
 | Code | Meaning | What to do |
 | --- | --- | --- |

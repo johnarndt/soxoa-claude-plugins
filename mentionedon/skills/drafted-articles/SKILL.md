@@ -17,4 +17,4 @@ description: Use when a MentionedOn customer wants the articles MentionedOn draf
 - Read-only. New drafts are made in MentionedOn and count against the plan's monthly allowance; this skill cannot create one.
 - Never publish, upload or post an article. The user publishes on their own site.
 - Do not add facts, prices, licenses or claims the business has not confirmed.
-- Not connected? In Claude Code run `/mcp`, pick `mentionedon` and sign in (https://mentioned-on.com/developers/mcp).
+- Not connected? Ask the user to connect the MentionedOn connector in their Claude client and sign in.

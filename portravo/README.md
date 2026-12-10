@@ -10,12 +10,12 @@ Portravo does not write takeoffs itself. When you run a takeoff, Portravo sends 
 - **Anthropic** runs the Claude models Portravo uses for some reading, checking and summary steps.
 - Requests reach both providers through **OpenRouter** (OpenRouter, Inc.), Portravo's model router.
 
-Portravo does not use your documents to train its own models. The providers' terms and Portravo's configured settings govern how they handle the data; see https://portravo.com/privacy. Your conversation with Claude is covered by Anthropic's terms.
+Portravo does not use your documents to train its own models. The providers' terms and Portravo's agreements with them govern how they handle the data; see https://portravo.com/privacy. Your conversation with Claude is covered by Anthropic's terms.
 
 ## What it connects to
 
-- **One remote MCP server:** `https://portravo.com/mcp` (Streamable HTTP). The plugin contacts nothing else and contains no scripts, hooks, or local servers.
-- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration. You sign in to Portravo and approve these permissions: `projects:read`, `projects:write`, `plans:write`, `extractions:write`, `estimates:read`, `offline_access`. The plugin stores no credentials; your Claude client holds the OAuth token.
+- **One remote MCP server:** `https://portravo.com/mcp` (Streamable HTTP). The plugin contacts nothing else and runs no code on your computer.
+- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration. You sign in to Portravo and approve these permissions: `projects:read`, `projects:write`, `plans:write`, `extractions:write`, `estimates:read`, `offline_access`. The plugin stores no sign-in data; your Claude client keeps the connection.
 - **Data sent to Portravo:** the tool arguments Claude sends on your behalf: project names, optional site addresses and pricing market codes, trade selections, project ids, idempotency keys, your approval to use credits with the approved credit ceiling, and plan PDFs you choose to attach (stored privately in your Portravo project).
 - **Data returned to Claude:** your account name and email, trade availability, credit requirements and existing balance, upload limits, published prices, project names and statuses, takeoff progress and completion limitations, takeoff lines (trade, description, quantity, unit, confidence, review status, notes), plan file names and page counts, pricing markets, and short-lived workbook download links.
 - **AI processing:** Portravo sends plan PDFs and trade selections through OpenRouter to models run by OpenAI (GPT-6 Astra) and Anthropic (Claude), which write the takeoff lines. See "AI models that write the takeoff" above.
@@ -49,11 +49,9 @@ Portravo does not use your documents to train its own models. The providers' ter
 
 You need a Portravo account (sign up at https://portravo.com). Each trade on a project uses one takeoff credit and the whole job uses three. Credits cost $75 per trade or $149 for the whole job pay as you go, or come with a monthly plan (see https://portravo.com/pricing). Takeoffs started from Claude use credits already in your balance; the plugin never buys credits or bills overage. Before you link an account, `preflight_takeoff` and `list_pricing_markets` already show trades, prices and markets.
 
-- **Claude directory:** install the bundle once it is published, or connect the published Portravo MCP connector now. Sign in to Portravo when Claude asks.
-- **Claude Code marketplace:** run `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install portravo@soxoa-plugins`. Run `/mcp` and authenticate Portravo.
-- **Connector only:** `claude mcp add --transport http portravo https://portravo.com/mcp` in Claude Code, or add `https://portravo.com/mcp` under Customize > Connectors in Claude apps.
+Add Portravo from the Claude plugin directory and sign in to Portravo when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
 
-To try it, download the sample plan at https://portravo.com/sample-plan.pdf and ask Claude to start a takeoff from it.
+To try it, use the sample plan on the Portravo site (https://portravo.com/sample-plan.pdf) and ask Claude to start a takeoff from it.
 
 ## Example prompts
 
@@ -65,7 +63,7 @@ To try it, download the sample plan at https://portravo.com/sample-plan.pdf and 
 
 ## Reviewer prompts
 
-Use the synthetic reviewer credentials provided privately in the Claude developer portal. Complete normal Portravo verification if prompted. The isolated reviewer fixture uses the [one-page review PDF](https://portravo.com/mcp-review/one-page-plan.pdf) and a bounded standard-engine allowance. The customer sample above is for customer accounts.
+Sign in with the reviewer account provided privately with this submission. Complete normal Portravo verification if prompted. The isolated reviewer fixture uses the [one-page review PDF](https://portravo.com/mcp-review/one-page-plan.pdf) and a bounded standard-engine allowance. The customer sample above is for customer accounts.
 
 These three prompts exercise reads on a connected account. They create no project, upload no file, and use no credits.
 

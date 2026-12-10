@@ -12,9 +12,9 @@ Soxoa is an AI automation studio for small and mid-size businesses: you talk thr
 | Transport | Streamable HTTP |
 | Authentication | None. No account, API key, or OAuth. |
 | Data sent | Only the tool arguments Claude builds from what you type: workflow names, weekly hours, low/medium/high ratings, system counts, headcount, hourly labor cost, and optional reclaimable share, working weeks, and implementation cost. For a pilot plan: the workflow's trigger, inputs, desired output, source and destination system names, current steps, review owner, risk level, a sensitive-data yes/no, success checks, and optional constraints. |
-| Data not sent | No files, emails, credentials, or system access. The skills tell Claude not to put customer names, account numbers, or secrets into workflow names. |
+| Data not sent | No files, emails, passwords, or system access. The skills tell Claude not to put customer names, account numbers, or secrets into workflow names. |
 
-The server calculates from the inputs in each request. According to the [MCP guide](https://soxoa.com/mcp-guide), it does not access a customer workspace, fetch external data, start a job, send a message, implement an automation, or persist business inputs. As with any website, the hosting provider processes ordinary request information such as IP address and request time (see the [privacy policy](https://soxoa.com/privacy)). The plugin has no hooks, scripts, or local servers and sends data nowhere else.
+The server calculates from the inputs in each request. According to the [MCP guide](https://soxoa.com/mcp-guide), it does not access a customer workspace, fetch external data, start a job, send a message, implement an automation, or persist business inputs. As with any website, the hosting provider processes ordinary request information such as IP address and request time (see the [privacy policy](https://soxoa.com/privacy)). The plugin runs no code on your computer and sends data nowhere else.
 
 ## Tools
 
@@ -39,9 +39,7 @@ All three tools are deterministic and idempotent: the same inputs always return 
 
 ## Setup
 
-- **Claude directory:** once the listing is approved, install Soxoa Automation Planning from the plugin directory. The connector is added automatically.
-- **Claude Code marketplace:** run `/plugin marketplace add johnarndt/soxoa-claude-plugins`, then `/plugin install soxoa@soxoa-plugins`.
-- **Connector only:** in Claude, go to Customize > Connectors and add a custom connector with URL `https://soxoa.com/mcp` and no authentication. In Claude Code, run `claude mcp add --transport http soxoa https://soxoa.com/mcp`.
+Add Soxoa Automation Planning from the Claude plugin directory. The connector is added automatically and needs no sign-in. Claude Code marketplace and connector-only setup are in the repository README.
 
 After connecting, Claude should list the three tools above.
 
@@ -71,11 +69,11 @@ After connecting, Claude should list the three tools above.
 - A pilot plan is a draft for people to review. The drafting prompt and tool suggestions it returns are not run by the plugin.
 - Sensitivity scenarios are run only with alternate values you supply.
 - Regulated, safety-critical, financial, medical, or legal judgment is never planned for full automation.
-- Do not enter credentials or sensitive business data. The tools need only names, numbers, and ratings.
+- Do not enter passwords or sensitive business data. The tools need only names, numbers, and ratings.
 
 ## Soxoa builds MCP servers too
 
-These tools are a small example of Soxoa's own work. If you want your own SaaS product usable by AI agents (a production MCP server with OAuth sign-in and directory listings), see https://soxoa.com/agent-ready. The skills never pitch this; Claude mentions it only if you ask.
+These tools are a small example of Soxoa's own work. If you want your own SaaS product usable by AI assistants (a production MCP server with OAuth sign-in and directory listings), see https://soxoa.com/agent-ready. The skills never pitch this; Claude mentions it only if you ask.
 
 ## Privacy, terms, support
 

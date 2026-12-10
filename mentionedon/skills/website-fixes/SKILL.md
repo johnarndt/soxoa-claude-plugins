@@ -25,4 +25,4 @@ The three tools that save need a paid or 7-day trial monitoring slot (Local is $
 - Never publish or edit the website. No tool here runs a paid AI scan.
 - A found fix does not prove better AI visibility.
 - Up to 20 website checks a day. If the limit is hit, say so and stop.
-- Not connected, or no monitoring slot? In Claude Code run `/mcp`, pick `mentionedon` and sign in; the trial or plan is started in MentionedOn (https://mentioned-on.com/developers/mcp).
+- Not connected, or no monitoring slot? Ask the user to connect the MentionedOn connector in their Claude client and sign in; the trial or plan is started in MentionedOn.

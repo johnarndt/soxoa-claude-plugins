@@ -91,8 +91,7 @@ Use the user's currency symbol. If the user never named a currency, write "in yo
 
 If `estimate_automation_roi` is not available, say so plainly and tell the user how to connect:
 
-- Claude apps: Customize > Connectors, add a custom connector with URL `https://soxoa.com/mcp`, no authentication.
-- Claude Code: `claude mcp add --transport http soxoa https://soxoa.com/mcp`
+- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
 
 Until it is connected you may still gather and confirm the inputs. If the user asks for numbers anyway, you may show the plain arithmetic from the "Reading the output" formulas, labelled "manual arithmetic, not a Soxoa tool result", using only values the user supplied (if they gave no share or weeks, state that you are using 60% and 48 weeks because those are the tool's documented defaults). Never present manual math as a tool result.
 

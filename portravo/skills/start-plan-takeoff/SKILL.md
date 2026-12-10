@@ -20,8 +20,7 @@ The takeoff produces extracted quantities with confidence scores. It is a starti
 
 If no `portravo` tools are connected, say so plainly and explain how to connect:
 
-- Claude apps: Customize > Connectors, add Portravo (or install this plugin), then sign in to Portravo when asked.
-- Claude Code: `claude mcp add --transport http portravo https://portravo.com/mcp`, then run `/mcp` and authenticate.
+- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
 
 Without the tools you can still help the user prepare: confirm the project name, address, market, and trades, and explain the steps below. Do not state a credit cost, claim a project was created, or claim a takeoff ran.
 
@@ -145,7 +144,7 @@ All values below are illustrative.
    ```json
    { "name": "Riverside workshop", "address": "1200 Garden Hwy, Sacramento, CA", "metro_code": "sacramento-ca", "trades": ["plumbing", "electrical"], "idempotency_key": "create-riverside-workshop-20261108a" }
    ```
-   Returns `{ "id": "prj_7k2m9q", "status": "draft", "reviewUrl": "https://portravo.com/projects/prj_7k2m9q" }`.
+   Returns `{ "id": "prj_7k2m9q", "status": "draft", "reviewUrl": "<project page link>" }`.
 4. The file is 12 KB and on disk, so `attach_plan_pdf`:
    ```json
    { "project_id": "prj_7k2m9q", "plan_inline": { "data_base64": "JVBERi0xLjcK...", "mime_type": "application/pdf", "file_name": "workshop.pdf" }, "idempotency_key": "attach-prj_7k2m9q-1" }

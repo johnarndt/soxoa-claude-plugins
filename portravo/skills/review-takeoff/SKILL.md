@@ -20,8 +20,7 @@ Quantities from Portravo are extracted from plans and need estimator review. Pre
 
 Say the Portravo connection is not active and explain how to add it:
 
-- Claude apps: Customize > Connectors, add Portravo (or install this plugin), then sign in.
-- Claude Code: `claude mcp add --transport http portravo https://portravo.com/mcp`, then `/mcp` to authenticate.
+- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
 
 If the user pastes takeoff lines or an exported sheet, you can summarize that text using the same rules below, and say the summary is based on what they pasted, not on a live read.
 
@@ -113,6 +112,6 @@ Check first
 Before pricing
 - 11 lines still pending review
 - 1 line with no assembly mapped
-Open in Portravo to review, map and price: https://portravo.com/projects/prj_7k2m9q
+Open in Portravo to review, map and price: <reviewUrl>
 These are extracted quantities for estimator review, not a bid.
 ```

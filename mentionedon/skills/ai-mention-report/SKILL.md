@@ -86,7 +86,7 @@ Sentiment when scored: <positive> positive, <neutral> neutral, <negative> negati
 
 ## If the MentionedOn tools are not connected
 
-If `summarize_scan_evidence` is not available, tell the user the MentionedOn connector is not connected. In Claude, add `https://mentioned-on.com/mcp` under Customize > Connectors (no sign-in). In Claude Code, run `claude mcp add --transport http mentionedon https://mentioned-on.com/mcp`. You may still tally the rows by hand using the same definitions, but label the result "manual tally by Claude, not a MentionedOn calculation", and do not present `evidenceStatements` or `limitations` as if the tool returned them.
+If `summarize_scan_evidence` is not available, tell the user the MentionedOn connector is not connected. Ask them to connect the MentionedOn connector in their Claude client; the public tools need no sign-in. You may still tally the rows by hand using the same definitions, but label the result "manual tally by Claude, not a MentionedOn calculation", and do not present `evidenceStatements` or `limitations` as if the tool returned them.
 
 ## Worked example
 

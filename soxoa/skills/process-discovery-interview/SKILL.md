@@ -94,8 +94,7 @@ Keep the notes column. It is the raw material for `pilot-scoping-checklist`.
 
 The interview works fully without the tools; only the final calculations need them. Tell the user how to connect:
 
-- Claude apps: Customize > Connectors, add a custom connector with URL `https://soxoa.com/mcp`, no authentication.
-- Claude Code: `claude mcp add --transport http soxoa https://soxoa.com/mcp`
+- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
 
 Give the user the finished intake sheet so they can run it later. Do not present scores, rankings, or ROI figures as tool results.
 

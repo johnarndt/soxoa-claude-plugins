@@ -104,7 +104,7 @@ Score: <readinessScore>/100, <assessment in plain words>, covering <evidenceCove
 
 ## If the MentionedOn tools are not connected
 
-If `analyze_discovery_readiness` is not available, tell the user the MentionedOn connector is not connected and how to add it: in Claude, open Customize > Connectors and add `https://mentioned-on.com/mcp` (no sign-in needed); in Claude Code run `claude mcp add --transport http mentionedon https://mentioned-on.com/mcp`. You can still collect and confirm the ten-signal evidence table and explain what each gap means, but do not produce a score, assessment label, or weights-based ranking and do not imply a tool ran.
+If `analyze_discovery_readiness` is not available, tell the user the MentionedOn connector is not connected and ask the user to connect the MentionedOn connector in their Claude client (the public tools need no sign-in). You can still collect and confirm the ten-signal evidence table and explain what each gap means, but do not produce a score, assessment label, or weights-based ranking and do not imply a tool ran.
 
 ## Worked example
 
@@ -123,7 +123,7 @@ After reading the home and contact pages the user named, and confirming the draf
     {"signal": "structured_data", "status": "missing", "evidence": "No application/ld+json block in home page source."},
     {"signal": "buyer_faq", "status": "missing", "evidence": "No FAQ page or Q&A section on home, services, or contact pages."},
     {"signal": "corroborating_profiles", "status": "unknown"},
-    {"signal": "crawlability", "status": "present", "evidence": "robots.txt allows all user agents; page text present in static HTML."}
+    {"signal": "crawlability", "status": "present", "evidence": "robots.txt allows all crawlers; page text present in static HTML."}
   ]
 }
 ```

@@ -62,8 +62,7 @@ Copy numbers exactly as returned. Quote `assumptions` and `guardrails` in the me
 
 Say the tools are not available and how to connect:
 
-- Claude apps: Customize > Connectors, add a custom connector with URL `https://soxoa.com/mcp`, no authentication.
-- Claude Code: `claude mcp add --transport http soxoa https://soxoa.com/mcp`
+- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
 
 You can still draft the memo skeleton with the confirmed inputs and assumptions, leaving result fields as "pending tool run". Do not fill scores, rankings, or ROI figures as if a tool produced them.
 

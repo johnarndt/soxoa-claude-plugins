@@ -12,13 +12,13 @@ MentionedOn shows a local business how AI assistants such as ChatGPT, Claude, Ge
 | Item | Detail |
 |---|---|
 | Remote MCP server | `https://mentioned-on.com/mcp` (the only address MentionedOn runs; Streamable HTTP, stateless) |
-| Authentication | None to connect, and none for the three public tools. The ten business tools need a MentionedOn account: the first time one is used, sign in with OAuth (in Claude Code: run `/mcp`, pick `mentionedon`, sign in in the browser) and approve `brands:read` and, for website fixes, `website:write`. Revoke the connection from your MentionedOn account at any time. |
+| Authentication | None to connect, and none for the three public tools. The ten business tools need a MentionedOn account: the first time one is used, sign in with OAuth and approve `brands:read` and, for website fixes, `website:write`. Revoke the connection from your MentionedOn account at any time. |
 | Price | Connecting and calls are free; there are no per-call charges. Business tools need a MentionedOn plan: Local is $99/month for one business, starting with a 7-day trial for first-time subscribers ($0 today, then $99/month, card required). The website-fix tools that save changes need a paid or trial monitoring slot. |
 | Data sent | Tool arguments only: business ids, saved revision numbers, business facts you confirm, a schema.org business type, a page URL on your own domain, and your confirmations. For the public tools: a business name, an optional page URL used as a label, signal or finding statuses with short notes, a goal and effort level, and the AI answer captures you recorded. |
 | Data returned | Saved checks with dates, scores, answer excerpts, competitors and cited sources; share-of-voice ranks; before/after evidence; drafted article Markdown; AI-referred visit counts; saved website facts, schema and copy with install status. |
 | Data stored | Public tool inputs are not saved. Website-fix tools save versioned facts, drafts and checks in your account, and only after you confirm. |
 
-The plugin contains no scripts, hooks or local servers and contacts nothing else. Only `inspect_business_website` and `verify_website_fixes` fetch pages, and only from your business's own site after you confirm you own it or may check it. No tool publishes to a website, changes billing or contacts anyone.
+The plugin runs no code on your computer and contacts nothing else. Only `inspect_business_website` and `verify_website_fixes` fetch pages, and only from your business's own site after you confirm you own it or may check it. No tool publishes to a website, changes billing or contacts anyone.
 
 ## Tools
 
@@ -53,22 +53,7 @@ The plugin contains no scripts, hooks or local servers and contacts nothing else
 
 ## Setup
 
-**Claude directory:** once the listing is approved, install MentionedOn from the plugin directory. The public tools need no sign-in; sign in to MentionedOn when Claude asks to use a business tool.
-
-**Claude Code marketplace:**
-
-```
-/plugin marketplace add johnarndt/soxoa-claude-plugins
-/plugin install mentionedon@soxoa-plugins
-```
-
-For the business tools, run `/mcp`, pick `mentionedon` and sign in.
-
-**Connector only (no skills):** in Claude, open Customize > Connectors and add `https://mentioned-on.com/mcp`. In Claude Code:
-
-```
-claude mcp add --transport http mentionedon https://mentioned-on.com/mcp
-```
+Add MentionedOn from the Claude plugin directory. The public tools need no sign-in; sign in to MentionedOn when Claude asks to use a business tool. Claude Code marketplace and connector-only setup are in the repository README.
 
 ## Example prompts
 

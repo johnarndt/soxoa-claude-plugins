@@ -96,8 +96,7 @@ Then offer, without running anything yet: an ROI estimate for the first workflow
 
 Tell the user the tool is not available and how to connect it:
 
-- Claude apps: Customize > Connectors, add a custom connector with URL `https://soxoa.com/mcp`, no authentication.
-- Claude Code: `claude mcp add --transport http soxoa https://soxoa.com/mcp`
+- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
 
 Without it you can still build and confirm the input table, and you may give qualitative observations (for example "high judgment and high error cost usually means keep a person in the loop"), clearly labelled as your own reading. Do not produce scores, a ranking presented as the tool's, or a `recommendedFirstWorkflow`.
 
