@@ -67,7 +67,7 @@ Answer template after quoting:
 Fax ready for your review (not sent yet)
 To: <recipient.name>, <recipient.fax>
 Pages: <document pages> including the Postedly cover page
-Total: $<amountCents / 100> USD, quote expires <expiresAt>
+Total: <amountCents / 100> USD, quote expires <expiresAt>
 Review and approve here: <checkout url>
 Check every page, including the cover, before you approve. Payment happens on that page, not in this chat.
 ```
@@ -101,4 +101,4 @@ User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm M
 
 4. The quote shows a 3-page final document (cover plus 2 pages). Report the total from `amountCents`, call `postedly_checkout`, and present:
 
-"Your fax to Dr. Lee's office (+1 512-555-0147) is ready for review: 3 pages including the cover, total $X.XX. Open the review link, check every page, then approve and pay there. I'll check the transmission result when you're done. Nothing has been sent yet."
+"Your fax to Dr. Lee's office (+1 512-555-0147) is ready for review: 3 pages including the cover, total X.XX USD. Open the review link, check every page, then approve and pay there. I'll check the transmission result when you're done. Nothing has been sent yet."

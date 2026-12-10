@@ -60,7 +60,7 @@ Answer template:
 Postcard ready for your review (not mailed yet)
 To: <recipient as quoted>
 Proof: front and back, with the address placed on the back
-Total: $<amountCents / 100> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
+Total: <amountCents / 100> USD, estimated delivery <estimatedDelivery>, quote expires <expiresAt>
 Review and approve here: <checkout url>
 Check both sides before you approve. Payment happens on that page, not in this chat.
 ```
