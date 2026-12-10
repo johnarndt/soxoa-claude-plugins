@@ -50,7 +50,7 @@ Lines with status `confirmed` or `edited` were already reviewed by a person. Men
 
 ## Trade summaries
 
-Within a trade, list the largest items by `qty` with their unit. If a trade has items in several units, list them separately (for example "framing: 254 lf of 2x6 wall, 14 ea headers"). Do not convert lf to sf or estimate materials from them.
+Within a trade, list the largest items by `qty` with their unit. If a trade has items in several units, list them separately (for example "framing: 254 lin ft of 2x6 wall, 14 each headers"). Do not convert linear feet to square feet or estimate materials from them.
 
 ## What the takeoff does not tell you
 
