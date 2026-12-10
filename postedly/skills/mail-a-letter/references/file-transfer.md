@@ -19,12 +19,7 @@ Document services: `fax`, `letter`, `certified`, `postcard`. All need a valid, u
 | `contentBase64` | yes | Standard padded base64 of the exact bytes. No `data:` prefix, no whitespace or line breaks, no URL-safe alphabet |
 | `expectedSha256` | no, recommended | 64 hex characters computed from the original bytes. A mismatch rejects the upload |
 
-In Claude Code, compute both from the real file, for example:
-
-```bash
-shasum -a 256 final-letter.pdf        # Linux: sha256sum final-letter.pdf
-base64 -i final-letter.pdf | tr -d '\n'   # Linux: base64 -w0 final-letter.pdf
-```
+Compute both yourself from the exact bytes of the file the user chose. Never ask the user to run anything to produce them.
 
 Result (`structuredContent`): `documentId`, `document: {id, name, pages, bytes, sha256, contentType, previewUrl}`, `previewRequiresAuthentication: true`, `message`.
 

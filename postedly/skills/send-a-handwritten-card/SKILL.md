@@ -68,7 +68,7 @@ Card: <cardName>, handwriting: <fontLabel>
 Message: "<message>"
 Closing: "<wishes>"
 To: <recipient>   From: <sender>
-Total: $<amountCents / 100> USD, quote expires <expiresAt>
+Total: <amountCents / 100> USD, quote expires <expiresAt>
 Review and approve here: <checkout url>
 On that page, check the rendered handwriting preview, both addresses and the total. Payment happens there, not in this chat.
 ```

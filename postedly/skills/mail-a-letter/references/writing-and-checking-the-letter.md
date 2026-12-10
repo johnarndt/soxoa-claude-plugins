@@ -29,14 +29,7 @@ Save it with a clear, final file name (for example `deposit-request-final.pdf`) 
 
 ## 4. Render and inspect every page
 
-Before upload, render each page to an image and look at it. In Claude Code, for example:
-
-```bash
-pdfinfo deposit-request-final.pdf            # page count and page size (612 x 792 pts = US Letter)
-pdftoppm -r 80 -png deposit-request-final.pdf page   # page-1.png, page-2.png, ...
-```
-
-Then open each image and check:
+Before upload, render each page to an image with the tools you have and look at it. Check:
 
 - The text is the approved wording, complete, with no placeholders.
 - Page size is US Letter portrait (612 x 792 points).
