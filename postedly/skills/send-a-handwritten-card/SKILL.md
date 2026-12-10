@@ -19,11 +19,11 @@ If the Postedly tools are not available, read `references/approval-and-errors.md
 
 | Need | Maps to | Rules |
 | --- | --- | --- |
-| Card | the `productId` option | Exact `id` string from `postedly_products` (digits, for example `"60539"`). Must be `available` true |
+| Card | the `productId` option | Exact `id` string from `postedly_products` (digits, for example 60539). Must be `available` true |
 | Handwriting style | the `fontLabel` option | Exact `label` from that card's `handwritingStyles` (for example `"Casual David"`). The style `id` is not accepted here |
 | Message | the `message` option | Required, plain text, not blank, at most the card's `maxMessageLength` (never above 1000) |
-| Closing | the `wishes` option | Optional, default `""`, at most the `maxWishesLength` option (never above 200) |
-| Quantity | the `quantity` option | Always `1` |
+| Closing | the `wishes` option | Optional, default empty, at most the `maxWishesLength` option (never above 200) |
+| Quantity | the `quantity` option | Always 1 |
 | Recipient | the recipient `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | All required except `address2`. `country` is `US` |
 | Sender | the sender `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | All required except `address2`. `country` is `US` |
 | Sender email | the sender `email` | Omit it. The connected account's verified email is used |
@@ -46,7 +46,7 @@ Quote arguments:
 - `service`: `handwritten`
 - `recipient`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
 - `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
-- `options`: `productId` `60539`; `fontLabel` "Casual David"; `message` (fill in); `wishes` (fill in); `quantity` `1`
+- `options`: `productId` 60539; `fontLabel` "Casual David"; `message` (fill in); `wishes` (fill in); `quantity` 1
 
 No `documentId`. Do not add other keys inside `options` for handwritten cards; the schema rejects them.
 
@@ -83,13 +83,13 @@ On that page, check the rendered handwriting preview, both addresses and the tot
 
 User: "Send a handwritten thank-you to my client Dana Kim, 200 Market St, Philadelphia PA 19106, for the referral. Sign it 'Gratefully, Chris'. I'm Chris Park, 45 Main St, Lansdale PA 19446."
 
-1. `postedly_services`: handwritten available. `postedly_products` with `service` `handwritten`: offer the available cards, the user picks "Sophisticated Thank You" (`id` `"333220"`, limits 500 / 200 / 500 in this example) and the style "Casual David".
+1. `postedly_services`: handwritten available. `postedly_products` with `service` `handwritten`: offer the available cards, the user picks "Sophisticated Thank You" (`id` 333220, limits 500 / 200 / 500 in this example) and the style "Casual David".
 2. Draft: "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them." (Count: well under the limit.) Closing: "Gratefully, Chris". User approves.
 3. Quote:
 
 - `service`: `handwritten`
-- `recipient`: `name` "Dana Kim"; `address1` "200 Market St"; `city` `Philadelphia`; `state` `PA`; `postalCode` `19106`; `country` `US`
-- `sender`: `name` "Chris Park"; `address1` "45 Main St"; `city` `Lansdale`; `state` `PA`; `postalCode` `19446`; `country` `US`
-- `options`: `productId` `333220`; `fontLabel` "Casual David"; `message` "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them."; `wishes` "Gratefully, Chris"; `quantity` `1`
+- `recipient`: `name` "Dana Kim"; `address1` "200 Market St"; `city` `Philadelphia`; `state` `PA`; `postalCode` 19106; `country` `US`
+- `sender`: `name` "Chris Park"; `address1` "45 Main St"; `city` `Lansdale`; `state` `PA`; `postalCode` 19446; `country` `US`
+- `options`: `productId` 333220; `fontLabel` "Casual David"; `message` "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them."; `wishes` "Gratefully, Chris"; `quantity` 1
 
 4. Present the snapshot and total with the template above, then the review link.
