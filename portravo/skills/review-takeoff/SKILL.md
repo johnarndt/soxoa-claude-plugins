@@ -95,9 +95,9 @@ User: "What still needs review on the Riverside workshop takeoff?"
 
 1. `list_projects` with `{}` returns a project `{ "id": "prj_7k2m9q", "name": "Riverside workshop", "status": "review", ... }`.
 2. `get_takeoff` with `{ "project_id": "prj_7k2m9q" }` returns 18 lines; 11 `pending`, 6 `confirmed`, 1 `edited`; `reviewRequired` is true. Among the pending lines:
-   - `drywall` "Gypsum board, interior walls" 2032 sf, confidence 0.4, notes "254 lf x 8 ft, ceiling height assumed", `assemblyId` null
-   - `roofing` "Asphalt shingles" 1450 sf, confidence 0.65, notes "plan area, pitch and overhang not applied"
-   - `electrical` "Duplex receptacle, 15A" 24 ea, confidence 0.92
+   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 0.4, notes "254 lin ft x 8 ft, ceiling height assumed", `assemblyId` null
+   - `roofing` "Asphalt shingles" 1450 sq ft, confidence 0.65, notes "plan area, pitch and overhang not applied"
+   - `electrical` "Duplex receptacle, 15A" 24 each, confidence 0.92
 3. Reply:
 
 ```
@@ -105,9 +105,9 @@ Riverside workshop (review, Sacramento, CA)
 Plan: workshop plans (4 pages)   Lines: 18 (11 pending, 7 reviewed, 0 rejected)
 
 Check first
-1. Gypsum board, interior walls: 2032 sf, 40% confidence. The note says the ceiling height was assumed (254 lf x 8 ft), and no assembly is mapped.
-2. Asphalt shingles: 1450 sf, 65%. Plan area only; pitch and overhang were not applied.
-3. Duplex receptacle, 15A: 24 ea, 92%. Likely from the schedule; a quick count check is enough.
+1. Gypsum board, interior walls: 2032 sq ft, 40% confidence. The note says the ceiling height was assumed (254 lin ft x 8 ft), and no assembly is mapped.
+2. Asphalt shingles: 1450 sq ft, 65%. Plan area only; pitch and overhang were not applied.
+3. Duplex receptacle, 15A: 24 each, 92%. Likely from the schedule; a quick count check is enough.
 
 Before pricing
 - 11 lines still pending review

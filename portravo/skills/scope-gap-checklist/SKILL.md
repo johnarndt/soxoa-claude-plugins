@@ -91,8 +91,8 @@ Leave out empty sections. Keep each RFI to one question.
 User: "Make me an RFI list for the Riverside workshop takeoff. I'm the GC."
 
 1. `get_takeoff` with `{ "project_id": "prj_7k2m9q" }` returns status `review`, 1 file with 4 pages, and lines including:
-   - drywall "Gypsum board, interior walls", 2032 sf, confidence 0.4, notes "254 lf x 8 ft, ceiling height assumed", `assemblyId` null
-   - roofing "Asphalt shingles", 1450 sf, confidence 0.65, notes "plan area, pitch and overhang not applied"
+   - drywall "Gypsum board, interior walls", 2032 sq ft, confidence 0.4, notes "254 lin ft x 8 ft, ceiling height assumed", `assemblyId` null
+   - roofing "Asphalt shingles", 1450 sq ft, confidence 0.65, notes "plan area, pitch and overhang not applied"
    - lines on pages 1 to 3, none on page 4
 2. `get_takeoff_status` reports these completion limitations: "Sheet A0 is a title block, skipped. No insulation or paint shown on wall types; not taken off."
 3. Reply:
@@ -102,8 +102,8 @@ Scope check: Riverside workshop  (18 lines, 1 plan file, 4 pages)
 Based only on Portravo's takeoff notes and confidence. Verify against the plans.
 
 Assumptions to confirm
-- [ ] Gypsum board, interior walls (2032 sf, page 2): "254 lf x 8 ft, ceiling height assumed". Confirm ceiling height.
-- [ ] Asphalt shingles (1450 sf, page 3): "plan area, pitch and overhang not applied". Confirm pitch and overhang.
+- [ ] Gypsum board, interior walls (2032 sq ft, page 2): "254 lin ft x 8 ft, ceiling height assumed". Confirm ceiling height.
+- [ ] Asphalt shingles (1450 sq ft, page 3): "plan area, pitch and overhang not applied". Confirm pitch and overhang.
 
 Not mapped to an assembly
 - [ ] Gypsum board, interior walls

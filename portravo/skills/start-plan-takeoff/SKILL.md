@@ -66,7 +66,7 @@ If the user only wants to know what a takeoff would cost or which trades are ava
 
 Follow this order. Never rebuild, retype, or "regenerate" PDF bytes from text you read in the conversation.
 
-1. **Host file reference.** If the host gives you a file reference for the attached PDF with both a file link and a file id, send `plan: { "download_url": ..., "file_id": ..., "mime_type": "application/pdf", "file_name": "<name>.pdf" }`. `download_url` and `file_id` are required; `file_name` must end in `.pdf` (5 to 200 characters, no slashes). The server only accepts file links the assistant host issued for a file the user attached; any other link is refused with `invalid_file_url`.
+1. **Host file reference.** If the host gives you a file reference for the attached PDF with both a file link and a file id, pass it as the `plan` argument, filling the link and file id fields that `attach_plan_pdf` lists, with the PDF type and the file's name (5 to 200 characters, ending in the PDF extension, no slashes). The link and file id are required. The server only accepts file links the assistant host issued for a file the user attached; any other link is refused with `invalid_file_url`.
 2. **Exact bytes, small files only.** If you can read the exact bytes of the file the user chose (confirm which file with the user first and read only that file) and the file is 32 KiB or smaller, send `plan_inline: { "data_base64": ..., "mime_type": "application/pdf", "file_name": "<name>.pdf" }`. The base64 must be canonical (standard alphabet, padded, no line breaks), at most 43,692 characters.
 3. **Otherwise, upload in Portravo.** Most real plan sets are larger than 32 KiB. Give the user the project `reviewUrl` and ask them to upload the PDF on the project page. If they come back and ask you to run it, call `get_takeoff` and `get_takeoff_status` first. Continue to the project quote (step 5) only if `files` has an entry, `project.status` is `draft`, and no run has started.
 
@@ -134,7 +134,7 @@ While the run is still going, say "The takeoff is still running" with the `revie
 
 ## Worked example
 
-User: "Start a Portravo plumbing and electrical takeoff for the Riverside workshop, 1200 Garden Hwy, Sacramento. Plan is ./plans/workshop.pdf."
+User: "Start a Portravo plumbing and electrical takeoff for the Riverside workshop, 1200 Garden Hwy, Sacramento. The plan PDF is attached."
 
 All values below are illustrative.
 
