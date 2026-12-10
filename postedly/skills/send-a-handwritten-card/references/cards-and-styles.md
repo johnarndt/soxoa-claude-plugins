@@ -26,7 +26,7 @@ The catalog changes. Never reuse a card ID or style label from memory or from an
 
 ## Counting characters
 
-The server counts `message.length + wishes.length` on the raw strings:
+The server counts the characters of the message plus the closing, on the raw text:
 
 - Every space, punctuation mark and line break counts as one character.
 - No separator is added between message and closing, and nothing is trimmed.

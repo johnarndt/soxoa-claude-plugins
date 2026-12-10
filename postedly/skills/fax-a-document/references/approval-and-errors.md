@@ -29,7 +29,7 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 
 - Relay the exact error, and whether it concerns the `sender` or `recipient`.
 - `address_unit_required`: the verifier needs an apartment, suite or unit. Ask the user for the real one. Never invent a unit, swap in a nearby address, or conclude a whole city is unsupported.
-- Only when the error has `details.canSendAsEntered: true` for a role:
+- Only when the error details mark `canSendAsEntered` as true for a role:
   1. Show the unchanged address and the verifier's warning.
   2. Ask: correct the address, or mail to it exactly as entered and accept the risk of failed delivery?
   3. Only after an explicit "as entered" answer, request a new `postedly_quote` with the same address and the `sendAsEntered` option set to true for the recipient, the sender, or both (both only if the user confirmed both).
