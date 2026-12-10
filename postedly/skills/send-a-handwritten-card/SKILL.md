@@ -32,25 +32,21 @@ Length rule: `message.length + wishes.length` (raw characters, spaces and line b
 
 ## Workflow
 
-1. **Check availability.** `postedly_services` with `{}`. Find `id: "handwritten"`. If `available` is false, report `unavailableReason` and stop.
-2. **List cards.** `postedly_products` with `{"service": "handwritten"}`. Show the available cards (name, description, image link). Visible does not mean orderable: use only cards with `available: true`.
+1. **Check availability.** `postedly_services` with no arguments. Find `id: "handwritten"`. If `available` is false, report `unavailableReason` and stop.
+2. **List cards.** `postedly_products` with `service` `handwritten`. Show the available cards (name, description, image link). Visible does not mean orderable: use only cards with `available: true`.
 3. **Choose a style.** Show style labels from the chosen card's `options.handwritingStyles`, with their sample `imageUrl` links. Let the user pick. If they do not care, suggest two or three and let them choose; do not pick silently.
 4. **Write the message with the user.** Draft it, show the exact text and closing, count characters against the card's limits, and get an explicit OK. Use only facts the user gave you.
 5. **Quote.** `postedly_quote` (arguments below). On errors, see `references/approval-and-errors.md`.
 6. **Review.** Read back `quote.handwritten`: `cardName`, `fontLabel`, `message`, `wishes`, `sender`, `recipient`, plus `cardImageUrl` and `fontImageUrl`. These images show the card design and a style sample, not the finished message. The review page can show a rendered preview of the actual message.
-7. **Review link.** `postedly_checkout` with `{"quoteId": "<quote.id>"}`. Give the user the `url`. Stop and wait.
+7. **Review link.** `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the `url`. Stop and wait.
 8. **Track** later with `postedly_order_status` or `postedly_orders`.
 
 Quote arguments:
 
-```json
-{
-  "service": "handwritten",
-  "recipient": { "name": "...", "address1": "...", "city": "...", "state": "..", "postalCode": "...", "country": "US" },
-  "sender": { "name": "...", "address1": "...", "city": "...", "state": "..", "postalCode": "...", "country": "US" },
-  "options": { "productId": "60539", "fontLabel": "Casual David", "message": "...", "wishes": "...", "quantity": 1 }
-}
-```
+- `service`: `handwritten`
+- `recipient`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
+- `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
+- `options`: `productId` `60539`; `fontLabel` "Casual David"; `message` (fill in); `wishes` (fill in); `quantity` `1`
 
 No `documentId`. Do not add other keys inside `options` for handwritten cards; the schema rejects them.
 
@@ -87,17 +83,13 @@ On that page, check the rendered handwriting preview, both addresses and the tot
 
 User: "Send a handwritten thank-you to my client Dana Kim, 200 Market St, Philadelphia PA 19106, for the referral. Sign it 'Gratefully, Chris'. I'm Chris Park, 45 Main St, Lansdale PA 19446."
 
-1. `postedly_services`: handwritten available. `postedly_products` `{"service":"handwritten"}`: offer the available cards, the user picks "Sophisticated Thank You" (`id` `"333220"`, limits 500 / 200 / 500 in this example) and the style "Casual David".
+1. `postedly_services`: handwritten available. `postedly_products` with `service` `handwritten`: offer the available cards, the user picks "Sophisticated Thank You" (`id` `"333220"`, limits 500 / 200 / 500 in this example) and the style "Casual David".
 2. Draft: "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them." (Count: well under the limit.) Closing: "Gratefully, Chris". User approves.
 3. Quote:
 
-```json
-{
-  "service": "handwritten",
-  "recipient": { "name": "Dana Kim", "address1": "200 Market St", "city": "Philadelphia", "state": "PA", "postalCode": "19106", "country": "US" },
-  "sender": { "name": "Chris Park", "address1": "45 Main St", "city": "Lansdale", "state": "PA", "postalCode": "19446", "country": "US" },
-  "options": { "productId": "333220", "fontLabel": "Casual David", "message": "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them.", "wishes": "Gratefully, Chris", "quantity": 1 }
-}
-```
+- `service`: `handwritten`
+- `recipient`: `name` "Dana Kim"; `address1` "200 Market St"; `city` `Philadelphia`; `state` `PA`; `postalCode` `19106`; `country` `US`
+- `sender`: `name` "Chris Park"; `address1` "45 Main St"; `city` `Lansdale`; `state` `PA`; `postalCode` `19446`; `country` `US`
+- `options`: `productId` `333220`; `fontLabel` "Casual David"; `message` "Dana, thank you so much for the referral. Your trust means a lot, and I'll take great care of them."; `wishes` "Gratefully, Chris"; `quantity` `1`
 
 4. Present the snapshot and total with the template above, then the review link.

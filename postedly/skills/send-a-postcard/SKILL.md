@@ -28,24 +28,20 @@ The message belongs in the artwork (on the back, inside the safe area). Do not p
 
 ## Workflow
 
-1. **Check availability and the template.** `postedly_services` with `{}`. Find `id: "postcard"`. If `available` is false, report `unavailableReason` and stop. Read its `documentRequirements`: `pageCount`, `orientation`, `bleedInches`, `finishedSizeInches`, `artworkSizeInches`, `templateUrl`. Always use these live values; the size can change.
+1. **Check availability and the template.** `postedly_services` with no arguments. Find `id: "postcard"`. If `available` is false, report `unavailableReason` and stop. Read its `documentRequirements`: `pageCount`, `orientation`, `bleedInches`, `finishedSizeInches`, `artworkSizeInches`, `templateUrl`. Always use these live values; the size can change.
 2. **Get or make the artwork.** If the user has a PDF, check it against the requirements. If you are making it, follow `references/postcard-artwork.md`.
 3. **Render and inspect both pages.** Right size, landscape, front then back, text inside the safe area, the back's address and barcode area left clear (see the template), no clipping or placeholder text.
 4. **Transfer the bytes.** `references/file-transfer.md` with `service: "postcard"`. Confirm `document.pages` is 2 and the hash matches.
 5. **Quote.** `postedly_quote`:
 
-```json
-{
-  "service": "postcard",
-  "documentId": "<documentId>",
-  "recipient": { "name": "...", "address1": "...", "city": "...", "state": "..", "postalCode": "...", "country": "US" },
-  "sender": { "name": "...", "address1": "...", "city": "...", "state": "..", "postalCode": "...", "country": "US" }
-}
-```
+- `service`: `postcard`
+- `documentId`: `<documentId>`
+- `recipient`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
+- `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `..`; `postalCode` (fill in); `country` `US`
 
    Size or page errors: fix the artwork and upload again. Address errors: `references/approval-and-errors.md` (Address problems).
 6. **Review the proof.** The quote's `document` is the two-page final proof with the postal address placed on the back. Check both pages for overlaps between your design and the address block.
-7. **Review link.** `postedly_checkout` with `{"quoteId": "<quote.id>"}`. Give the user the `url`. Stop and wait.
+7. **Review link.** `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the `url`. Stop and wait.
 8. **Track** later with `postedly_order_status` or `postedly_orders`.
 
 ## Reading the output

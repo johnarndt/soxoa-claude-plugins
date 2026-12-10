@@ -34,24 +34,20 @@ Optional fields that exist in the schema: `recipient.phone`, `recipient.email`, 
 
 ## Workflow
 
-1. **Check availability.** Call `postedly_services` with `{}`. Find the entry with `id: "fax"`. If `available` is false, report `unavailableReason` and stop. Note `startingPriceCents` as a starting price only. Never quote a price from memory.
+1. **Check availability.** Call `postedly_services` with no arguments. Find the entry with `id: "fax"`. If `available` is false, report `unavailableReason` and stop. Note `startingPriceCents` as a starting price only. Never quote a price from memory.
 2. **Confirm the document.** Identify the exact file (name it back to the user). Open or render it and confirm it is the intended, finished document with 5 or fewer pages. If it has blanks, sample text or a placeholder that conflicts with what the user wants, ask before going on.
 3. **Transfer the bytes.** Follow `references/file-transfer.md` with `service: "fax"`. Check the returned `document.pages` and `document.sha256`.
 4. **Quote.** Call `postedly_quote` (arguments below). If it fails, read `references/approval-and-errors.md` (Errors).
 5. **Review the proof with the user.** The quote's `document` is the final fax, including the generated cover page. Look at every page you can access, and tell the user to check every page on the review page too. Report the number, page count, total and expiry.
-6. **Get the review link.** Call `postedly_checkout` with `{"quoteId": "<quote.id>"}`. Give the user the returned `url`. They approve and pay there. Stop and wait.
+6. **Get the review link.** Call `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the returned `url`. They approve and pay there. Stop and wait.
 7. **Check the result.** When the user says they paid, or asks, call `postedly_order_status` with the order ID, or `postedly_orders` to find it. Report `paymentStatus` and `fulfillmentStatus` separately.
 
 Quote arguments:
 
-```json
-{
-  "service": "fax",
-  "documentId": "<documentId from the upload>",
-  "recipient": { "name": "...", "fax": "+1...", "country": "US" },
-  "sender": { "name": "...", "state": "TX", "postalCode": "78701", "country": "US" }
-}
-```
+- `service`: `fax`
+- `documentId`: "<documentId from the upload>"
+- `recipient`: `name` (fill in); `fax` `+1...`; `country` `US`
+- `sender`: `name` (fill in); `state` `TX`; `postalCode` `78701`; `country` `US`
 
 A quote is for one document and one recipient. To fax the same file to two numbers, make two separate quotes, each approved by the user.
 
@@ -86,18 +82,14 @@ Check every page, including the cover, before you approve. Payment happens on th
 
 User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm Maria Santos in Austin, 78701."
 
-1. `postedly_services` `{}` returns fax with `available: true`.
-2. The PDF `referral-form.pdf` has 2 pages and is filled in. Upload with `{"service":"fax","filename":"referral-form.pdf","contentBase64":"<real base64>","expectedSha256":"<real hash>"}`. Result: `document.pages: 2`, hash matches.
+1. `postedly_services` with no arguments returns fax with `available: true`.
+2. The PDF `referral-form.pdf` has 2 pages and is filled in. Upload with `service` `fax`, `filename` `referral-form.pdf`, `contentBase64` "<real base64>", `expectedSha256` "<real hash>". The result shows 2 pages and a matching hash.
 3. Quote:
 
-```json
-{
-  "service": "fax",
-  "documentId": "doc_...",
-  "recipient": { "name": "Dr. Lee's office", "fax": "+15125550147", "country": "US" },
-  "sender": { "name": "Maria Santos", "state": "TX", "postalCode": "78701", "country": "US" }
-}
-```
+- `service`: `fax`
+- `documentId`: `doc_...`
+- `recipient`: `name` "Dr. Lee's office"; `fax` `+15125550147`; `country` `US`
+- `sender`: `name` "Maria Santos"; `state` `TX`; `postalCode` `78701`; `country` `US`
 
 4. The quote shows a 3-page final document (cover plus 2 pages). Report the total from `amountCents`, call `postedly_checkout`, and present:
 

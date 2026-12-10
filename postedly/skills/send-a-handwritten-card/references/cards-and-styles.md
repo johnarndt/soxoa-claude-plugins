@@ -2,7 +2,7 @@
 
 ## Reading `postedly_products`
 
-Call with `{"service": "handwritten"}` (the only accepted value). Each product has:
+Call with `service` `handwritten` (the only accepted value). Each product has:
 
 | Field | Use |
 | --- | --- |
@@ -10,7 +10,7 @@ Call with `{"service": "handwritten"}` (the only accepted value). Each product h
 | `name`, `description` | Show to the user |
 | `imageUrl` | Card design image. Share the link so the user can look |
 | `available` | Only `true` cards can be ordered |
-| `options.handwritingStyles` | List of `{id, label, imageUrl}`. Pass the exact `label` as `options.fontLabel` |
+| `options.handwritingStyles` | List of styles, each with `id`, `label` and `imageUrl`. Pass the exact `label` as the `fontLabel` option |
 | `options.maxMessageLength` | Maximum message characters for this card |
 | `options.maxWishesLength` | Maximum closing characters |
 | `options.combinedCharacterLimit` | Maximum for message plus closing together |
@@ -46,7 +46,7 @@ When you are close to the limit, tell the user the exact count and suggest speci
 
 - Short paragraphs read better in handwriting. A line break is fine but counts as a character.
 - Avoid emoji and special symbols; plain text only.
-- No signature codes, QR codes, template fields like `{first_name}`, or links that need to be clicked.
+- No signature codes, QR codes, fill-in template fields, or links that need to be clicked.
 - Put the sign-off in `wishes` (for example "Warmly, Sam") rather than at the end of the message, so it is placed as a closing.
 
 ## The quote snapshot
