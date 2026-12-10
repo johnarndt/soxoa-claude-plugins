@@ -32,7 +32,7 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 - Only when the error has `details.canSendAsEntered: true` for a role:
   1. Show the unchanged address and the verifier's warning.
   2. Ask: correct the address, or mail to it exactly as entered and accept the risk of failed delivery?
-  3. Only after an explicit "as entered" answer, request a new `postedly_quote` with the same address and `options.sendAsEntered: {"recipient": true}` or with `sender` `true` (both true only if the user confirmed both).
+  3. Only after an explicit "as entered" answer, request a new `postedly_quote` with the same address and the `sendAsEntered` option set to true for the recipient, the sender, or both (both only if the user confirmed both).
   4. Show every entry of the returned `addressWarnings` (`role`, `code`, `message`, `address`) with the proof and total. The user accepts the delivery risk on the review page, not in chat.
 - `sendAsEntered` is for postal mail only (letter, certified, postcard) and only after an eligible failed check. It never fixes malformed data, missing fields, unsupported destinations or provider outages.
 

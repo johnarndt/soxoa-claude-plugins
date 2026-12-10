@@ -60,7 +60,7 @@ Quote arguments:
 - `recipient`: `name` (fill in); `address1` (fill in); `address2` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 - `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 
-Leave out `address2` when there is none. Add the options `sendAsEntered` only in the exact case described in the reference.
+Leave out `address2` when there is none. Add the `sendAsEntered` option only in the exact case described in the reference.
 
 ## Reading the output
 

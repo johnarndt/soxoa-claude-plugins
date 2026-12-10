@@ -24,7 +24,7 @@ If the Postedly tools are not available, read `references/approval-and-errors.md
 | Sender name and full return address | the sender `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Same rules |
 | Sender email | the sender `email` | Omit it. The connected account's verified email is used |
 
-The message belongs in the artwork (on the back, inside the safe area). Do not put it in the options `message`.
+The message belongs in the artwork (on the back, inside the safe area). Do not put it in the `message` option.
 
 ## Workflow
 
