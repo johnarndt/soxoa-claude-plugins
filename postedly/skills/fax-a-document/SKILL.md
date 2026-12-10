@@ -23,7 +23,7 @@ Ask only for what is missing. Never invent a number, name or address.
 | --- | --- | --- |
 | The final PDF | `postedly_upload_document` or the handoff | Unencrypted PDF, at most 10 MiB, up to 5 document pages (the cover is added on top) |
 | Recipient name | the recipient `name` | Required, 2 to 120 characters. A fax number alone does not identify a person |
-| Recipient fax number | the recipient `fax` | Required. US number in +1 format, for example `+15125550147`. Read it back to the user before quoting |
+| Recipient fax number | the recipient `fax` | Required. US number in +1 format, for example +15125550147. Read it back to the user before quoting |
 | Recipient country | the recipient `country` | `US` |
 | Sender name | the sender `name` | Required, 2 to 120 characters |
 | Sender billing state and ZIP | the sender `state`, the sender `postalCode` | Required for fax. `address1` and `city` are accepted if the user gives them |
@@ -47,7 +47,7 @@ Quote arguments:
 - `service`: `fax`
 - `documentId`: "<documentId from the upload>"
 - `recipient`: `name` (fill in); `fax` (the US number in +1 format); `country` `US`
-- `sender`: `name` (fill in); `state` `TX`; `postalCode` `78701`; `country` `US`
+- `sender`: `name` (fill in); `state` `TX`; `postalCode` 78701; `country` `US`
 
 A quote is for one document and one recipient. To fax the same file to two numbers, make two separate quotes, each approved by the user.
 
@@ -88,8 +88,8 @@ User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm M
 
 - `service`: `fax`
 - `documentId`: the ID the upload returned
-- `recipient`: `name` "Dr. Lee's office"; `fax` `+15125550147`; `country` `US`
-- `sender`: `name` "Maria Santos"; `state` `TX`; `postalCode` `78701`; `country` `US`
+- `recipient`: `name` "Dr. Lee's office"; `fax` +15125550147; `country` `US`
+- `sender`: `name` "Maria Santos"; `state` `TX`; `postalCode` 78701; `country` `US`
 
 4. The quote shows a 3-page final document (cover plus 2 pages). Report the total from `amountCents`, call `postedly_checkout`, and present:
 

@@ -101,7 +101,7 @@ User: "Write a letter to my landlord, Pine Street Properties, 410 Pine St, Suite
 
 - `service`: `certified`
 - `documentId`: the ID the upload returned
-- `recipient`: `name` "Pine Street Properties"; `address1` "410 Pine St"; `address2` "Suite 200"; `city` `Sacramento`; `state` `CA`; `postalCode` `95814`; `country` `US`
-- `sender`: `name` "Jordan Reyes"; `address1` "1500 J St"; `address2` "Apt 12"; `city` `Sacramento`; `state` `CA`; `postalCode` `95811`; `country` `US`
+- `recipient`: `name` "Pine Street Properties"; `address1` "410 Pine St"; `address2` "Suite 200"; `city` `Sacramento`; `state` `CA`; `postalCode` 95814; `country` `US`
+- `sender`: `name` "Jordan Reyes"; `address1` "1500 J St"; `address2` "Apt 12"; `city` `Sacramento`; `state` `CA`; `postalCode` 95811; `country` `US`
 
 5. Present the proof page count, total from `amountCents`, and estimate, then the `postedly_checkout` link: "Nothing is mailed until you approve and pay on that page. I'll check tracking afterward."

@@ -26,7 +26,7 @@ If the live values differ, use the live values.
 
 ## Check before upload
 
-Render both pages (in Claude Code, for example `pdfinfo postcard.pdf` and `pdftoppm -r 100 -png postcard.pdf side`) and look at each image:
+Render both pages to images with the tools you have and look at each image:
 
 - Two pages, landscape, exact artwork size.
 - Front first, back second.
