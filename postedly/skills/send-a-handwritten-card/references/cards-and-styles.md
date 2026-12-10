@@ -6,15 +6,15 @@ Call with `service` `handwritten` (the only accepted value). Each product has:
 
 | Field | Use |
 | --- | --- |
-| `id` | Pass as the options `productId`, as a string of digits |
+| `id` | Pass as the `productId` option, as a string of digits |
 | `name`, `description` | Show to the user |
 | `imageUrl` | Card design image. Share the link so the user can look |
 | `available` | Only `true` cards can be ordered |
-| the options `handwritingStyles` | List of styles, each with `id`, `label` and `imageUrl`. Pass the exact `label` as the `fontLabel` option |
-| the options `maxMessageLength` | Maximum message characters for this card |
-| the options `maxWishesLength` | Maximum closing characters |
-| the options `combinedCharacterLimit` | Maximum for message plus closing together |
-| the options `previewKind` | `design_and_style_samples`: the catalog images are the card design and a style sample, not the finished message |
+| the `handwritingStyles` option | List of styles, each with `id`, `label` and `imageUrl`. Pass the exact `label` as the `fontLabel` option |
+| the `maxMessageLength` option | Maximum message characters for this card |
+| the `maxWishesLength` option | Maximum closing characters |
+| the `combinedCharacterLimit` option | Maximum for message plus closing together |
+| the `previewKind` option | `design_and_style_samples`: the catalog images are the card design and a style sample, not the finished message |
 
 The catalog changes. Never reuse a card ID or style label from memory or from an earlier conversation; read it fresh. Example values seen in the public catalog (for orientation only): cards such as "Just A Note", "Sophisticated Thank You", "Happy Birthday Tiered Cake", "Simple Script", "With Sympathy White Flowers" and "Classy Congratulations", each with dozens of styles and limits of 500 message, 200 closing, 500 combined.
 

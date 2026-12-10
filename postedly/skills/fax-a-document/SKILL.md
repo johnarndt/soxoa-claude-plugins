@@ -46,7 +46,7 @@ Quote arguments:
 
 - `service`: `fax`
 - `documentId`: "<documentId from the upload>"
-- `recipient`: `name` (fill in); `fax` `+1...`; `country` `US`
+- `recipient`: `name` (fill in); `fax` (the US number in +1 format); `country` `US`
 - `sender`: `name` (fill in); `state` `TX`; `postalCode` `78701`; `country` `US`
 
 A quote is for one document and one recipient. To fax the same file to two numbers, make two separate quotes, each approved by the user.
@@ -87,7 +87,7 @@ User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm M
 3. Quote:
 
 - `service`: `fax`
-- `documentId`: `doc_...`
+- `documentId`: the ID the upload returned
 - `recipient`: `name` "Dr. Lee's office"; `fax` `+15125550147`; `country` `US`
 - `sender`: `name` "Maria Santos"; `state` `TX`; `postalCode` `78701`; `country` `US`
 
