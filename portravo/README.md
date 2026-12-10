@@ -45,11 +45,11 @@ Portravo does not use your documents to train its own models. The providers' ter
 | `export-reviewed-estimate` | Download the Excel estimate, or learn exactly what to finish in Portravo first. |
 | `scope-gap-checklist` | Build a checklist of assumptions and omitted scope from the takeoff's notes, with draft RFI questions. |
 
-## Setup
+## Account and credits
 
 You need a Portravo account (sign up at https://portravo.com). Each trade on a project uses one takeoff credit and the whole job uses three. Credits cost $75 per trade or $149 for the whole job pay as you go, or come with a monthly plan (see https://portravo.com/pricing). Takeoffs started from Claude use credits already in your balance; the plugin never buys credits or bills overage. Before you link an account, `preflight_takeoff` and `list_pricing_markets` already show trades, prices and markets.
 
-Add Portravo from the Claude plugin directory and sign in to Portravo when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
+Sign in to Portravo the first time Claude asks.
 
 To try it, use the sample plan on the Portravo site (https://portravo.com/sample-plan.pdf) and ask Claude to start a takeoff from it.
 

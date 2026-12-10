@@ -27,7 +27,7 @@ They can also download the workbook from the project page in Portravo after sign
 
 | Need | Tool argument | Rules |
 | --- | --- | --- |
-| Which project | `export_reviewed_estimate.project_id` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. |
+| Which project | `project_id` for `export_reviewed_estimate` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. |
 
 If the user names the project, find its id with `list_projects` (page with `nextOffset` until null) and match on `name` or `address`. Ask if more than one matches.
 
