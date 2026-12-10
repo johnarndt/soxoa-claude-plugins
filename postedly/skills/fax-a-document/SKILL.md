@@ -22,24 +22,24 @@ Ask only for what is missing. Never invent a number, name or address.
 | Need | Maps to | Rules |
 | --- | --- | --- |
 | The final PDF | `postedly_upload_document` or the handoff | Unencrypted PDF, at most 10 MiB, up to 5 document pages (the cover is added on top) |
-| Recipient name | `recipient.name` | Required, 2 to 120 characters. A fax number alone does not identify a person |
-| Recipient fax number | `recipient.fax` | Required. US number in +1 format, for example `+15125550147`. Read it back to the user before quoting |
-| Recipient country | `recipient.country` | `US` |
-| Sender name | `sender.name` | Required, 2 to 120 characters |
-| Sender billing state and ZIP | `sender.state`, `sender.postalCode` | Required for fax. `address1` and `city` are accepted if the user gives them |
-| Sender country | `sender.country` | `US` |
-| Sender email | `sender.email` | Omit it. Postedly uses the connected account's verified email |
+| Recipient name | the recipient `name` | Required, 2 to 120 characters. A fax number alone does not identify a person |
+| Recipient fax number | the recipient `fax` | Required. US number in +1 format, for example `+15125550147`. Read it back to the user before quoting |
+| Recipient country | the recipient `country` | `US` |
+| Sender name | the sender `name` | Required, 2 to 120 characters |
+| Sender billing state and ZIP | the sender `state`, the sender `postalCode` | Required for fax. `address1` and `city` are accepted if the user gives them |
+| Sender country | the sender `country` | `US` |
+| Sender email | the sender `email` | Omit it. Postedly uses the connected account's verified email |
 
-Optional fields that exist in the schema: `recipient.phone`, `recipient.email`, `sender.phone` (max 30 characters). Do not ask for them unless the user offers them.
+Optional fields that exist in the schema: the recipient `phone`, the recipient `email`, the sender `phone` (max 30 characters). Do not ask for them unless the user offers them.
 
 ## Workflow
 
-1. **Check availability.** Call `postedly_services` with no arguments. Find the entry with `id: "fax"`. If `available` is false, report `unavailableReason` and stop. Note `startingPriceCents` as a starting price only. Never quote a price from memory.
+1. **Check availability.** Call `postedly_services` with no arguments. Find the entry with `id` `fax`. If `available` is false, report `unavailableReason` and stop. Note `startingPriceCents` as a starting price only. Never quote a price from memory.
 2. **Confirm the document.** Identify the exact file (name it back to the user). Open or render it and confirm it is the intended, finished document with 5 or fewer pages. If it has blanks, sample text or a placeholder that conflicts with what the user wants, ask before going on.
-3. **Transfer the bytes.** Follow `references/file-transfer.md` with `service: "fax"`. Check the returned `document.pages` and `document.sha256`.
+3. **Transfer the bytes.** Follow `references/file-transfer.md` with `service` `fax`. Check the returned document `pages` and the document `sha256`.
 4. **Quote.** Call `postedly_quote` (arguments below). If it fails, read `references/approval-and-errors.md` (Errors).
 5. **Review the proof with the user.** The quote's `document` is the final fax, including the generated cover page. Look at every page you can access, and tell the user to check every page on the review page too. Report the number, page count, total and expiry.
-6. **Get the review link.** Call `postedly_checkout` with `quoteId` `<quote.id>`. Give the user the returned `url`. They approve and pay there. Stop and wait.
+6. **Get the review link.** Call `postedly_checkout` with `quoteId` `<quote id>`. Give the user the returned `url`. They approve and pay there. Stop and wait.
 7. **Check the result.** When the user says they paid, or asks, call `postedly_order_status` with the order ID, or `postedly_orders` to find it. Report `paymentStatus` and `fulfillmentStatus` separately.
 
 Quote arguments:
@@ -54,16 +54,16 @@ A quote is for one document and one recipient. To fax the same file to two numbe
 ## Reading the output
 
 - Quote: `id`, `service`, `amountCents` (total in cents, `currency` USD), `lineItems`, `expiresAt`, `estimatedDelivery`, `summary`, `recipient`, `sender`, `document` (the final proof).
-- Checkout: `url` (private review page), `requiresBrowserApproval: true`, `expiresAt`, `instructions`.
-- Order: see the state tables in `references/approval-and-errors.md`. For fax, `paymentStatus: authorized` is a normal hold before transmission. `fulfillmentStatus: sent` can mean transmission is still in progress. `delivered` means the receiving machine confirmed all approved pages.
+- Checkout: `url` (private review page), `requiresBrowserApproval` true, `expiresAt`, `instructions`.
+- Order: see the state tables in `references/approval-and-errors.md`. For fax, `paymentStatus` `authorized` is a normal hold before transmission. `fulfillmentStatus` `sent` can mean transmission is still in progress. `delivered` means the receiving machine confirmed all approved pages.
 
 Answer template after quoting:
 
 ```
 Fax ready for your review (not sent yet)
-To: <recipient.name>, <recipient.fax>
+To: <recipient name>, <recipient fax>
 Pages: <document pages> including the Postedly cover page
-Total: <amountCents / 100> USD, quote expires <expiresAt>
+Total: <total in dollars> USD, quote expires <expiresAt>
 Review and approve here: <checkout url>
 Check every page, including the cover, before you approve. Payment happens on that page, not in this chat.
 ```
@@ -82,7 +82,7 @@ Check every page, including the cover, before you approve. Payment happens on th
 
 User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm Maria Santos in Austin, 78701."
 
-1. `postedly_services` with no arguments returns fax with `available: true`.
+1. `postedly_services` with no arguments returns fax with `available` true.
 2. The PDF `referral-form.pdf` has 2 pages and is filled in. Upload with `service` `fax`, `filename` `referral-form.pdf`, `contentBase64` "<real base64>", `expectedSha256` "<real hash>". The result shows 2 pages and a matching hash.
 3. Quote:
 

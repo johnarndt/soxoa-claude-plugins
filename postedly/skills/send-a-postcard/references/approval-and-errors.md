@@ -5,17 +5,17 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 ## Connection
 
 - Connector: Postedly's correspondence connector, which sends letters, faxes, postcards and cards.
-- Auth: OAuth 2.0 with dynamic client registration. Scopes: `orders:read` (read the connected account's orders), `quotes:write` (upload documents, prepare upload handoffs, create quotes), `checkout:write` (get review links).
+- Auth: OAuth 2.0 with dynamic client registration. The user approves three permissions: read the connected account's orders; upload documents, prepare upload handoffs and create quotes; and get review links.
 - The client runs the sign-in. The user verifies their email and approves scopes on Postedly's own consent page in a browser. Never ask for a password or any sign-in or email verification code in chat.
 - Not connected? The tools `postedly_services`, `postedly_quote` and so on will be missing. Ask the user to connect the Postedly connector in their Claude client and sign in on Postedly's page, or to send it themselves on the Postedly website.
 - Without the connection you can still draft and check content, gather addresses and explain requirements. Never say a quote, price, proof or order exists when no tool ran.
 
 ## Sender email
 
-- For a connected account, omit `sender.email` in `postedly_quote`. Postedly fills it from the account's verified email.
+- For a connected account, omit the sender `email` in `postedly_quote`. Postedly fills it from the account's verified email.
 - Ask only for the missing sender name and the postal or billing fields the service needs.
 - Never guess an email. Never ask for a verification code in chat. An explicitly supplied email is never overwritten, and an empty or invalid value is an error, so leave the field out rather than sending "".
-- The person paying verifies their own receipt email on the review page. Do not change `sender.email`, reconnect or requote just to route a receipt.
+- The person paying verifies their own receipt email on the review page. Do not change the sender `email`, reconnect or requote just to route a receipt.
 
 ## Approval and payment
 
@@ -38,13 +38,13 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 
 ## Errors
 
-Tool failures come back with `isError: true` and `structuredContent.error.{code, message, details?}`.
+Tool failures come back with `isError` true and `structuredContent.error.{code, message, details?}`.
 
 | Situation | What to do |
 | --- | --- |
 | `SESSION_EXPIRED` or expired access | Let the client refresh once and retry the read once. If that fails, ask the user to reconnect through normal sign-in. Never start a guest session instead. |
 | Missing tool or insufficient scope | Report the exact missing tool or scope and have the user fix the connection. |
-| `SERVICE_UNAVAILABLE` or `available: false` | Report it. Do not quote or check out that channel. |
+| `SERVICE_UNAVAILABLE` or `available` false | Report it. Do not quote or check out that channel. |
 | A failed `postedly_services` call | Availability is unknown, not false. Retry once; if it fails again, say availability is unconfirmed. |
 | `INVALID_INPUT` or a layout or page error | Relay the message and fix the input or file with the user. |
 | `INTERNAL_ERROR`, timeout or any uncertain result after checkout | Do not repeat a send or payment. Call `postedly_orders` or `postedly_order_status` first and report what exists. |
@@ -53,7 +53,7 @@ A tool failure is never permission to silently change the document, card, text, 
 
 ## Make & send an object (beta)
 
-`postedly_services` also lists `object`: simple plastic 3D printed objects, `beta: true`, `priceType: "custom"`, `quoteMode: "manual"`, `available: false`, with a `quoteUrl` for its request page. If the user asks for this, give them the `quoteUrl` as a link on the Postedly website. The form prepares an email the user sends from their own mail app with a ready STL or 3MF model, or a request for paid design help. Never upload model files with the document tools, and never call `postedly_quote` or `postedly_checkout` for `object`. Postedly replies with a custom quote that the user approves separately.
+`postedly_services` also lists `object`: simple plastic 3D printed objects, `beta` true, `priceType` `custom`, `quoteMode` `manual`, `available` false, with a `quoteUrl` for its request page. If the user asks for this, give them the `quoteUrl` as a link on the Postedly website. The form prepares an email the user sends from their own mail app with a ready STL or 3MF model, or a request for paid design help. Never upload model files with the document tools, and never call `postedly_quote` or `postedly_checkout` for `object`. Postedly replies with a custom quote that the user approves separately.
 
 ## Order states
 
