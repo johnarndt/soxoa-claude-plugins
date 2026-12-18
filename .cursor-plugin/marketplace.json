@@ -1,0 +1,5 @@
+{
+  "name": "soxoa-plugins",
+  "owner": {"name": "Soxoa LLC"},
+  "plugins": [{"name": "intakra", "source": "intakra", "description": "Review buying-signal evidence and changes at your tracked accounts."}]
+}
