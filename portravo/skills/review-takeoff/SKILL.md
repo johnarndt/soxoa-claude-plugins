@@ -97,7 +97,7 @@ User: "What still needs review on the Riverside workshop takeoff?"
 
 1. `list_projects` with no arguments returns a project named Riverside workshop, with the id prj_7k2m9q and the status `review`.
 2. `get_takeoff` with that project id returns 18 lines; 11 `pending`, 6 `confirmed`, 1 `edited`; `reviewRequired` is true. Among the pending lines:
-   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 40 percent, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
+   - `drywall` "Drywall sheets, interior walls" 2032 sq ft, confidence 40 percent, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
    - `roofing` "Asphalt shingles" 1450 sq ft, confidence 65 percent, notes "plan area, pitch and overhang not applied"
    - `electrical` "Duplex receptacle, 15A" 24 each, confidence 92 percent
 3. Reply:
@@ -107,7 +107,7 @@ Riverside workshop (review, Sacramento, CA)
 Plan: workshop plans (4 pages)   Lines: 18 (11 pending, 7 reviewed, 0 rejected)
 
 Check first
-1. Gypsum board, interior walls: 2032 sq ft, 40 percent confidence. The note says the ceiling height was assumed (254 linear feet of wall, 8 feet high), and no assembly is mapped.
+1. Drywall sheets, interior walls: 2032 sq ft, 40 percent confidence. The note says the ceiling height was assumed (254 linear feet of wall, 8 feet high), and no assembly is mapped.
 2. Asphalt shingles: 1450 sq ft, 65 percent. Plan area only; pitch and overhang were not applied.
 3. Duplex receptacle, 15A: 24 each, 92 percent. Likely from the schedule; a quick count check is enough.
 

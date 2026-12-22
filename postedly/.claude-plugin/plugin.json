@@ -1,7 +1,7 @@
 {
   "name": "postedly",
   "displayName": "Postedly",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Draft and send real faxes, letters, certified mail, postcards and handwritten cards in the US from Claude, one at a time or as a batch, with an official recipient directory, saved contacts, drafts and delivery reports. You approve and pay on a Postedly review page; Claude never approves, pays or sends.",
   "author": {
     "name": "Soxoa LLC",

@@ -25,7 +25,7 @@ Use whatever PDF export is available in your environment (for example a document
 - Postedly adds its own address page, so the letter does not need to fit a window envelope. Still include the recipient block in the letter itself if the user wants a normal business-letter look.
 - Keep it within the six-sheet limit including the added address sheet. Most letters are one or two pages.
 
-Save it with a clear, final file name (for example `deposit-request-final.pdf`) and use that exact file for upload.
+Save it with a clear, final file name (for example one that says it is the final deposit request) and use that exact file for upload.
 
 ## 4. Render and inspect every page
 

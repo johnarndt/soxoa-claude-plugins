@@ -1,6 +1,6 @@
 ---
 name: runtime-consent-check
-description: Use when the user wants to know which trackers fire before consent or after rejecting cookies on a site they own or are authorized to test, for example "does anything fire before consent on example.com?", "test my cookie banner", "what loads after I click reject all?", or "scan my website for tracking requests before consent and after Reject All". Runs RegSentry's three-phase browser observation and reports request attempts phase by phase.
+description: Use when the user wants to know which trackers fire before consent or after rejecting cookies on a site they own or are authorized to test, for example "does anything fire before consent on the Harbor Bikes shop site?", "test my cookie banner", "what loads after I click reject all?", or "scan my website for tracking requests before consent and after Reject All". Runs RegSentry's three-phase browser observation and reports request attempts phase by phase.
 ---
 
 # Runtime consent check
@@ -78,4 +78,4 @@ These are request attempts seen in a short window, not proof of data transfer an
 
 ## Worked example
 
-The user writes: "Scan example.com for tracking requests before consent and after Reject All. It is my company's site and I am authorized to test it." Claude explains the three browser sessions and the possible public GET requests, and the user says to go ahead. Claude calls `inspect_runtime_consent` with the domain and `authorizationAcknowledged` set to true. The result shows one analytics tracker with two attempts before consent, the Reject All phase as `control_not_found`, and the Accept All phase observed. Claude reports the before-consent attempts, states that Reject All was not tested because no exact button was found, and does not say the site is clean after rejection. It offers a developer ticket and a dated report.
+The user writes: "Scan the Harbor Bikes shop site for tracking requests before consent and after Reject All. It is my company's site and I am authorized to test it." Claude explains the three browser sessions and the possible public GET requests, and the user says to go ahead. Claude calls `inspect_runtime_consent` with the domain and `authorizationAcknowledged` set to true. The result shows one analytics tracker with two attempts before consent, the Reject All phase as `control_not_found`, and the Accept All phase observed. Claude reports the before-consent attempts, states that Reject All was not tested because no exact button was found, and does not say the site is clean after rejection. It offers a developer ticket and a dated report.

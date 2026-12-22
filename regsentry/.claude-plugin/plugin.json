@@ -1,7 +1,7 @@
 {
   "name": "regsentry",
   "displayName": "RegSentry",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Check which trackers a public website you own or are authorized to test attempts to load before consent, after Reject All and after Accept All. Turn the observations into a developer ticket with reproduction steps, retest after a fix, compare two checks and export a dated plain-text report. No account needed. Technical evidence only, never legal advice.",
   "author": {
     "name": "Soxoa LLC",

@@ -81,6 +81,6 @@ What it does not show: that data was received, that the fix is complete, or that
 
 ## Worked example
 
-The user writes: "We moved Hotjar behind the banner on example.com. I own the site. Retest it against this morning's check." The morning result is in the conversation.
+The user writes: "We moved Hotjar behind the banner on the Harbor Bikes shop site. I own the site. Retest it against this morning's check." The morning result is in the conversation.
 
 Claude explains that the retest loads the homepage in three temporary browser sessions and that the page may make public GET requests, and the user says to go ahead. Claude calls `verify_post_deploy_consent_fix` with the domain, the morning result as `baseline`, and `authorizationAcknowledged` set to true. The result shows Hotjar no longer observed before consent, and the Accept All phase as `control_not_found`. Claude reports the before-consent change, says that one quiet visit does not verify the fix, and lists Accept All under "Still open" as not tested. It offers to export the new result as a dated report.

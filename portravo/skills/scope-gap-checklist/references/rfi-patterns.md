@@ -7,7 +7,7 @@ Use these patterns to turn takeoff evidence into checklist items and draft RFIs.
 | Note says | Checklist item | RFI question |
 | --- | --- | --- |
 | ceiling height assumed | Confirm ceiling height used for <item>. | What is the finished ceiling height at <area or wall type>? |
-| plan area, pitch and overhang not applied | Confirm roof pitch and overhangs. | Please confirm roof pitch and eave and rake overhang dimensions. |
+| plan area, pitch and overhang not applied | Confirm roof pitch and overhangs. | Please confirm roof pitch and eave and gable-end overhang dimensions. |
 | inferred from overall dimension | Confirm dimension used for <item>. | Please confirm the <dimension> at <location>. It is not dimensioned on <sheet>. |
 | count from plan symbols, no schedule | Check count of <item> against any schedule. | Is there a <fixture, door or window> schedule for this project? |
 | scale not stated or unclear | Confirm drawing scale on <sheet>. | Please confirm the scale for <sheet>. |

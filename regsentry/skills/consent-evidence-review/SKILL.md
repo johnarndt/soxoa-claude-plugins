@@ -1,6 +1,6 @@
 ---
 name: consent-evidence-review
-description: Use when the user wants a quick look at the trackers on a website they own or are authorized to test, or wants consent observations graded, for example "what trackers are on example.com?", "does my site load Meta Pixel?", "grade these consent observations", or "how do I gate Google Analytics behind consent?". Covers a static homepage inspection, grading supplied observations by consent phase, and tracker remediation playbooks.
+description: Use when the user wants a quick look at the trackers on a website they own or are authorized to test, or wants consent observations graded, for example "what trackers are on the Harbor Bikes shop site?", "does my site load Meta Pixel?", "grade these consent observations", or "how do I gate Google Analytics behind consent?". Covers a static homepage inspection, grading supplied observations by consent phase, and tracker remediation playbooks.
 ---
 
 # Static tracking check, evidence grading and playbooks
@@ -92,4 +92,4 @@ Use only the part of the template that matches the job.
 
 ## Worked example
 
-The user writes: "I own example.com. What trackers does the homepage load?" Claude treats that as the ownership statement for that site and calls `inspect_site_tracking` with the domain and `authorizationAcknowledged` set to true. The result lists references to two analytics products and a consent banner library. Claude reports those, then says that the static read cannot show whether either product fires before a visitor chooses, and offers the runtime check. The user asks how to gate one of them, so Claude calls `get_remediation_playbook` with that tracker name and presents the steps, adding that a retest should follow the change.
+The user writes: "I own the Harbor Bikes shop site. What trackers does the homepage load?" Claude treats that as the ownership statement for that site and calls `inspect_site_tracking` with the domain and `authorizationAcknowledged` set to true. The result lists references to two analytics products and a consent banner library. Claude reports those, then says that the static read cannot show whether either product fires before a visitor chooses, and offers the runtime check. The user asks how to gate one of them, so Claude calls `get_remediation_playbook` with that tracker name and presents the steps, adding that a retest should follow the change.

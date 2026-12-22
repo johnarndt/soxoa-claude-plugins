@@ -96,7 +96,7 @@ Check every page of the proof before you approve. Payment happens on that page, 
 User: "Write a letter to my landlord, Pine Street Properties, 410 Pine St, Suite 200, Sacramento CA 95814, asking for my 1,800 dollar deposit back. I moved out of unit 3B at 22 Oak Ave, Sacramento CA 95816 on Sept 30. Send it certified. I'm Jordan Reyes, my new address is 1500 J St Apt 12, Sacramento CA 95811."
 
 1. Ask for anything missing (for example, the forwarding address is given, so ask only whether there is a lease date or deadline to cite). Draft the letter, show the text, get the user's OK.
-2. Export `deposit-request.pdf`, render both pages to images, inspect them, and fix any layout problems.
+2. Export the letter as a PDF, render both pages to images, inspect them, and fix any layout problems.
 3. `postedly_services` shows `certified` available. Upload with `service` `certified`.
 4. Quote:
 

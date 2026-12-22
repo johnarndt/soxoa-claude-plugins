@@ -77,4 +77,4 @@ This shows differences between two short observations. It does not verify a fix 
 
 ## Worked example
 
-The user pastes two runtime results for example.com, one from October 20 and one from October 27, and asks what changed. Claude calls `compare_consent_observations` with the first as `baseline` and the second as `current`. The tool reports Hotjar before consent as no longer observed, the Accept All phase as `control_not_found` in the current run, and the runs as not fully comparable. Claude reports the before-consent change, says that it does not verify the fix, and lists Accept All as unresolved, not as clean.
+The user pastes two runtime results for the Harbor Bikes shop site, one from October 20 and one from October 27, and asks what changed. Claude calls `compare_consent_observations` with the first as `baseline` and the second as `current`. The tool reports Hotjar before consent as no longer observed, the Accept All phase as `control_not_found` in the current run, and the runs as not fully comparable. Claude reports the before-consent change, says that it does not verify the fix, and lists Accept All as unresolved, not as clean.

@@ -1,6 +1,6 @@
 ---
 name: compare-target-accounts
-description: Use when the user names what they sell and one to three company domains and wants them compared or wants a call brief on one of them, for example "we sell payroll software for restaurant groups, rank stripe.com, ramp.com and acme.com", "which of these three companies has the strongest buying signals for us?", "compare these domains against our offering", "prepare a dated evidence brief on acme.com", or "what should I ask acme.com on a discovery call?". Ranks the domains by dated public evidence and prepares a sourced call brief with inferred roles and an opening question, with no Intakra account.
+description: Use when the user names what they sell and one to three company domains and wants them compared or wants a call brief on one of them, for example "we sell payroll software for restaurant groups, rank Stripe, Ramp and Acme", "which of these three companies has the strongest buying signals for us?", "compare these domains against our offering", "prepare a dated evidence brief on Acme", or "what should I ask Acme on a discovery call?". Ranks the domains by dated public evidence and prepares a sourced call brief with inferred roles and an opening question, with no Intakra account.
 ---
 
 # Compare target accounts and prepare a dated evidence brief
