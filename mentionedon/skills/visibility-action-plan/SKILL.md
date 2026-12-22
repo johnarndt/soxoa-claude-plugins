@@ -1,120 +1,93 @@
 ---
 name: visibility-action-plan
-description: Use when a user wants a prioritized, phased list of fixes to improve how AI assistants understand or cite their business, based on findings they already have. Triggers include "what should I fix first for AI search", "AI visibility action plan", "prioritize my GEO fixes", "make me a plan to get mentioned by ChatGPT", "turn this audit into a to-do list", "what's the order of work", or a follow-up after an AI discovery readiness audit. Ranks supplied findings with the MentionedOn build_visibility_action_plan tool and turns the ranked actions into concrete, reviewable tasks.
+description: Use when the user already has findings about their site and wants an ordered, phased list of fixes, for example "what should I fix first for AI search?", "turn this audit into a to-do list", "prioritize these gaps", "make me a plan, I only have two hours a week" or "what is the order of work?". Orders supplied findings with MentionedOn without an account and turns each into concrete tasks the user can review.
 ---
 
 # AI visibility action plan
 
-This skill takes findings the user already has (from the `ai-discovery-audit` skill, from their own review, or from an agency report) and ranks them into a phased plan with MentionedOn's `build_visibility_action_plan` tool. The tool uses a fixed rubric. It does not edit a website, contact anyone, store data, or predict how any AI provider will behave.
+`build_visibility_action_plan` takes findings the user already has, one goal and an effort budget, and returns a short ordered list of fixes with the reason and a check for each. It needs no account. It does not edit a website, contact anyone, keep data or promise rankings or mentions.
+
+Findings can come from `ai-discovery-audit` in this conversation, from the user's own review or from someone else's report.
 
 ## When not to use this skill
 
-- The user has no findings yet: run `ai-discovery-audit` first, or collect findings with them using `../ai-discovery-audit/references/signal-checklist.md`.
-- The user wants to know whether assistants mention them today: use `ai-answer-capture` and `ai-mention-report`.
-- The user wants you to make the changes on their live site: this skill plans. You can draft copy or JSON-LD for their review, but publishing is their decision and their action.
+- There are no findings yet: run `ai-discovery-audit` first.
+- The user wants the copy itself: use `schema-faq-pack` for schema and FAQs from confirmed facts.
+- The user wants to know what assistants say today: use `visibility-report` for a monitored business, or `ai-answer-capture`.
+- The user wants the changes made on the live site. This skill plans. Publishing is theirs.
 
-## Inputs and exact tool mapping
+## If the MentionedOn tools are not available
 
-Tool: `build_visibility_action_plan`
+Ask them to connect the MentionedOn connector in their Claude client. This tool needs no sign-in. Without it you can still organize the findings with `references/action-playbook.md`, but say the order is your own suggestion and show no rank or phase as if a tool produced it.
 
-| Argument | Required | Type and limits | Notes |
-|---|---|---|---|
-| `businessName` | yes | string, 2 to 120 characters | Label only. |
-| `goal` | yes | `improve_discovery_clarity`, `strengthen_citation_evidence`, `prepare_for_monitoring` | Breaks ties in the rubric. See below. |
-| `effortBudget` | yes | `lean`, `balanced`, `comprehensive` | Controls how many actions return and how they are phased. |
-| `findings` | yes | array, 1 to 10 items | Same shape as the audit signals. |
-| `findings[].signal` | yes | one of the ten signal enum values | `business_identity`, `service_location`, `page_description`, `contact_details`, `structured_data`, `corroborating_profiles`, `crawlability`, `buyer_faq`, `first_party_evidence`, `machine_summary`. Each at most once. |
-| `findings[].status` | yes | `present`, `partial`, `missing`, `unknown` | `present` findings are acknowledged but create no action. |
-| `findings[].evidence` | see note | string, 3 to 500 characters | Required for `present`, `partial`, and `missing` (server-enforced). Optional for `unknown`. |
+## Inputs to gather
 
-Choosing `goal` (ask the user which matters most, offer the default):
-- `improve_discovery_clarity` (label "Improve discovery clarity"): default. The user wants assistants to understand who they are, what they do, and where.
-- `strengthen_citation_evidence` (label "Strengthen citation evidence"): the user is already understood but wants more checkable proof that an answer could cite (FAQs, first-party evidence).
-- `prepare_for_monitoring` (label "Prepare for repeatable monitoring"): the user plans to track AI answers over time and wants the basics stable first.
+| Ask the user for | Goes to | Rules |
+| --- | --- | --- |
+| Business name | `businessName` | Required. 2 to 120 characters. A label only. |
+| What matters most | `goal` | Required. One of `improve_discovery_clarity`, `strengthen_citation_evidence` or `prepare_for_monitoring`. |
+| How much time or help they have | `effortBudget` | Required. Lean, balanced or comprehensive, in lower case. |
+| The findings | `findings` | Required. 1 to 10 entries, each with a `signal`, a `status` and, unless the status is unknown, a short `evidence` note of 3 to 500 characters. Each signal at most once. |
 
-Choosing `effortBudget` (ask how much time or help they have):
-- `lean`: a small team or one person. In testing it returned up to 4 actions.
-- `balanced`: steady work over a few weeks. In testing, up to 7.
-- `comprehensive`: full list. In testing, up to 10 (every non-present finding).
-Rely on `omittedActionCount` in the response rather than these counts.
+The ten signal values are the same as in the audit: business identity, service and location, page description, contact details, structured data, corroborating profiles, crawlability, buyer FAQ, first-party evidence and machine summary. Use the exact values the tool lists.
+
+Choosing the goal:
+
+- `improve_discovery_clarity`: the default. The user wants assistants to understand who they are, what they do and where.
+- `strengthen_citation_evidence`: the business is understood but wants more checkable proof an answer could cite.
+- `prepare_for_monitoring`: the user plans to track AI answers over time and wants the basics stable first.
+
+Choosing the budget: lean for one person with little time, balanced for steady work over a few weeks, comprehensive for the full list.
 
 ## Workflow
 
-1. **Get findings.** If the user just ran `ai-discovery-audit` in this conversation, reuse its confirmed signals as `findings` verbatim (same statuses and evidence). Otherwise ask for findings and map each to a signal. If a finding does not fit any of the ten signals (for example "our reviews are bad"), tell the user it is outside this rubric and keep it as a separate note rather than forcing it into a signal.
-2. **Ask for `goal` and `effortBudget`** if the user has not made them clear. Do not guess silently; if they say "you pick", use `improve_discovery_clarity` and `balanced` and say so.
-3. **Show the findings list and confirm** before calling, especially any evidence you summarized.
-4. **Call the tool once.** It is deterministic: the same arguments give the same plan, so retrying is safe. On a validation error, read the path in the message (for example `findings[3].evidence`), fix that item, and retry. Never add evidence you do not have to pass validation; change the status to `unknown` instead and tell the user.
-5. **Present the plan** with the template below, then translate each action into concrete tasks using `references/action-playbook.md`.
-6. **Offer drafts** only for items the user wants help with (for example a LocalBusiness JSON-LD draft using facts they confirm, or FAQ answers from facts they give you). Mark drafts as drafts for their review.
-7. **Close with a re-check plan:** suggest re-running `ai-discovery-audit` after changes ship, and, if they want outcome tracking, `ai-answer-capture`.
+1. **Get the findings.** Reuse an audit's results from this conversation with the same statuses and notes. Otherwise ask, and map each finding to a signal. A finding that fits none of the ten (for example "our reviews are bad") stays as a separate note. Do not force it into a signal.
+2. **Ask for goal and budget** if unclear. If the user says "you pick", use the default goal and the balanced budget, and say so.
+3. **Show the findings and confirm** before calling, especially any note you summarized.
+4. **Call the tool once.** On an input error, fix the entry it names and call again. Never add evidence you do not have to get past an error. Change that status to unknown and tell the user.
+5. **Present the plan** with the template below, then add two to four concrete tasks under each action from `references/action-playbook.md`.
+6. **Offer help with one item:** a schema and FAQ pack from confirmed facts, or a recheck after changes ship. For background reading, call `find_mentionedon_guides` with the matching `topic` and read the guide before quoting it.
 
-## Reading the output
+## Reading the results
 
-- `scope` is always `caller_supplied_findings_only`; `goalLabel` is the human label for the goal.
-- `actions[]` (up to 10) each have `rank`, `phase` (`now`, `next`, `later`), `signal`, `title`, `status` (`partial`, `missing`, or `unknown`), `effort` (`low`, `medium`, `high`), `priorityScore`, `suppliedEvidence` (or `null`), `action`, and `verification`.
-- Actions for `unknown` findings start with "Verify before changing the site:". Present those as checks to do first, not changes to make.
-- `omittedActionCount` is how many non-present findings did not fit the budget. If it is above zero, say so and offer a larger budget.
-- `excludedPresentSignals` lists signals already in place. Mention them briefly as strengths.
-- `limitations` must be shown to the user.
+- Each action has a rank, a phase (now, next or later), the signal, an effort level, the action text and a check.
+- Findings marked present are acknowledged and create no action. Mention them as strengths.
+- Actions for unknown findings are checks to do first, not changes to make.
+- If the tool says some findings did not fit the budget, say how many and offer a larger budget.
+- The order is the tool's fixed rubric. It is not a measured impact.
+- Pass on every limitation the tool returns.
 
-## Answer template
+Output template:
 
 ```
-**AI visibility plan: <businessName>**
-Goal: <goalLabel>. Budget: <effortBudget>. Ranked by MentionedOn's fixed rubric from the findings below; it does not predict what any AI assistant will do.
+AI visibility plan for <business>
+Goal: <goal in plain words>. Budget: <budget>. Ordered by MentionedOn from the findings you supplied. It does not predict what any assistant will do.
 
-**Now**
-1. <title> (<status>, effort <effort>): <action>
-   Why: <suppliedEvidence or "not yet verified">
-   Done when: <verification>
-   Tasks: <2 to 4 concrete steps from the playbook>
+Now
+1. <action title> (effort <effort>): <action>
+   Why: <your evidence, or "not yet checked">
+   Done when: <check>
+   Tasks: <two to four concrete steps>
 
-**Next**
-...
+Next
+<same shape>
 
-**Later**
-...
+Later
+<same shape>
 
-Already in place: <excludedPresentSignals as titles>
-Not included at this budget: <omittedActionCount> more item(s).
-
-**Limits**
-- <each limitations item>
+Already in place: <present signals>
+Left out at this budget: <number> more
+Limits: <limitations from the tool>
 ```
 
 ## Guardrails
 
-- Never promise or imply that completing the plan will produce mentions, citations, rankings, traffic, or revenue.
-- Use only facts the user confirms in any draft copy, JSON-LD, or FAQ. Do not invent license numbers, addresses, review counts, prices, awards, or years in business.
-- Do not recommend fake reviews, doorway pages, keyword stuffing, hidden text, or schema that does not match visible content.
-- Do not contact third parties, submit listings, or change any site.
-- Present the `priorityScore` as the rubric's ordering, not a measured impact.
-
-## If the MentionedOn tools are not connected
-
-If `build_visibility_action_plan` is not available, tell the user the MentionedOn connector is not connected. Ask them to connect the MentionedOn connector in their Claude client; the public tools need no sign-in. Without it you can still organize the findings and explain each fix using the playbook, but say that the order is your own suggestion, not the MentionedOn rubric, and do not show rank, phase, or priority scores as if a tool produced them.
+- Never promise that finishing the plan will bring mentions, citations, rankings, traffic or revenue.
+- Use only facts the user confirms in any draft copy.
+- Do not recommend fake reviews, doorway pages, keyword stuffing, hidden text or markup that does not match the visible page.
+- Do not contact third parties, submit listings or change any site.
+- Do not ask the user to sign in for this skill.
 
 ## Worked example
 
-User (after an audit): "OK, what do I do first? It's just me, maybe two hours a week."
-
-Call:
-
-```json
-{
-  "businessName": "Sample Plumbing Co",
-  "goal": "improve_discovery_clarity",
-  "effortBudget": "lean",
-  "findings": [
-    {"signal": "business_identity", "status": "present", "evidence": "Home page H1 and footer both say Sample Plumbing Co."},
-    {"signal": "service_location", "status": "partial", "evidence": "Mentions Sacramento in footer only."},
-    {"signal": "structured_data", "status": "missing", "evidence": "No JSON-LD found."},
-    {"signal": "buyer_faq", "status": "missing", "evidence": "No FAQ section found."},
-    {"signal": "corroborating_profiles", "status": "unknown"},
-    {"signal": "machine_summary", "status": "missing", "evidence": "No llms.txt or summary page found."},
-    {"signal": "contact_details", "status": "partial", "evidence": "Phone only in image header."}
-  ]
-}
-```
-
-The live tool returned four actions: 1 `structured_data` (now, medium effort), 2 `service_location` (next), 3 `buyer_faq` (later), 4 `contact_details` (later, low effort), with `omittedActionCount` 2 and `excludedPresentSignals` `["business_identity"]`. Present them in that order, add tasks from the playbook (for example, for structured data: "Draft LocalBusiness JSON-LD with the name, URL, phone, and service area you confirm; add it to the home page; validate it; compare every value with the visible page"), note the business name is already consistent, and tell the user two more items would appear with a `balanced` budget.
+After an audit, the owner of a plumbing company says: "What do I do first? It is just me, maybe two hours a week." The audit found the business name consistent, the service area only in the footer, no structured data, no FAQ section, the phone number only inside an image, and profiles not yet checked. Confirm those six findings, then call `build_visibility_action_plan` with the default goal, the lean budget, and the six findings with their notes (the profiles one as unknown with no note). Suppose it returns structured data first in the now phase, service and location next, then the FAQ and contact details later, and says more items would appear at a larger budget. Present them in that order with tasks from the playbook, note that the name is already consistent, and offer to draft the schema and FAQ pack from facts the owner confirms.

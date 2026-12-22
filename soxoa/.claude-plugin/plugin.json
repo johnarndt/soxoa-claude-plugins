@@ -1,8 +1,8 @@
 {
   "name": "soxoa",
-  "displayName": "Soxoa Automation Planning",
-  "version": "1.1.1",
-  "description": "Estimate illustrative automation ROI, rank recurring workflows into automate, assist, or discovery, and draft a reviewable pilot plan using Soxoa's public, read-only planning tools.",
+  "displayName": "Soxoa",
+  "version": "2.0.0",
+  "description": "Find the work that stalls without the owner. Rank three likely bottlenecks from a public homepage or one sentence, test a decision rule against four scenarios, compare team answers by role, draft a procedure, and save one approved company rule after sign-in.",
   "author": {
     "name": "Soxoa LLC",
     "email": "hello@soxoa.com",
@@ -12,13 +12,13 @@
   "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
   "license": "MIT",
   "keywords": [
-    "automation",
-    "roi",
-    "workflow",
-    "process-discovery",
+    "bottlenecks",
+    "decision-rules",
+    "owner-dependence",
+    "team-alignment",
+    "procedures",
     "operations",
     "small-business",
-    "business-case",
     "planning"
   ],
   "privacyPolicyUrl": "https://soxoa.com/privacy",

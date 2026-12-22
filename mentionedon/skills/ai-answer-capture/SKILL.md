@@ -1,101 +1,99 @@
 ---
 name: ai-answer-capture
-description: Use when a user wants to check, record, or track what AI assistants say about their business, by hand and consistently. Triggers include "does ChatGPT mention my business", "how do I check if AI recommends us", "set up AI visibility tracking", "what prompts should I test", "help me log AI answers", "make a capture sheet", "monitor Perplexity/Gemini/Claude/Grok/Copilot answers monthly", or pasted screenshots or answers from an AI assistant that need recording. Builds a fixed prompt set, a capture log that matches MentionedOn's observations format, and a re-check cadence. Records only answers the user actually captured. If the business is already monitored in a MentionedOn account, use visibility-report to read its saved checks instead.
+description: Use when the user wants to check, record or track by hand what AI assistants say about their business, for example "does ChatGPT mention my business?", "how do I check if AI recommends us?", "what prompts should I test?", "help me log these AI answers" or "make me a capture sheet for monthly checks". Builds a fixed prompt list, a capture log and a recheck routine, recording only answers the user actually captured.
 ---
 
-# AI answer capture protocol
+# AI answer capture routine
 
-MentionedOn's tools do not query AI assistants. To learn whether assistants mention or cite a business, someone has to ask them and write down what they said. This skill sets that up so the records are consistent, dated, and ready for the `ai-mention-report` skill (which calls `summarize_scan_evidence`).
+A page audit cannot show whether an assistant names a business. Only real answers show that. For a business monitored in a MentionedOn account, saved checks already exist. For everyone else, someone has to ask the assistants and write down what they said. This skill makes those records consistent, dated and ready for `summarize_scan_evidence`, which the `ai-mention-report` skill calls. No account is needed.
+
+MentionedOn's tools do not question assistants for the user, and no tool here starts a scan.
 
 ## When not to use this skill
 
-- The user already has a log and wants rates: go straight to `ai-mention-report`.
-- The user wants you to produce the AI answers: do not. Your own reply in this conversation is not a clean capture of any assistant, and inventing or simulating answers would be fabricated evidence. If the user wants Claude captured, they should open a fresh Claude chat (or API call) with no prior context and record that answer.
-- The user wants automated, scheduled scanning across assistants: nothing in this plugin does that. Say so plainly.
+- The business is monitored in the user's MentionedOn account: use `visibility-report` to read its saved checks.
+- The user already has a log and wants rates: use `ai-mention-report`.
+- The user wants you to produce the AI answers. Do not. Your reply in this conversation is not a clean capture of any assistant, and a simulated answer would be made-up evidence. If they want Claude captured, they open a fresh chat with no earlier messages and record that answer.
+- The user wants automatic recurring scanning. Nothing in this skill does that. Say so plainly.
 
-## What to gather from the user
+## If the MentionedOn tools are not available
 
-1. Business name exactly as customers know it, plus common variants (with and without "LLC", abbreviations).
-2. Their own domain and the profile URLs they control (to recognize business citations).
-3. Main services and the towns or region they serve, or for a brand, the product category.
-4. Two to five competitors they care about (optional, for context only; the tool counts only the named business).
-5. Which assistants matter to their customers. Default set: ChatGPT, Claude, Gemini, Perplexity, Grok, Microsoft Copilot, plus Google AI Overviews or AI Mode if they appear for the query.
-6. How they will capture: the consumer app or website (most common), a model API, or an AI answer shown on a search results page.
+This skill needs no tool until the report step. You can build the prompt list, the log and the routine without one. For the report, ask them to connect the MentionedOn connector in their Claude client. It needs no sign-in. Without it you may count rows by hand, labelled as your own tally.
+
+## Inputs to gather
+
+1. The business name as customers know it, and common variants.
+2. Their own domain and the profile pages they control, so business citations can be recognized.
+3. Main services and the towns or region served. For a brand, the product category.
+4. Which assistants matter to their customers.
+5. How they will capture: in a consumer app or website, through a model API, or from an AI answer shown on a search results page.
+
+Do not ask for anything else. Competitor names are optional and for context only.
 
 ## Workflow
 
-1. **Build the prompt set.** Draft 5 to 12 prompts with the user from `references/prompt-library.md`: mostly unbranded buyer questions ("best emergency plumber in Sacramento"), a few comparison prompts, and one or two branded prompts ("what do you know about <name>"). Keep the wording fixed from now on. Each prompt must be 3 to 1000 characters.
-2. **Agree the capture rules** (below) and the assistants list. Write both at the top of the log so the next session repeats them.
-3. **Give the user the log template** from `references/capture-log-template.md`, pre-filled with the prompts and assistants. One row per prompt per assistant per session.
-4. **User runs the prompts** and pastes each answer, its source links, or a screenshot. For each pasted answer, fill the row: `businessMentioned`, `businessCitationUrls`, `position`, `sentiment`. Show your reading of each row and let the user correct it. If they did not paste the answer text or a screenshot, record only what they tell you and note it.
-5. **Record failures honestly.** If an assistant refused, errored, required sign-in, or was skipped, log the row with status `error` or `skipped` and a `reason`. Those rows count as unavailable, not as "not mentioned".
-6. **Hand off.** When a session is done, offer to run `ai-mention-report` on the rows. Remind the user that a call takes at most 50 observations.
-7. **Set the re-check cadence** (below) and write the next date into the log.
+1. **Build the prompt list.** Draft 5 to 12 prompts with the user from `references/prompt-library.md`: mostly unbranded buyer questions, a few comparisons, one or two that name the business. Each prompt is 3 to 1000 characters. Freeze the wording.
+2. **Agree the capture rules** below and the list of assistants. Write both at the top of the log so the next session repeats them.
+3. **Give the user the log** from `references/capture-log-template.md`, filled in with the prompts and assistants. One row for each prompt on each assistant in each session.
+4. **The user runs the prompts** and pastes each answer, its source links or a screenshot. Fill in each row and show your reading so they can correct it. If they only describe an answer, record what they tell you and note that.
+5. **Record failures honestly.** An assistant that refused, failed, required a sign-in or was skipped gets a row with a `status` of error or skipped and a `reason`. Those rows count as unavailable, not as "not mentioned".
+6. **Hand over.** When a session is done, offer `ai-mention-report`. One call takes at most 50 rows.
+7. **Agree the recheck routine** below and write the next date in the log. This writes down a plan. It does not arrange any automatic check.
 
-## Capture rules (keep them identical every session)
+## Capture rules, identical every session
 
-- Use a fresh chat with no earlier messages, signed out or in a consistent account state, with personal memory or custom instructions off if the user can turn them off. Note the state in `sourceLabel` if it varies, for example "ChatGPT app, signed in".
+- Use a fresh chat with no earlier messages, in the same account state each time, with personal memory off where the user can turn it off. Note the state in the label if it varies.
 - Paste the prompt exactly as written. Do not add the business name to unbranded prompts.
-- Record the location setting if the assistant uses it (local results change by city).
-- Capture the full answer plus any listed sources or citations.
-- Record the time with a timezone, for example `2026-10-18T09:30:00-07:00` or `2026-10-18T16:30:00Z`.
-- Do not re-run a prompt until you get a better answer. If the user runs a prompt twice on purpose (to see variation), log both rows.
+- Note the location the assistant is using, since local answers change by city.
+- Capture the whole answer and any sources it lists.
+- Record the date and time with a time zone, in full ISO 8601 form, for example 2026-10-18T09:30:00-07:00. A date alone is refused by the tool.
+- Do not run a prompt again until a better answer appears. If the user runs one twice on purpose to see variation, log both rows.
 
-## Field-by-field mapping to the observations schema
+## Reading the results
 
-Each row becomes one item in `summarize_scan_evidence` `observations`.
+How each row maps to an entry in `observations`:
 
-Completed capture (`status` must be `"completed"`):
+| Row detail | Goes to | Rule |
+| --- | --- | --- |
+| Assistant and surface | `sourceLabel` | 1 to 80 characters, for example "ChatGPT app". Keep labels identical across sessions. |
+| How it was captured | `surfaceType` | `consumer_app_capture`, `model_api_capture`, `search_ai_capture` or other. |
+| The exact prompt | `prompt` | As pasted. |
+| When | `observedAt` | Full date and time with zone. |
+| Whether it completed | `status` | Completed, error or skipped. |
+| Was the business named | `businessMentioned` | True only if the answer names the business or an unmistakable variant. A source link alone is not a mention. |
+| Links to the business | `businessCitationUrls` | Up to 10 full addresses from the answer's sources that point to the business's own site or a page specifically about it. |
+| Place in a list | `position` | 1 to 100, only when the answer is a real list and the business is in it. |
+| Tone | `sentiment` | Positive, neutral, negative or mixed, or the tool's not-scored value. Judge it only when the business is named. |
+| Why it failed | `reason` | 3 to 500 characters, only on error or skipped rows. Those rows carry no mention, citation, position or tone. |
 
-| Field | Required | Rule |
-|---|---|---|
-| `sourceLabel` | yes | 1 to 80 characters. Assistant plus surface, for example "ChatGPT app", "Perplexity web", "Gemini API". Keep labels identical across sessions so results group correctly. |
-| `surfaceType` | yes | `consumer_app_capture` (chat app or website), `model_api_capture` (API call), `search_ai_capture` (AI answer inside a search results page), `other`. |
-| `prompt` | yes | The exact prompt text, 3 to 1000 characters. |
-| `observedAt` | yes | ISO 8601 date-time with `Z` or an offset. A date alone is rejected. |
-| `status` | yes | `"completed"`. |
-| `businessMentioned` | yes | `true` only if the answer names the business (or an unmistakable variant). A citation link alone without the name is `false`. |
-| `businessCitationUrls` | no | Up to 10 full URLs from the answer's sources that point to the business's own site or a page specifically about the business (its profile, a review page about it). Not generic directory home pages, not competitor pages. Empty or omitted if none. |
-| `position` | no | 1 to 100. The business's place in a ranked or bulleted list of businesses. Omit if it is not a list or the business is not named. |
-| `sentiment` | no | `positive`, `neutral`, `negative`, `mixed`, or `not_scored`. Only judge it when the business is mentioned; otherwise omit or use `not_scored`. |
+Output template for one logged session:
 
-Unavailable capture: `sourceLabel`, `surfaceType`, `prompt`, `observedAt` as above, `status` `error` or `skipped`, and `reason` (3 to 500 characters, for example "Required sign-in", "Refused to name local businesses", "Rate limited"). No other fields are allowed on these rows.
+```
+Capture session for <business> on <date>
+Prompts: <number>, assistants: <list>, account state: <state>, location: <place>
 
-## Re-check cadence
+| Assistant | Prompt | Named | Own links cited | Place | Tone | Status |
+| <assistant> | <prompt> | <yes or no> | <links or none> | <place or blank> | <tone or blank> | <completed, error or skipped and why> |
 
-- Baseline: one full session (every prompt on every assistant) before any site changes.
-- Then monthly, on roughly the same day and time of day, with the same prompts, assistants, and account state.
-- After a significant site change, wait until the change is live and has had a chance to be crawled (weeks, not days) before reading anything into new captures.
-- Optional: run each prompt twice per session to see how much answers vary on their own. Variation between runs is normal and should temper any conclusions.
-- Keep each session's rows together with the date so `ai-mention-report` can compare periods.
+Not captured: <rows and reasons>
+Next session: <date>
+```
 
 ## Guardrails
 
-- Never fabricate, simulate, or "estimate" an AI answer, a citation URL, or a position.
-- Do not run prompts in other AI products on the user's behalf unless the user explicitly asks and this Claude session has a way to do it; even then, say how it was captured in `sourceLabel` and `surfaceType`.
-- A capture shows what one assistant said once, at one time, in one context. It does not prove what other users see.
+- Never fabricate, simulate or estimate an answer, a citation link or a position.
+- Do not run prompts in other AI products for the user unless they ask and this session has a way to do it. Even then, record how it was captured.
+- A capture shows what one assistant said once, in one context. It does not show what other people see, or that a site edit caused a change.
+- Keep personal details about the user or their customers out of prompts and labels.
 - Do not promise that mentions will increase.
 
-## If the MentionedOn tools are not connected
+## Recheck routine
 
-This skill does not need the connector until the report step. You can build the prompt set, the log, and the cadence without it. For the report, ask the user to connect the MentionedOn connector in their Claude client (the public tools need no sign-in). Without it, you can count rows by hand for the user, but label the counts as your own tally.
+- Baseline: one full session before any site changes.
+- Then monthly, at about the same time of day, with the same prompts, assistants and account state.
+- After a significant site change, wait until it is live and has had weeks, not days, to be crawled before reading anything into new captures.
+- Keep each session's rows together with the date so periods can be compared.
 
 ## Worked example
 
-User: "I run Bright Smile Dental in Boise. How do I see if AI recommends us?"
-
-1. Prompt set (fixed): "best family dentist in Boise", "dentist in Boise that takes new patients and does Saturday appointments", "Bright Smile Dental vs other Boise dentists", "what do you know about Bright Smile Dental in Boise, Idaho".
-2. Assistants: ChatGPT app, Claude app, Gemini app, Perplexity web.
-3. The user pastes the ChatGPT answer to prompt 1. It lists five dentists, Bright Smile Dental third, positively, and cites `https://brightsmile.example/` among its sources. Row:
-
-```json
-{"sourceLabel": "ChatGPT app", "surfaceType": "consumer_app_capture", "prompt": "best family dentist in Boise", "observedAt": "2026-10-18T10:05:00-06:00", "status": "completed", "businessMentioned": true, "businessCitationUrls": ["https://brightsmile.example/"], "position": 3, "sentiment": "positive"}
-```
-
-4. Gemini asked the user to sign in and they skipped it:
-
-```json
-{"sourceLabel": "Gemini app", "surfaceType": "consumer_app_capture", "prompt": "best family dentist in Boise", "observedAt": "2026-10-18T10:12:00-06:00", "status": "skipped", "reason": "Sign-in required on this device; not captured."}
-```
-
-5. After all rows are logged, offer `ai-mention-report` and set the next session for 2026-11-18.
+The owner of a dental practice in Boise asks how to see whether AI recommends the practice. Agree four fixed prompts: best family dentist in Boise, a dentist in Boise taking new patients with Saturday appointments, the practice compared with other Boise dentists, and what the assistant knows about the practice. Agree four assistants and give the owner the log. They paste the ChatGPT answer to the first prompt: five dentists, the practice third, described warmly, with the practice's own site among the sources. Log it as completed, named, place three, positive, with that one link, at the time and zone they give. The Gemini app asked them to sign in and they skipped it, so log a skipped row with that reason. When all rows are in, offer `ai-mention-report` and write next month's date in the log.

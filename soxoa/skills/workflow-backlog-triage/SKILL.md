@@ -1,117 +1,71 @@
 ---
 name: workflow-backlog-triage
-description: "Use when a user has a list of recurring tasks or processes and wants to know which to automate first, which need a human in the loop, and which need more discovery. Triggers include 'which of these should we automate first', 'rank our automation ideas', 'prioritize this backlog of manual processes', 'automate or keep manual', 'sort these workflows into automate, assist, or discovery', or a pasted list of 1 to 12 workflows with hours and complexity. Uses the Soxoa prioritize_automation_workflows tool."
+description: Use when the user already has a list of stuck tasks, recurring decisions or manual processes and wants to know which to fix first, for example "which of these should we fix first", "rank these five things that keep landing on my desk", "prioritize this backlog of stuck work", "which of these can be a written rule and which need me", or a pasted list of tasks. Ranks the top three with the Soxoa x-ray and sorts every item on the list into rule-ready, needs a person, or needs more discovery.
 ---
 
-# Workflow backlog triage
+# Sort a backlog of stuck work
 
-Rank 1 to 12 recurring workflows the user describes and sort each into **automate**, **assist** (automation with a person in the loop), or **discovery** (not ready, learn more first), using the Soxoa MCP tool `prioritize_automation_workflows`.
-
-The tool is public, read-only, deterministic, and needs no account. It scores only the ratings the user supplies. It does not look at the user's systems or verify any claim.
+This skill takes a list the user already has and answers one question: where to start. It uses `xray_company_bottlenecks`, which needs no account, to rank the three most likely bottlenecks, then places every item from the user's list against that ranking.
 
 ## When not to use this skill
 
-- Only one workflow and the user wants its dollar value: use `automation-roi-estimate`.
-- The user cannot yet describe hours or ratings for the workflows: run `process-discovery-interview` first.
-- The user wants a written recommendation for a decision maker: use `automation-business-case`, which runs this triage as a step.
-- More than 12 workflows: ask the user to pick the 12 to rank first, or split into batches they choose. Each workflow's score depends only on its own inputs, so scores from separate batches can be compared, but `recommendedFirstWorkflow` is per batch. Say the batches were ranked separately.
+- The user has no list and wants help finding what stalls: use `process-discovery-interview`.
+- The user has one decision in mind and wants it tested: use `decision-stress-test`.
+- The user wants hours or capacity figures for one bottleneck: use `automation-roi-estimate`.
+- The user wants a written case for a manager: use `automation-business-case`.
 
-## Inputs and exact argument mapping
+## If the Soxoa tools are not available
 
-One object per workflow inside `workflows` (array, 1 to 12 items). All seven fields are required for every workflow.
+Ask them to connect the Soxoa connector in their Claude client and sign in when asked. The tool this skill uses needs no account. Without it you can still restate the list and ask which item costs the owner the most time, but do not present a ranking as Soxoa's.
 
-| Ask the user | Field | Allowed values |
-|---|---|---|
-| Short name of the workflow | `name` | string, 1 to 120 characters |
-| Total team hours per week spent on it | `weeklyHours` | number, 0.25 to 500 |
-| How predictable are inputs and steps? | `predictability` | `low`, `medium`, `high` |
-| How much human judgment does it take? | `judgmentRequired` | `low`, `medium`, `high` |
-| How costly is a mistake? | `errorCost` | `low`, `medium`, `high` |
-| How sensitive is the data? | `dataSensitivity` | `low`, `medium`, `high` |
-| How many systems, apps, or inboxes does it touch? | `systemsCount` | integer, 1 to 20 |
+## Inputs to gather
 
-Note `weeklyHours` here is the team total for the workflow, unlike the ROI tool, which takes hours per person. If the user gives per-person hours and a headcount, show the multiplication and confirm it.
+- The list itself, in the user's words. Two to about twelve items works well.
+- Optionally the public company homepage.
+- Optionally people, hours per person per week and loaded hourly cost in USD, only if the user states them.
 
-The rating rubric that helps users pick low, medium, or high is in `references/rating-rubric.md`. Share it when the user is unsure.
+Do not ask the user to rate each item. The tool does not take ratings.
 
 ## Workflow
 
-1. Collect the list. Keep the user's workflow names (shorten to 120 characters only if needed, and tell them). Ask the user to keep names generic: no customer names, account numbers, or secrets.
-2. Build a table of the seven fields per workflow and mark each gap.
-3. Ask for every gap in one message, grouped by workflow. Offer the rubric for the four ratings.
-4. If the user asks you to suggest ratings from their descriptions, you may propose them, labelled "suggested", with a one-line reason each, and get an explicit yes or corrections before calling. Never call the tool with ratings the user has not confirmed. Never invent hours or system counts.
-5. Call `prioritize_automation_workflows` once with all confirmed workflows.
-6. On a validation error (MCP error -32602 naming a path such as `workflows.2.predictability`), tell the user which workflow and field failed (the index is zero-based, so `workflows.2` is the third item), get a fix, and call again.
-7. On a network or server error, retry once with the same arguments (the tool is idempotent). If it fails again, follow "If the Soxoa tools are not connected".
-8. Present results with the template below.
+1. **Restate the list** as short numbered lines, with people replaced by roles and customer names removed.
+2. **Write one sentence** of up to 480 characters that covers what stalls across the list. Show it to the user and ask whether it is fair. This sentence is what the tool reads, so the user should recognise it.
+3. **Run the x-ray.** Call `xray_company_bottlenecks` with `pain_point` set to that sentence. Add `website_url` if the user gave a homepage, and `staff`, `hours` and `rate` only if they stated them.
+4. **Match the list to the result.** For each of the three ranked bottlenecks, name the items on the user's list that belong to it. Items that match none of the three are listed as "not ranked by the tool". Do not give them a rank of your own.
+5. **Sort every item into one of three groups.** Rule-ready means the tool's fix is a written rule or procedure someone else can follow. Needs a person means the tool's human review limit covers it. Needs more discovery means there is too little information to say. Tell the user that this sorting is your reading of the tool's fixes and limits, not a score from Soxoa.
+6. **Recommend one starting point,** normally the top-ranked bottleneck that has a rule-ready item, and say why in one sentence.
+7. **Offer the next step.** Offer `decision-stress-test` for the chosen item. Do not start it without a yes.
 
-## Reading the output
+If the list covers clearly unrelated areas, such as billing and site scheduling, you may run the x-ray once for each area with its own sentence. Say that ranks from separate runs cannot be compared with each other.
 
-- `rankedWorkflows`: already sorted, best candidate first. Each item has:
-  - `name`: the name you sent.
-  - `score`: higher is a better automation candidate. Each workflow's score comes from its own ratings (the same inputs always give the same score). Use it to compare workflows, not as a percentage or probability of success.
-  - `recommendation`: `automate`, `assist`, or `discovery`.
-  - `humanReviewRequired`: `true` means keep a human checkpoint even if the work is automated.
-  - `rationale`: the factors the score used. Quote them.
-- `recommendedFirstWorkflow`: the server's suggested starting point.
-- `guardrails`: cautions that must be passed to the user unchanged in meaning.
+## Reading the result
 
-Do not reorder the ranking, change a recommendation, or invent a score. If you disagree based on something the user told you that the tool cannot see (for example a system being replaced next quarter), say so separately as your own note.
+- The tool ranks three bottlenecks. It does not score a list item by item, so a long list will always have unranked items.
+- Capacity figures rest on assumptions and can overlap. Never total them.
+- A rank is a hypothesis from a sentence and, at most, a public homepage. It is not a measurement.
 
-## Answer template
+## Output template
 
-```
-Workflow triage (discovery aid, not a feasibility promise)
+**Where to start**
 
-| Rank | Workflow | Score | Recommendation | Human review |
-|---|---|---|---|---|
-| 1 | <name> | <score> | <recommendation> | <yes/no> |
-...
+Start with: <item>, because <one reason from the tool result>
 
-Start with: <recommendedFirstWorkflow>
-Why: <its rationale items>
+| Item from your list | Ranked bottleneck it belongs to | Group | Why |
+| --- | --- | --- | --- |
+| <item> | <first, second, third, or not ranked by the tool> | <rule-ready, needs a person, or needs more discovery> | <fix or limit from the tool> |
 
-What each recommendation means:
-- automate: good candidate for end-to-end automation with monitoring.
-- assist: automate the prep or drafting, a person approves or finishes.
-- discovery: not ready; map exceptions, data, and decision rules first.
+Assumptions used: <people, hours and hourly cost, each marked as yours or the tool's starting value>
 
-Guardrails from the tool:
-- <each guardrails string>
-
-Inputs used: <table or list of the ratings the user confirmed>
-```
-
-Then offer, without running anything yet: an ROI estimate for the first workflow (`automation-roi-estimate`), or a pilot plan (`pilot-scoping-checklist`).
+Still unknown: <what would change the order>
 
 ## Guardrails
 
-- Scores and recommendations are a discovery aid, not a promise of savings or feasibility.
-- Never present a workflow as safe to fully automate when `humanReviewRequired` is `true`.
-- Do not fully automate regulated, safety-critical, financial, medical, or legal judgment, whatever the score.
-- The tool saw only the ratings. It did not check data access, security, or exceptions. Say so.
-- Do not re-run with altered ratings to get a different answer. Re-run only when the user changes their own inputs.
-
-## If the Soxoa tools are not connected
-
-Tell the user the tool is not available and how to connect it:
-
-- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
-
-Without it you can still build and confirm the input table, and you may give qualitative observations (for example "high judgment and high error cost usually means keep a person in the loop"), clearly labelled as your own reading. Do not produce scores, a ranking presented as the tool's, or a `recommendedFirstWorkflow`.
+- Never invent ratings, hours or costs to make the list rankable.
+- Never present your sorting as a tool result.
+- Never promise savings.
+- Money approvals, contracts, staffing decisions and anything regulated stay in the needs a person group unless the user says otherwise, and then the user owns that call.
+- This skill needs no account. Do not ask for one.
 
 ## Worked example
 
-User: "AP keys invoices from emailed PDFs, 10 hours a week, 2 systems. Refund approvals, 4 hours, 3 systems. Weekly sales report, 3 hours, 2 systems. Which first?" After the user confirms ratings (invoices high/low/medium/medium, refunds medium/high/high/high, report high/low/low/low for predictability/judgment/error cost/sensitivity), call:
-
-```json
-{ "workflows": [
-  { "name": "Invoice data entry from emailed PDFs", "weeklyHours": 10, "predictability": "high", "judgmentRequired": "low", "errorCost": "medium", "dataSensitivity": "medium", "systemsCount": 2 },
-  { "name": "Customer refund approvals", "weeklyHours": 4, "predictability": "medium", "judgmentRequired": "high", "errorCost": "high", "dataSensitivity": "high", "systemsCount": 3 },
-  { "name": "Weekly sales report", "weeklyHours": 3, "predictability": "high", "judgmentRequired": "low", "errorCost": "low", "dataSensitivity": "low", "systemsCount": 2 }
-] }
-```
-
-Live result: invoices 77 automate, sales report 64 assist, refunds 10 discovery with `humanReviewRequired: true`; `recommendedFirstWorkflow` is invoice data entry. Present the ranked table, the reason to start with invoices (from its `rationale`), why refunds need discovery and a human checkpoint, and all four `guardrails`.
-
-The full output and presentation are in `references/examples.md`.
+An agency owner pastes six items: discount approvals, scope changes, overdue invoices, client complaints, holiday scheduling and a weekly report. Claude restates them, writes one sentence about approvals and exceptions waiting for the owner, and the owner agrees it is fair. Claude calls `xray_company_bottlenecks` with that sentence. The tool ranks discounts first, scope changes second and overdue invoices third. Claude matches those three items, marks the other three as not ranked by the tool, sorts discounts and overdue invoices as rule-ready and scope changes as needs a person, and recommends starting with discounts. It offers to test the discount rule against four scenarios.

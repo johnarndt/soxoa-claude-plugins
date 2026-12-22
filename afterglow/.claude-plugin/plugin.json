@@ -1,0 +1,28 @@
+{
+  "name": "afterglow",
+  "displayName": "Afterglow",
+  "version": "1.0.0",
+  "description": "Practical organizing after a separation: pick three manageable tasks for the week, organize questions for a meeting with a mediator or attorney, and review or update your own Afterglow checklists after you confirm each change. Preparation only, never professional advice.",
+  "author": {
+    "name": "Soxoa LLC",
+    "email": "hello@soxoa.com",
+    "url": "https://withafterglow.com"
+  },
+  "homepage": "https://api.withafterglow.com/developers",
+  "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "separation",
+    "divorce",
+    "checklist",
+    "coparenting",
+    "mediation",
+    "meeting preparation",
+    "life admin",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://withafterglow.com/privacy",
+  "documentationUrl": "https://api.withafterglow.com/developers",
+  "supportUrl": "https://withafterglow.com/support",
+  "termsOfServiceUrl": "https://withafterglow.com/terms"
+}

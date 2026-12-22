@@ -1,0 +1,28 @@
+{
+  "name": "dokyumi",
+  "displayName": "Dokyumi",
+  "version": "1.0.0",
+  "description": "Turn a redacted invoice or form excerpt into typed rows, flag totals that do not add up, and outline a repeatable extraction workflow without an account. Sign in to apply a saved schema to a document you approve, review confidence and validation, and export completed results.",
+  "author": {
+    "name": "Soxoa LLC",
+    "email": "hello@soxoa.com",
+    "url": "https://dokyumi.com"
+  },
+  "homepage": "https://dokyumi.com/docs/mcp",
+  "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "document extraction",
+    "invoice",
+    "data entry",
+    "tables",
+    "schema",
+    "accounts payable",
+    "spreadsheet export",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://dokyumi.com/privacy",
+  "documentationUrl": "https://dokyumi.com/docs/mcp",
+  "supportUrl": "https://dokyumi.com/docs/mcp",
+  "termsOfServiceUrl": "https://dokyumi.com/terms"
+}

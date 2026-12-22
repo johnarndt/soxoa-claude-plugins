@@ -11,7 +11,7 @@ Do not use this skill when:
 - The user wants their own artwork printed. That is a postcard or letter.
 - The address is outside the US.
 - The user wants signature codes, QR codes, mail-merge fields or images inside the message. Only plain text is supported.
-- The user wants several cards. Each card is one quote, one recipient, one approval.
+- The user wants several cards. Each card here is one quote, one recipient, one approval. For a list, use the send-a-batch skill.
 
 If the Postedly tools are not available, read `references/approval-and-errors.md` (Connection) and tell the user how to connect. You can still help write the message and count characters. Never claim a quote or card exists.
 

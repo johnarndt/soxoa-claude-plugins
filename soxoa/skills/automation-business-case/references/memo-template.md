@@ -1,67 +1,51 @@
-# Memo template
+# One-page memo template
 
-Fill only from confirmed user inputs and tool outputs. Delete sections that do not apply (for example the triage table when only one workflow was considered, or the sensitivity table when the user gave no alternates).
+Keep the memo to one page. Use plain words. Put the source after each fact in round brackets: (from you), (Soxoa x-ray), (Soxoa stress test), or (my wording).
 
-```
-# Automation planning memo: <workflow name>
-Illustrative planning estimate, not guaranteed savings or professional advice.
-Prepared for: <audience>    Decision requested: <decision>    Date: <date>
+## Heading
 
-## Recommendation
-<One or two sentences. Example: "Run a 6-week pilot automating invoice entry, keeping a person to review exceptions." Match the tool's recommendation: automate, assist (person in the loop), or discovery (map the process before building).>
+Case for fixing <bottleneck>
+For <reader>, from <author>, <date>
+Decision needed: <what the reader is asked to decide>
 
-## Why this workflow
-<If triage ran:>
-| Rank | Workflow | Score | Recommendation | Human review |
-|---|---|---|---|---|
-| ... from rankedWorkflows, in the order returned ... |
+## 1. Recommendation
 
-Tool's suggested first workflow: <recommendedFirstWorkflow>
-Reasons: <rationale items for the chosen workflow>
-<If the user chose a different workflow: "We chose <X> instead of the tool's suggestion because <user's reason>.">
+One sentence: go ahead, try it small first, or not yet. One sentence of reason. One sentence on what would change the recommendation.
 
-## Assumptions
-| Input | Value | Source |
-|---|---|---|
-| People doing the work | <people> | you supplied |
-| Hours per person per week | <weeklyHoursPerPerson> | you supplied |
-| Loaded hourly cost | <currency><loadedHourlyCost> | you supplied |
-| Reclaimable share | <x%> | you supplied / server default (60%) |
-| Working weeks per year | <n> | you supplied / server default (48) |
-| Implementation cost | <currency><cost> or not given | you supplied / not given |
+## 2. What stalls today
 
-Tool assumption notes:
-- <each string from assumptions>
+Two or three sentences in the user's own terms. Say who waits, for what, and what happens when the owner is away. No names of people or customers.
 
-## Illustrative result (base case)
-- Hours reclaimed: <weeklyHoursReclaimed> per week, <annualHoursReclaimed> per year
-- Annual capacity value: <currency><annualCapacityValue> (time back, not guaranteed cash savings)
-- Payback: <estimatedPaybackMonths> months, or "not calculated (no cost supplied)"
+## 3. What we would change
 
-## Sensitivity (your alternate assumptions)
-| Scenario (your words) | What changed | Hours/yr | Capacity value | Payback (months) |
-|---|---|---|---|---|
-| Base | server defaults for share and weeks | ... | ... | ... |
-| <user label> | <field: value> | ... | ... | ... |
+The first fix from the x-ray. If a stress test ran, the draft rule in its exact words, set apart as a quotation. Say that it is a draft for the owner to approve.
 
-## What would change this
-- <Input that moved the result most in the sensitivity runs, or, with no runs, the inputs most uncertain in the user's own description: exception rate, real hours, build cost.>
-- Exceptions, integrations, and human review needs found in discovery can lower the reclaimable share.
+## 4. Illustrative capacity
 
-## Risks and guardrails
-- <each string from guardrails, if triage ran>
-- <"Keep a human checkpoint" if humanReviewRequired is true>
-- Capacity value becomes cash only if hours are reduced or redeployed to paid work. That is a management decision, not a tool output.
+| Assumption | Value | Source |
+| --- | --- | --- |
+| People | <number> | <source> |
+| Hours per person per week | <number> | <source> |
+| Loaded hourly cost | <number> USD | <source> |
 
-## Next step
-<Based on recommendedNextStep. Example: "Measure one month of real invoice volume, exception rate, and loaded labor cost, then rerun this estimate.">
+Capacity estimate: <figure as returned>
 
-Method: figures from Soxoa's public planning tools (estimate_automation_roi, prioritize_automation_workflows), computed only from the inputs above. The tools did not access any company system or data.
-```
+Add this sentence unchanged: "This is an estimate of time that could be put to other use. It is not a saving, a forecast or a quote."
 
-## Style checks before sending
+If the user supplied a cost for the fix, add one line with the cost and one line of plain arithmetic, labelled as your own.
 
-- No sentence promises a result ("will save", "guaranteed", "eliminates").
-- Every number in the memo appears either in the Assumptions table or in a tool output.
-- No vendor names or product recommendations unless the user named their own existing systems.
-- One page if possible. Cut the triage table first if space is tight, but keep its guardrails.
+## 5. What stays with a person
+
+The human review limits from the x-ray, and any case the stress test routed to the owner.
+
+## 6. Open questions
+
+Each open conflict, each undecided edge case, and each fact nobody has yet. One line each, with who could answer it.
+
+## 7. Next step
+
+One step, one owner, one date supplied by the user. Usually a small trial of the rule on one team.
+
+## Optional: best and worst case
+
+Include only when the user gave alternate numbers and the x-ray was rerun with them. Show the runs side by side with their assumptions. Never invent a range.

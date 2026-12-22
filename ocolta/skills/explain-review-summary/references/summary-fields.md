@@ -54,7 +54,7 @@ AI-generation detection is especially unreliable. Never present `indicators_pres
 | `aiGenerationIndicatorCount` | How many AI-generation indicators it listed. |
 | `limitationCount` | How many limits the review noted on what it could assess (for example a low-quality image, or a part it could not read). More limitations mean less of the document was fully checked. |
 
-The counts say how many items exist, not how serious each one is. The items themselves, with evidence locations, confidence, benign explanations and next steps, are only in the full report in the Ocolta workspace or the downloaded JSON.
+The counts say how many items exist, not how serious each one is. The items themselves, with evidence locations, confidence, benign explanations and next steps, are only in the full report in the Ocolta workspace or the report file saved from it.
 
 ## `disclaimer`
 
@@ -67,10 +67,10 @@ Always: "This review identifies document-level signals for human follow-up. It d
 | `high` priority, `indicators_present`, `high` or `medium` confidence | The review found specific things worth checking and is fairly sure of what it saw. Open the full report, check each indicator against the file, then verify the key facts with the issuing institution. |
 | `indicators_present` with `low` confidence | Weak signals. Read them as questions to check, not as findings. Consider ordinary explanations first. |
 | `no_supported_indicators` on both tracks, `low` priority | Nothing stood out to the review. That supports moving ahead under your normal policy, but it is not proof the document is genuine; still verify material facts as your policy requires. |
-| `limitationCount` above 0 with `no_supported_indicators` | Part of the document may not have been assessed, so the absence of indicators is less informative. A better copy (the original portal download) helps. |
+| `limitationCount` above 0 with `no_supported_indicators` | Part of the document may not have been assessed, so the absence of indicators is less informative. A better copy (the original file from the issuer's portal) helps. |
 | `status` `unable_to_determine`, or several `unable_to_determine` fields | Inconclusive. Rely on your normal review steps and source verification; do not treat it as either good or bad. |
 | `status` `refused` | Nothing can be read from it. Review the document by your normal process. |
 
 ## Synthetic results
 
-When `get_connected_purchase` returns `synthetic: true`, the connection is Ocolta's labeled reviewer fixture. Its summaries are test data with no real document behind them. Say so in every answer.
+When `get_connected_purchase` returns `synthetic` as true, the connection is Ocolta's labeled reviewer fixture. Its summaries are test data with no real document behind them. Say so in every answer.

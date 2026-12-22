@@ -197,6 +197,15 @@ for (const p of plugins) {
     console.log(`  ${s.name}: ${s.url}  initialize ${r.status}; ${r.tools.length} tools from ${r.source}${r.version ? ` (server ${r.version})` : ''}`);
   }
   if (!live.size) continue;
+  // Live tool names that TOOL_PATTERN's verb list does not cover (for example `xray_company_bottlenecks`)
+  // still count as named when a skill spells them out.
+  for (const f of p.skillFiles) {
+    const text = fs.readFileSync(f, 'utf8');
+    for (const t of live) {
+      if (mentioned.has(t)) continue;
+      if (new RegExp(`(?<![a-z0-9_])${t}(?![a-z0-9_])`).test(text)) mentioned.set(t, new Set([rel(f)]));
+    }
+  }
   const unknown = [...mentioned.keys()].filter((t) => !live.has(t) && !schemaWords.has(t));
   for (const t of unknown) fail(`${p.name}: skills name ${t}, which the live server does not list (${[...mentioned.get(t)].join(', ')})`);
   const uncovered = [...live].filter((t) => !mentioned.has(t));

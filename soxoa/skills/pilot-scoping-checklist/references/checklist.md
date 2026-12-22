@@ -1,62 +1,59 @@
-# Pilot checklist
+# Readiness checklist
 
-Fill each item from the user's facts. Anything unknown becomes an open question with an owner.
+Mark each item ready, not ready, or unknown, from the user's own facts. Anything unknown becomes an open item with an owner if the user names one.
 
-## A. Baseline (measure before building)
+## A. Baseline
 
-- [ ] Items per week (invoices, requests, reports) for at least two typical weeks.
-- [ ] Average handling time per item, timed by the people who do it.
-- [ ] Exception rate: share of items that need extra handling, and the top three exception types.
-- [ ] Error rate today and how errors are found.
-- [ ] Turnaround time from trigger to done.
-- [ ] Loaded hourly cost the user wants to use (for any later ROI rerun).
+- How many of these decisions come up in a typical week, counted for at least two weeks.
+- How long one waits for the owner today.
+- How often a decision is reversed or redone, and how that is noticed.
+- The hourly cost the user wants to use, if they want a capacity estimate later.
 
 ## B. Scope
 
-- [ ] One trigger and one outcome. Example: "PDF invoice arrives in the AP inbox" to "draft bill created in the accounting system".
-- [ ] In scope: the common case the baseline shows is most frequent.
-- [ ] Out of scope for the pilot: named exception types, edge cases, any step involving approvals of money, contracts, or personnel.
-- [ ] Volume cap for the pilot (for example one vendor group, one location, or one shift).
+- One decision, stated in one sentence.
+- The common case that the trial covers.
+- The cases left out of the trial, by type.
+- One team, one location or one role to start with.
 
-## C. Data and access
+## C. The rule
 
-- [ ] Every system touched, with who can grant access.
-- [ ] Least-privilege access: read only where possible; write only to the target field or record.
-- [ ] Sensitive fields that must be excluded or masked.
-- [ ] Where outputs and logs are stored and for how long.
-- [ ] Security or IT review if `dataSensitivity` is medium or high.
+- The rule is written down in words the team would use.
+- Any conflict between written and unwritten versions has been decided by the owner.
+- Each edge case has a route, or is listed as going to the owner.
+- The person who approves the final wording is named.
 
 ## D. Human checkpoints
 
-- [ ] Named reviewer for each checkpoint and a backup.
-- [ ] What the reviewer sees (side-by-side input and output) and how they approve or correct.
-- [ ] Mandatory review for every item when the tool returned `humanReviewRequired: true`, or `errorCost` or `dataSensitivity` is high.
-- [ ] How corrections are captured so the rules can improve.
+- A named role decides routine cases, with a backup.
+- A named role reviews exceptions.
+- Every limit from the x-ray has a checkpoint.
+- Decisions about money above the limit, contracts, staffing and anything regulated go to a named person.
+- There is a way to record cases the rule did not cover.
 
-## E. Build approach (vendor-neutral)
+## E. Success measures
 
-- [ ] Prefer what the user already owns: built-in rules or automation in their existing systems.
-- [ ] Otherwise a category, not a brand: workflow automation platform, document extraction, a short script, or an AI drafting step with review.
-- [ ] Who builds it (in-house person or outside builder), and who maintains it after the pilot.
+The user chooses the targets. Typical measures:
 
-## F. Success criteria (user sets the targets)
+- Share of cases decided without the owner.
+- Waiting time for a decision.
+- Decisions reversed or redone.
+- How the people using the rule say it is going.
 
-- [ ] Time per item versus baseline.
-- [ ] Share of items handled without manual rework.
-- [ ] Error rate versus baseline (must not rise).
-- [ ] Reviewer effort per item.
-- [ ] Staff feedback from the people who did the work manually.
+## F. Fallback
 
-## G. Rollback and safety
+- The old way of working still runs the same day if needed.
+- One named person can end the trial.
+- It is clear what happens to cases in progress when the trial ends.
 
-- [ ] Manual process documented and still runnable the same day.
-- [ ] Kill switch: who can turn it off, and how.
-- [ ] Shadow mode period length, if the shape is shadow then live.
-- [ ] What happens to in-flight items when switched off.
+## G. Timeline
 
-## H. Timeline and decision
+- The trial length, chosen by the user.
+- Review dates, and who attends.
+- The date for deciding whether to keep, change or drop the rule.
 
-- [ ] Pilot length (the user's choice; 4 to 8 weeks is common for one workflow).
-- [ ] Check-in dates and who attends.
-- [ ] Decision at the end: expand, adjust, or stop, and who decides.
-- [ ] Rerun `estimate_automation_roi` with measured volume and exception data if the user wants an updated illustrative value.
+## Verdict
+
+- Ready to try: every item in C, D and F is ready.
+- Ready with conditions: one or two items are open, and each has an owner and a date.
+- Not yet: the rule has an open conflict, a required checkpoint has no owner, or there is no fallback.

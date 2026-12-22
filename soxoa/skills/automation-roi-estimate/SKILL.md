@@ -1,110 +1,75 @@
 ---
 name: automation-roi-estimate
-description: "Use when a user asks what automating a recurring task is worth, how many hours automation could free up, or how fast an automation project would pay back. Triggers include 'is it worth automating our invoice entry', 'estimate the ROI of automating this', 'how many hours would we get back', 'what is the payback on a 12k automation build', 'calculate capacity value for my team', or any request to turn people, weekly hours, and hourly cost into an illustrative capacity and payback figure with the Soxoa estimate_automation_roi tool."
+description: Use when the user asks what a bottleneck costs in hours or capacity and can give numbers, for example "three coordinators each spend 8 hours a week on scheduling at 38 USD an hour, what is that worth", "how many hours a year go into change order approvals", "put numbers on this bottleneck", "what if it is 5 people instead of 3", or "what is the payback on a 12,000 USD fix". Returns an illustrative capacity estimate from the user's own people, hours and hourly cost, and reruns it when an assumption changes.
 ---
 
-# Automation ROI estimate
+# Put the user's numbers on a bottleneck
 
-Turn the user's own workload numbers into an illustrative estimate of reclaimable hours, annual capacity value, and (only when the user gives an implementation cost) payback months, using the Soxoa MCP tool `estimate_automation_roi`.
-
-The tool is public, read-only, deterministic, and needs no account. It calculates only from the arguments in the request. It does not inspect the user's systems, fetch data, or save inputs.
+This skill produces an illustrative capacity estimate for work that stalls. It uses `xray_company_bottlenecks`, which needs no account and accepts the user's own people, weekly hours and hourly cost. Every figure it returns is an estimate built on those assumptions, never a measured loss and never a promised saving.
 
 ## When not to use this skill
 
-- The user has several candidate workflows and wants to know which to do first. Use `workflow-backlog-triage` instead (it ranks 1 to 12 workflows).
-- The user wants a full decision memo for a manager or owner. Use `automation-business-case`, which calls this tool as one step.
-- The user has not described the work yet and needs help figuring out the numbers. Run `process-discovery-interview` first.
-- The user wants a quote, a vendor price, a tax or accounting treatment, or financial advice. This tool gives none of those.
+- The user has no numbers and wants to find what stalls: use `process-discovery-interview`.
+- The user wants to model rework from team disagreement, with weekly cases and minutes per case: that belongs to `team-decision-check`.
+- The user wants a memo for a manager: use `automation-business-case`.
+- The user asks for a quote, a price for a project, or financial advice. Soxoa's tools give none of these. Say so.
 
-## Inputs and exact argument mapping
+## If the Soxoa tools are not available
 
-| Ask the user | Argument | Type and limits | Required |
-|---|---|---|---|
-| How many people do this work? | `people` | integer, 1 to 500 | yes |
-| Hours per week each person spends on it | `weeklyHoursPerPerson` | number, 0.5 to 60 | yes |
-| Loaded hourly labor cost (wages plus taxes and benefits), and the currency | `loadedHourlyCost` | number, 10 to 500, in the user's currency | yes |
-| Share of that time they believe can be reclaimed | `automatableShare` | number, 0.05 to 0.95 (0.6 means 60%) | no |
-| Working weeks per year | `workingWeeks` | integer, 1 to 52 | no |
-| One-time implementation cost, same currency | `implementationCost` | number, 0 to 10,000,000 | no |
+Ask them to connect the Soxoa connector in their Claude client and sign in when asked. The tool this skill uses needs no account. Without it, do not produce a figure and call it Soxoa's. You may show plain arithmetic on the user's numbers if they ask, labelled as your own.
 
-There are no other arguments. Do not send currency codes, workflow names, or notes to the tool.
+## Inputs to gather
 
-Rules for each field are in `references/input-rules.md`. The short version:
+Ask only for what is missing, one question per turn.
 
-- Required fields come from the user. If any is missing, ask for it. Never guess a headcount, an hour count, or a wage.
-- If the user did not give `automatableShare` or `workingWeeks`, leave them out of the call. The server applies 0.6 and 48. Do not fill in 0.6 or 48 yourself, and never substitute 52 calendar weeks.
-- If the user did give them, pass their exact values (convert "40%" to 0.4, nothing else).
-- Pass `implementationCost` only when the user supplied it or approved a specific figure. Without it the tool returns `estimatedPaybackMonths: null`, which is the correct result.
+| What the user gives | Tool argument | Rules |
+| --- | --- | --- |
+| What stalls, in one sentence | `pain_point` | Up to 480 characters, no names or private details. |
+| Public homepage, optional | `website_url` | The plain homepage address only. |
+| People doing the work | `staff` | A whole number from 1 to 150. |
+| Hours each person spends on it per week | `hours` | From half an hour to 60. |
+| Loaded hourly labor cost in USD | `rate` | From 10 to 500. |
+
+If the user does not know one of the three numbers, leave it out and tell them the tool will use its own starting assumption for that one. Never suggest a number.
 
 ## Workflow
 
-1. Restate what the user gave you as a short list, mapped to the argument names above. Mark each missing required field.
-2. Ask for every missing required field in one message. Offer the optional fields once ("If you have a view on how much of this time could be reclaimed, working weeks per year, or an implementation cost, tell me. Otherwise I will use the server defaults of 60% and 48 weeks and skip payback.").
-3. Check limits before calling (see `references/input-rules.md`). If a value is out of range, tell the user and ask how they want to proceed. Do not clamp silently.
-4. Call `estimate_automation_roi` once with only the supplied fields.
-5. If the call returns a validation error (MCP error -32602 with a field path such as `loadedHourlyCost`), explain which field failed and why, ask the user for a corrected value, then call again. Do not loop on the same input.
-6. If the call fails for a network or server reason, retry once. The tool is idempotent, so a retry with identical arguments is safe and returns the same result. If it fails again, say so and follow "If the Soxoa tools are not connected" below.
-7. Present the result with the template below.
+1. **Confirm the three numbers** back to the user in one line, exactly as they gave them.
+2. **Run the x-ray.** Call `xray_company_bottlenecks` with `pain_point`, plus `staff`, `hours` and `rate` as stated, and `website_url` if given.
+3. **Report the capacity estimate** for the bottleneck the user asked about, exactly as the tool returns it, with the assumptions beside it.
+4. **Rerun on request.** When the user changes a number, call the tool again with the new value and show the old and new results side by side.
+5. **Payback, only if asked and only with the user's cost.** The tool does not calculate payback. If the user gives a project cost in USD, you may divide that cost by the annual capacity estimate and express it in months. Show the arithmetic in words, label it as your own calculation, and say that capacity freed is not cash returned.
 
-## Reading the output
+## Reading the result
 
-| Field | Meaning |
-|---|---|
-| `status` | Always `illustrative_estimate`. Say so in the answer. |
-| `weeklyHoursReclaimed` | people x weekly hours x automatable share |
-| `annualHoursReclaimed` | weekly hours reclaimed x working weeks, rounded |
-| `annualCapacityValue` | annual hours reclaimed x loaded hourly cost, in the user's currency |
-| `estimatedPaybackMonths` | months for capacity value to equal `implementationCost`; `null` when no cost was sent |
-| `assumptions` | the share and weeks actually applied, plus caveats. Quote these, do not paraphrase them away. |
-| `recommendedNextStep` | the server's suggested validation step. Include it. |
+- The annual capacity estimate moves with the assumptions. Show which values came from the user and which were the tool's starting values.
+- The tool returns three ranked bottlenecks. Their estimates can overlap, so never add them together.
+- A value outside the allowed range is refused. Ask the user for a corrected value. Do not round it into range yourself.
 
-Report the server's numbers as returned. Do not re-round them or replace them with your own arithmetic. The formula notes above are only for sanity checks; if your check disagrees with the server, report the server value and mention the difference.
+## Output template
 
-## Answer template
+**Illustrative capacity estimate for <bottleneck>**
 
-```
-Illustrative estimate (not guaranteed savings)
+| Assumption | Value | Source |
+| --- | --- | --- |
+| People | <number> | <you, or the tool's starting value> |
+| Hours per person per week | <number> | <you, or the tool's starting value> |
+| Loaded hourly cost | <number> USD | <you, or the tool's starting value> |
 
-Inputs you gave: <people> people x <weeklyHoursPerPerson> h/week at <currency><loadedHourlyCost>/h
-Assumptions applied: <each string from assumptions>
+Result from Soxoa: <capacity estimate as returned>
 
-- Hours reclaimed per week: <weeklyHoursReclaimed>
-- Hours reclaimed per year: <annualHoursReclaimed>
-- Annual capacity value: <currency><annualCapacityValue>
-- Payback: <estimatedPaybackMonths> months on <currency><implementationCost>   (or: not calculated, no implementation cost given)
+My own arithmetic, if you asked for payback: <cost> USD divided by <annual estimate> USD a year is about <number> months. This assumes all of the freed capacity is put to use, which is rarely true.
 
-What this means: capacity value is time your team gets back, not cash that leaves the budget, unless you cut hours or redeploy the time to paid work.
-Next step: <recommendedNextStep>
-```
-
-Use the user's currency symbol. If the user never named a currency, write "in your currency" rather than assuming dollars.
+What this is not: a saving, a forecast, a quote or advice.
 
 ## Guardrails
 
-- Every figure is an illustrative planning estimate. Never call it guaranteed savings, a quote, a forecast of profit, or financial, tax, legal, or other professional advice.
-- The estimate is not a substitute for process discovery. Exceptions, integrations, and human review can shrink the reclaimable share.
-- Do not say the tool looked at the user's systems, data, or staff. It only did arithmetic on what the user typed.
-- Do not run extra scenarios the user did not ask for. If they want a range, ask them for the alternate values (see `automation-business-case`).
-- Remind the user not to share credentials or sensitive personal data; the tool needs only numbers.
-
-## If the Soxoa tools are not connected
-
-If `estimate_automation_roi` is not available, say so plainly and tell the user how to connect:
-
-- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
-
-Until it is connected you may still gather and confirm the inputs. If the user asks for numbers anyway, you may show the plain arithmetic from the "Reading the output" formulas, labelled "manual arithmetic, not a Soxoa tool result", using only values the user supplied (if they gave no share or weeks, state that you are using 60% and 48 weeks because those are the tool's documented defaults). Never present manual math as a tool result.
+- Use the user's numbers exactly. No rounding, no defaults of your own.
+- Never use the words guaranteed, will save or return on investment as a claim. Say capacity estimate.
+- Never total the three bottlenecks.
+- Do not run best and worst cases unless the user supplies the alternate values.
+- This skill needs no account. Do not ask for one.
 
 ## Worked example
 
-User: "Four people each spend about 6 hours a week keying invoices. Loaded cost is $45 an hour. A contractor quoted $12,000."
-
-Arguments (share and weeks omitted because the user gave none):
-
-```json
-{ "people": 4, "weeklyHoursPerPerson": 6, "loadedHourlyCost": 45, "implementationCost": 12000 }
-```
-
-Live result: `weeklyHoursReclaimed` 14.4, `annualHoursReclaimed` 691, `annualCapacityValue` 31104, `estimatedPaybackMonths` 4.6, assumptions "60% of the identified repetitive time can be reclaimed." and "48 working weeks per year." Present it as: about 14 hours a week and 691 hours a year of illustrative capacity, worth about $31,104 a year, payback about 4.6 months on $12,000, with the 60% and 48-week defaults named as server defaults and the next step quoted.
-
-More examples (no cost, user-supplied share and weeks, a validation error, a missing input) are in `references/examples.md`.
+A practice manager says three coordinators each spend 8 hours a week on scheduling exceptions that wait for her, at a loaded cost of 38 USD an hour. Claude repeats the three numbers, then calls `xray_company_bottlenecks` with her sentence, `staff` set to three, `hours` set to eight and `rate` set to thirty-eight. It reports the annual capacity estimate the tool returns for scheduling, with all three assumptions marked as hers. She asks what happens with five people. Claude calls the tool again with the new number and shows both results side by side, noting that neither is a saving.

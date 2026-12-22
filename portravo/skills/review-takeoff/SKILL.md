@@ -11,16 +11,16 @@ Quantities from Portravo are extracted from plans and need estimator review. Pre
 
 ## When not to use this skill
 
-- No project exists yet: use `start-plan-takeoff`.
-- The user wants the Excel workbook: use `export-reviewed-estimate` (it checks readiness the same way).
-- The user wants an overview of all projects: use `project-status`.
-- The user wants to change a quantity, confirm a line, map an assembly, or set prices. None of that is possible through the connection. Point them to the project's `reviewUrl`.
+- No project exists yet: use the start-plan-takeoff skill.
+- The user wants to change a quantity, map an assembly, add a missed line, or confirm or reject a line: use the fix-takeoff-lines skill. Those changes are possible through the connection, one line at a time, with the user's yes each time.
+- The user wants the estimate priced: use the price-reviewed-estimate skill.
+- The user wants the Excel workbook: use the export-reviewed-estimate skill.
+- The user wants an overview of all projects: use the project-status skill.
+- The user wants to see a takeoff but has no project: use the sample-takeoff-and-guides skill.
 
 ## If the Portravo tools are not available
 
-Say the Portravo connection is not active and explain how to add it:
-
-- Ask them to connect the Portravo connector in their Claude client and sign in to Portravo when asked.
+Ask them to connect the Portravo connector in their Claude client and sign in when asked. Reading a takeoff needs the user's Portravo account, because the lines belong to their project.
 
 If the user pastes takeoff lines or an exported sheet, you can summarize that text using the same rules below, and say the summary is based on what they pasted, not on a live read.
 
@@ -28,53 +28,54 @@ If the user pastes takeoff lines or an exported sheet, you can summarize that te
 
 | Need | Tool argument | Rules |
 | --- | --- | --- |
-| Which project | `project_id` for `get_takeoff` | Required. 1 to 128 characters, letters, digits, `_` and `-` only. |
+| Which project | `project_id` for `get_takeoff` | Required. Use the id exactly as a tool returned it. |
 
-If the user names a project instead of giving an id, call `list_projects` (from `offset` 0, then `nextOffset` while it is not null) and match on `name` or `address`. If more than one matches, list them with status and last update and ask. If none match, say so; do not guess.
+If the user names a project instead of giving an id, call `list_projects` (the first page, then each next page while `nextOffset` is not empty) and match on the project's name or address. If more than one matches, list them with status and last update and ask. If none match, say so. Do not guess.
 
-Optional focus the user may give: a trade ("just electrical"), a confidence cutoff ("anything under 70%"), or a sheet/page. Apply it to the summary; it is not a tool argument.
+Optional focus the user may give: a trade ("just electrical"), a confidence cutoff ("anything under 70 percent"), or a sheet or page. Apply it to the summary. It is not a tool argument.
 
 ## Workflow
 
 1. Resolve the project id (above).
 2. Call `get_takeoff` with the project id.
 3. Check the project status first:
-   - `draft`: no takeoff yet. If `files` is empty, no plan is attached. Offer `start-plan-takeoff`.
+   - `draft`: no takeoff yet. If the project shows no plan file, no plan is attached. Offer the start-plan-takeoff skill.
    - `extracting`: the takeoff is running. Call `get_takeoff_status` for its progress, report what it shows, and offer to check again later. Do not summarize lines until it is done.
-   - `failed`: the last run failed and its credit reservation was refunded. Point to `reviewUrl`. A new run needs a fresh `preflight_takeoff` quote and the user's fresh yes (`start-plan-takeoff`).
+   - `failed`: the last run failed and its credit reservation was refunded. Point to `reviewUrl`. A new run needs a fresh `preflight_takeoff` quote and the user's fresh yes.
    - `review`, `priced`, `final`: summarize the lines.
-4. Group `lines` by `trade`, then summarize using `references/reading-takeoff-lines.md` for field meanings and the triage order.
-5. Present with the template below and end with `reviewUrl`.
+4. Group the lines by trade, then summarize using `references/reading-takeoff-lines.md` for what each part of a line means and the order to check lines in.
+5. If the user asks what still needs a person, also call `get_review_queue` with the project id. It lists those lines in Takeoff-sheet order with the reason for each and a link to each line.
+6. Present with the template below and end with `reviewUrl`. Offer to walk the review queue with them next.
 
 ## Reading the output
 
-Top level fields from `get_takeoff`:
+`get_takeoff` returns four things and two markers:
 
-- `project`: `id`, `name`, `address`, `status`, `metroCode`, `chargedAt` (when a credit was used, or null), `updatedAt`.
-- `lines`: each has `id`, `page`, `trade`, `category`, `description`, `qty`, `unit`, `confidence`, `status`, `assemblyId`, `notes`.
-- `files`: one entry per plan file, with its id, name, size, type and page count.
-- `metro`: the pricing market (`code`, `name`, `state`, `costIndex`, `hasDirectPrices`) or null.
-- `reviewRequired`: true when at least one line is still `pending`. False only means no line is pending. It does not prove assemblies are mapped or prices are set.
+- The project: its name, address, status, pricing market code, when a credit was used (empty if none), and when it last changed.
+- The lines: one entry per takeoff line, with its id, page, trade, category, item text, quantity and unit, confidence, review status, mapped assembly (`assemblyId`) and the extractor's notes.
+- The plan files: one entry per file, with its id, name, size, type and page count.
+- The pricing market, when one is chosen: its name and state, its cost index and whether it has direct prices.
+- `reviewRequired`: true when at least one line is still `pending`. False only means no line is pending. It does not prove assemblies are mapped or prices are in place.
 - `reviewUrl`: the project page in Portravo.
 
-Line `status` values: `pending` (not yet reviewed), `confirmed`, `edited` (the estimator changed it), `rejected` (excluded by the estimator). `confidence` is a number from 0 to 1; show it as a percent.
+A line's review status is one of four words: `pending` (not yet reviewed), `confirmed`, `edited` (a person changed it) or `rejected` (excluded by the estimator). Confidence comes back as a fraction of one. Show it as a percent.
 
 ## Output template
 
 ```
-<project name> (<status>, <metro name or "no market set">)
+<project name> (<status>, <market name, or no market chosen>)
 Plan: <plan name> (<number of pages> pages)   Lines: <total> (<pending> pending, <confirmed or edited> reviewed, <rejected> rejected)
 
 By trade
-- <trade>: <n> lines. Biggest items: <description>, <quantity with its unit> (<confidence>%), and so on
+- <trade>: <number of lines> lines. Biggest items: <item>, <quantity with its unit> (<confidence as a percent>), and so on
 
 Check first
-1. <description>: <quantity with its unit>, <confidence>% confidence, page <page>. Why: <low confidence, a note that says assumed, or no assembly mapped>.
+1. <item>: <quantity with its unit>, <confidence as a percent> confidence, page <page>. Why: <low confidence, a note that says assumed, or no assembly mapped>.
 
 Before pricing
 - <pending count> lines still pending review
 - <count> lines with no assembly mapped
-Open in Portravo to review, map and price: <reviewUrl>
+Open in Portravo: <project page link>
 These are extracted quantities for estimator review, not a bid.
 ```
 
@@ -82,11 +83,13 @@ Keep it short. For a large takeoff, show at most 5 items per trade and at most 1
 
 ## Guardrails
 
-- Report numbers exactly as returned. Do not round `qty` differently, convert units, or total across different units.
-- Do not add scope the takeoff does not contain. If something looks missing, say "not in the takeoff" and suggest checking the plans or the `scope-gap-checklist` skill.
+- Report numbers exactly as returned. Do not round a quantity differently, convert units, or total across different units.
+- Do not add scope the takeoff does not contain. If something looks missing, say "not in the takeoff" and suggest checking the plans or the scope-gap-checklist skill.
+- A takeoff reflects the sheets that were read. A finished run does not establish that the whole plan set was covered.
 - Never say a project is ready to bid or export just because `reviewRequired` is false. Export readiness is decided by `export_reviewed_estimate`.
-- Do not show costs or prices; `get_takeoff` returns none. Pricing happens in Portravo.
-- Only the connected account's projects are readable. A `not_found` means no such project in this account.
+- Do not show costs or prices from this tool. `get_takeoff` returns none. Totals come from `price_project` once review is finished.
+- This skill changes nothing. Do not edit or confirm a line from a summary request.
+- Only the connected account's projects are readable. If a project is not found, there is no such project in this account.
 
 ## Worked example
 
@@ -94,9 +97,9 @@ User: "What still needs review on the Riverside workshop takeoff?"
 
 1. `list_projects` with no arguments returns a project named Riverside workshop, with the id prj_7k2m9q and the status `review`.
 2. `get_takeoff` with that project id returns 18 lines; 11 `pending`, 6 `confirmed`, 1 `edited`; `reviewRequired` is true. Among the pending lines:
-   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 0.4, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
-   - `roofing` "Asphalt shingles" 1450 sq ft, confidence 0.65, notes "plan area, pitch and overhang not applied"
-   - `electrical` "Duplex receptacle, 15A" 24 each, confidence 0.92
+   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 40 percent, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
+   - `roofing` "Asphalt shingles" 1450 sq ft, confidence 65 percent, notes "plan area, pitch and overhang not applied"
+   - `electrical` "Duplex receptacle, 15A" 24 each, confidence 92 percent
 3. Reply:
 
 ```
@@ -104,13 +107,15 @@ Riverside workshop (review, Sacramento, CA)
 Plan: workshop plans (4 pages)   Lines: 18 (11 pending, 7 reviewed, 0 rejected)
 
 Check first
-1. Gypsum board, interior walls: 2032 sq ft, 40% confidence. The note says the ceiling height was assumed (254 linear feet of wall, 8 feet high), and no assembly is mapped.
-2. Asphalt shingles: 1450 sq ft, 65%. Plan area only; pitch and overhang were not applied.
-3. Duplex receptacle, 15A: 24 each, 92%. Likely from the schedule; a quick count check is enough.
+1. Gypsum board, interior walls: 2032 sq ft, 40 percent confidence. The note says the ceiling height was assumed (254 linear feet of wall, 8 feet high), and no assembly is mapped.
+2. Asphalt shingles: 1450 sq ft, 65 percent. Plan area only; pitch and overhang were not applied.
+3. Duplex receptacle, 15A: 24 each, 92 percent. Likely from the schedule; a quick count check is enough.
 
 Before pricing
 - 11 lines still pending review
 - 1 line with no assembly mapped
-Open in Portravo to review, map and price: <reviewUrl>
+Open in Portravo: <project page link>
 These are extracted quantities for estimator review, not a bid.
 ```
+
+Then offer: "Want to go through these one at a time? I can save each fix after you confirm it."

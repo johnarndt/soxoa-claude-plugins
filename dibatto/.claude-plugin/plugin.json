@@ -1,0 +1,27 @@
+{
+  "name": "dibatto",
+  "displayName": "Dibatto",
+  "version": "1.0.0",
+  "description": "Plan a timed 20-minute podcast episode from one public topic or article, rehearse three text exchanges with a skeptical co-host, and pick clip candidates from a transcript you supply. Sign in to read your Dibatto shows, rundowns, episodes and transcripts, or to prepare a private draft after you approve it.",
+  "author": {
+    "name": "Soxoa LLC",
+    "url": "https://dibatto.com"
+  },
+  "homepage": "https://dibatto.com",
+  "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "podcast",
+    "episode planning",
+    "rundown",
+    "co-host rehearsal",
+    "transcript",
+    "clips",
+    "show notes",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://dibatto.com/legal/privacy",
+  "documentationUrl": "https://dibatto.com/developers",
+  "supportUrl": "https://dibatto.com/about",
+  "termsOfServiceUrl": "https://dibatto.com/legal/terms"
+}
