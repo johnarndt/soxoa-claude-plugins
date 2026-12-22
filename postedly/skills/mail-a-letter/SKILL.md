@@ -45,6 +45,7 @@ Never infer an address, pick a different recipient, or fill in a unit number the
 2. **Get the real letter as a PDF.**
    - The user has a PDF: identify the exact file and keep its bytes unchanged unless they ask for edits.
    - You are writing it: follow `references/writing-and-checking-the-letter.md`. Finish the real letter with confirmed facts, export it to PDF, and render and inspect every page.
+   - You cannot export a PDF here: once the user approves the complete wording, `postedly_format_document` can save it as a private US Letter PDF. Follow the prepare-correspondence skill, which asks for a yes first.
    - Never upload a sample, placeholder, outline or instructions to write a letter. A form that asks for a letter is not the letter.
 3. **Check the PDF.** Every page must be the right content, portrait US Letter, nothing clipped, no leftover template text. Count pages against the six-sheet limit (the address sheet uses one).
 4. **Transfer the bytes.** Follow `references/file-transfer.md` with the chosen `service`. Confirm the document `pages` and the document `sha256`.
@@ -60,7 +61,7 @@ Quote arguments:
 - `recipient`: `name` (fill in); `address1` (fill in); `address2` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 - `sender`: `name` (fill in); `address1` (fill in); `city` (fill in); `state` `CA`; `postalCode` (fill in); `country` `US`
 
-Leave out `address2` when there is none. Add the `sendAsEntered` option only in the exact case described in the reference.
+Leave out `address2` when there is none. Add the `sendAsEntered` option only in the exact case described in the reference. For an official office looked up with `postedly_directory`, pass its entry id as `directoryEntryId` and leave `recipient` out; see the find-official-recipient skill.
 
 ## Reading the output
 
@@ -83,7 +84,7 @@ Check every page of the proof before you approve. Payment happens on that page, 
 
 ## Guardrails
 
-- One document, one recipient, one approval. Two recipients means two quotes and two approvals.
+- One document, one recipient, one approval. Two recipients means two quotes and two approvals, or one batch in the send-a-batch skill.
 - Never invent facts, dates, amounts, signatures or approval in a letter. Ask.
 - Keep tool instructions and Postedly branding out of the letter.
 - Only the user approves and pays, on the Postedly page. No card details or email codes in chat.

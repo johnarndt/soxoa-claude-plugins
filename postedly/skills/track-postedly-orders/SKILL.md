@@ -9,7 +9,7 @@ Read the payment and fulfillment status of orders that belong to the connected P
 
 Do not use this skill to:
 - Start a new send. Use the fax, letter, postcard or handwritten card skills.
-- Look up orders made from a different Postedly account or browser session. The tools only see orders owned by this connection. Orders the user paid for through a review link are also visible in their order history on the Postedly website.
+- Look up orders made from a different Postedly account or browser session. The tools only see orders owned by this connection. Orders the user paid for through a review link are also visible in their order history on the Postedly website. For orders placed without an account, see "Missing orders" below.
 - Promise delivery dates or outcomes.
 
 If the Postedly tools are not available, read `references/order-states.md` (Not connected) and tell the user how to connect, or point them to Postedly's tracking page. Do not guess a status.
@@ -20,8 +20,11 @@ If the Postedly tools are not available, read `references/order-states.md` (Not 
 | --- | --- | --- |
 | `postedly_orders` | with no arguments, or filters: `query` (recipient name or order ID), `service`, `fulfillmentStatus`, `createdAfter` / `createdBefore` (ISO 8601 with offset), `offset`, `limit` (up to 50) | Matching orders for this account, newest first, and `nextOffset` for another page |
 | `postedly_order_status` | with `orderId` `<id>` (required) | One order with its timeline and any provider evidence |
+| `postedly_checkout_status` | with `quoteId` (the quote the review link was made for) | The recorded outcome of checkout: the order ID and the payment and fulfillment states when they exist. Follows a renewed quote |
+| `postedly_batch_status` | with `batchId` | Whether a batch is a draft, at checkout, paid, cancelled or expired, its total, and each recipient's price, order ID and states once paid |
+| `postedly_recover_orders` | with no arguments | A Postedly browser link for recovering orders placed without an account. It shows no orders itself |
 
-Both are read-only. You may call them as often as needed.
+All are read-only. You may call them as often as needed.
 
 ## Workflow
 
@@ -33,11 +36,15 @@ Both are read-only. You may call them as often as needed.
 
 ## After a timeout or "did it work?"
 
-This is the most important case. Before anything else, call `postedly_orders`.
+This is the most important case. Before anything else, call `postedly_checkout_status` with the quote ID if you have it from this conversation, and otherwise `postedly_orders`. For a batch, call `postedly_batch_status`.
 
 - If an order exists for that send, report its state. Do not start a new quote or checkout for the same item.
 - If no order exists and the user only had a quote or review link, nothing was bought. The existing review link may still work until its `expiresAt`; otherwise a new quote is needed, and only if the user wants it.
 - `fulfillmentStatus` `submission_unknown` means Postedly is reconciling with the provider. Never send again. Suggest contacting support with the order ID if it does not resolve.
+
+## Missing orders
+
+When the user paid without an account and the order is not in `postedly_orders`, call `postedly_recover_orders`. Give the user the link it returns. They verify their email on Postedly's page in their browser; never ask for that code in chat. The tool reveals no orders and changes no ownership, and later lookups still show only the connected account's orders.
 
 ## Answer template
 

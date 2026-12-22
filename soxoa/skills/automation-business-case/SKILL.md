@@ -1,83 +1,77 @@
 ---
 name: automation-business-case
-description: "Use when a user needs a written case for or against an automation project to show an owner, manager, partner, or board. Triggers include 'write a business case for automating this', 'help me justify an automation budget', 'make a one-page memo for my boss', 'should we spend 15k automating this, put it in writing', 'compare our options and recommend one', or 'show best case and worst case'. Combines the Soxoa prioritize_automation_workflows and estimate_automation_roi tools into a memo with explicit assumptions and, only when the user supplies alternate values, a sensitivity table."
+description: Use when the user needs a written case for fixing a bottleneck to show an owner, manager, partner or board, for example "write a business case for fixing our change order approvals", "make a one-page memo for my partner", "put the case for writing this rule down in writing", "help me justify the time to fix this", or "summarize the x-ray and stress test for my boss". Writes a one-page memo from Soxoa x-ray and stress-test results already gathered, with every assumption and open question shown.
 ---
 
-# Automation business case memo
+# Write a one-page case for fixing a bottleneck
 
-Produce a short decision memo that answers: which workflow should we automate first, what is it plausibly worth, what has to be true for that to hold, and what is the next small step. It chains both Soxoa tools and states every assumption in plain view.
+This skill writes a memo. Claude writes it. No Soxoa tool returns a business case, so the memo is built from results the tools did return: the ranked bottlenecks and capacity estimate from `xray_company_bottlenecks`, and the draft rule, conflicts and edge cases from `stress_test_decision_rules`. Both tools need no account.
 
 ## When not to use this skill
 
-- The user wants a quick number, not a document: use `automation-roi-estimate`.
-- The user wants a ranking only: use `workflow-backlog-triage`.
-- The user has not gathered inputs: run `process-discovery-interview` first, then come back.
-- The user wants a financial model with tax, depreciation, discount rates, or cash flow. The tools do not compute these; say so and do not fake them.
+- The user wants only the numbers: use `automation-roi-estimate`.
+- The user wants a plan for trying the fix: use `draft-workflow-pilot`.
+- The user wants a readiness checklist: use `pilot-scoping-checklist`.
+- The user wants a quote, a forecast or financial advice. Say that this memo is none of those.
 
-## Inputs
+## If the Soxoa tools are not available
 
-1. **Candidate workflows** (1 to 12) with all seven triage fields per workflow: `name`, `weeklyHours`, `predictability`, `judgmentRequired`, `errorCost`, `dataSensitivity`, `systemsCount`. Enum values are `low`, `medium`, `high`; limits are in the `workflow-backlog-triage` skill. If the user already picked one workflow and does not want a comparison, skip triage.
-2. **ROI inputs for the chosen workflow:** `people` (1 to 500), `weeklyHoursPerPerson` (0.5 to 60), `loadedHourlyCost` (10 to 500, user's currency). Optional, user-supplied only: `automatableShare` (0.05 to 0.95), `workingWeeks` (1 to 52), `implementationCost` (0 to 10,000,000).
-3. **Audience and decision:** who reads the memo and what they are deciding (approve a pilot, pick a workflow, set a budget).
-4. **Alternate assumptions (optional):** for a sensitivity table, the user's own low and high values for any optional ROI input, for example "share could be as low as 40%" or "the quote might be 18k". Ask once whether they have any. If they have none, there is no sensitivity table.
+Ask them to connect the Soxoa connector in their Claude client and sign in when asked. The tools this skill uses need no account. Without results from the tools you may still write a memo from the user's own facts, but say on the page that no Soxoa analysis is behind it.
 
-Ask for every missing required value in one message. Never invent hours, ratings, wages, costs, shares, or scenarios.
+## Inputs to gather
+
+- Who will read the memo and what they need to decide.
+- Which bottleneck the memo is about.
+- An x-ray result. If none is in this conversation, gather what `process-discovery-interview` gathers and run the x-ray.
+- A stress-test result, if the memo proposes a rule. If none is in this conversation, offer to run `decision-stress-test`. The memo can go ahead without it, with the gap stated.
+- Any cost or time figure for the fix, only if the user supplies it.
 
 ## Workflow
 
-1. **Collect and confirm inputs.** Show a compact table of what you will send. Mark optional fields the user left blank as "server default" (share 60%, weeks 48) or "not given" (cost).
-2. **Triage (if more than one candidate).** Call `prioritize_automation_workflows` with the confirmed `workflows` array. Keep `rankedWorkflows`, `recommendedFirstWorkflow`, and `guardrails`.
-3. **Choose the workflow to value.** Default to `recommendedFirstWorkflow`. If the user prefers another, use theirs and note in the memo that it differs from the tool's suggestion and why (in the user's words). If the chosen workflow has `humanReviewRequired: true` or recommendation `discovery`, say plainly that the case is for a discovery or assist pilot, not full automation.
-4. **Base case.** Call `estimate_automation_roi` with the user's required inputs and only the optional inputs they supplied.
-5. **Sensitivity (only with user-supplied alternates).** For each alternate scenario the user gave, call `estimate_automation_roi` again, changing only the fields they supplied alternates for and keeping everything else identical to the base case. Label each scenario with the user's own description. Do not add scenarios they did not provide. Do not vary a required input unless the user gave the alternate value.
-6. **Errors.** MCP error -32602 means a value is out of range or not an allowed enum; name the field, ask for a fix, call again. On a network error retry once (both tools are idempotent and deterministic, so identical inputs give identical outputs), then follow the fallback section.
-7. **Write the memo** with the template in `references/memo-template.md`. Keep it to about one page.
+1. **Check what is already in the conversation.** Reuse results from earlier in this conversation. Do not rerun a tool just to refresh an unchanged result.
+2. **Fill the gaps with the tools.** Call `xray_company_bottlenecks` with the user's sentence or homepage and any stated numbers. If the memo proposes a rule and the user agrees, call `stress_test_decision_rules` for the four cases and collect the owner's real answers, one case at a time.
+3. **Write the memo** using `references/memo-template.md`. Keep it to one page.
+4. **Mark every line by source:** from the user, from Soxoa's x-ray, from Soxoa's stress test, or your own wording.
+5. **End with a recommendation and its conditions,** including what would change your mind.
+6. **Offer a next step:** a pilot plan with `draft-workflow-pilot`.
 
-## Reading the outputs
+## Reading the results into the memo
 
-- Triage: `rankedWorkflows[].name`, `score`, `recommendation` (`automate`, `assist`, `discovery`), `humanReviewRequired`, `rationale[]`; plus `recommendedFirstWorkflow` and `guardrails[]`.
-- ROI: `status` (`illustrative_estimate`), `weeklyHoursReclaimed`, `annualHoursReclaimed`, `annualCapacityValue`, `estimatedPaybackMonths` (`null` when no cost was sent), `assumptions[]`, `recommendedNextStep`.
+- A capacity estimate is capacity, not cash. Write it that way.
+- Estimates for the three bottlenecks overlap. Quote only the one the memo is about.
+- An open conflict from the stress test is a reason to decide the rule first. Put it under open questions, not under benefits.
+- Best and worst cases appear only if the user gave the alternate numbers and you reran the x-ray with them.
 
-Copy numbers exactly as returned. Quote `assumptions` and `guardrails` in the memo. Use the server's `recommendedNextStep` as the basis of the memo's next step.
+## Output template
 
-## Memo rules
+Follow `references/memo-template.md`. In short:
 
-- Title it as an illustrative planning memo.
-- Put an "Assumptions" section before any numbers, listing every input with its source: "you supplied", "server default", or "not given".
-- Describe `annualCapacityValue` as capacity (time back), not cash savings, unless the user says they will reduce paid hours or redeploy the time to billable work, and even then say it is their plan, not a tool result.
-- If there is no implementation cost, write "Payback not calculated (no cost supplied)". Do not estimate a cost.
-- Include a "What would change this" section naming the inputs that most affect the result, based on the sensitivity runs if any, otherwise stated qualitatively without new numbers.
-- If tooling categories come up, stay vendor-neutral (for example "a workflow automation platform", "the accounting system's built-in rules", "a short script"). Do not name or recommend specific vendors.
-- No hype. Plain sentences.
+**Case for fixing <bottleneck>**
+
+For: <reader>. Decision needed: <decision>
+
+Recommendation: <go ahead, try it small first, or not yet>, because <one reason>
+
+What stalls today: <two sentences>
+
+What we would change: <the first fix, and the draft rule if there is one>
+
+Illustrative capacity: <estimate as returned>, assuming <people>, <hours>, <hourly cost in USD>
+
+What stays with a person: <limits from the tool>
+
+Open questions: <conflicts, edge cases, missing facts>
+
+Next step: <one step, an owner, a date the user gives>
 
 ## Guardrails
 
-- Results are illustrative. Never present them as guaranteed savings, a quote, a forecast, or financial, legal, or other professional advice, and never as a substitute for process discovery.
-- The tools did not inspect the user's systems, data, or staff. The memo must not imply they did.
-- Do not fully automate regulated, safety-critical, financial, medical, or legal judgment, whatever the scores say.
-- Do not run extra scenarios to make the case look better or worse. Only the user's alternates.
-- Keep the memo free of credentials and sensitive personal data.
-
-## If the Soxoa tools are not connected
-
-Say the tools are not available and how to connect:
-
-- Ask them to connect the Soxoa connector in their Claude client. It needs no sign-in.
-
-You can still draft the memo skeleton with the confirmed inputs and assumptions, leaving result fields as "pending tool run". Do not fill scores, rankings, or ROI figures as if a tool produced them.
+- No number appears in the memo that the user or a tool did not supply.
+- Never write guaranteed, will save, or return on investment as a claim.
+- Never hide an open conflict to make the case stronger. A memo may recommend not going ahead.
+- Do not name vendors or other products.
+- Nothing is saved or shared by this skill.
 
 ## Worked example
 
-User: "Write a one-pager for my business partner on automating invoice entry. 4 people, 6 hours a week each, $45 loaded, quote is $12,000. Also show what happens if only 40% is automatable and the quote comes in at $18,000."
-
-Calls (triage skipped: one workflow chosen by the user):
-
-```json
-{ "people": 4, "weeklyHoursPerPerson": 6, "loadedHourlyCost": 45, "implementationCost": 12000 }
-```
-
-```json
-{ "people": 4, "weeklyHoursPerPerson": 6, "loadedHourlyCost": 45, "automatableShare": 0.4, "implementationCost": 18000 }
-```
-
-Live results: base case 14.4 h/week, 691 h/year, $31,104 capacity value, payback 4.6 months (share 60% and 48 weeks are server defaults). User's cautious case: 9.6 h/week, 461 h/year, $20,736, payback 10.4 months. The memo presents both in a two-row sensitivity table labelled "Base (server default share)" and "Your cautious case", and does not add a third scenario. The full memo is in `references/example-memo.md`.
+A construction owner wants a page for her business partner about change order approvals. An x-ray earlier in the conversation ranked change orders first with a capacity estimate built on her numbers, and a stress test produced a draft rule with one edge case about repeat changes on the same job. Claude calls no tool. It writes the memo from those results, quotes the single capacity estimate with her three assumptions, lists the repeat-change edge case as an open question, recommends trying the rule on one crew for four weeks, and marks each line by where it came from.

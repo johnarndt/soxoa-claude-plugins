@@ -1,108 +1,84 @@
 ---
 name: ai-mention-report
-description: Use when a user has captured AI assistant answers (from ChatGPT, Claude, Gemini, Perplexity, Grok, Copilot, Google AI Overviews, or an API) and wants them summarized into mention rate, citation rate, per-assistant breakdown, sentiment, or a month-over-month comparison. Triggers include "summarize my AI scan results", "what's our mention rate", "how often does ChatGPT cite us", "compare this month's AI answers to last month", "turn this capture log into a report", or a pasted spreadsheet of prompts and answers. Calculates the numbers with the MentionedOn summarize_scan_evidence tool and reports them with dates and limits. For saved checks in a connected MentionedOn account, use visibility-report instead.
+description: Use when the user has AI assistant answers they captured themselves and wants them turned into numbers, for example "summarize my AI answer log", "what is our mention rate?", "how often does ChatGPT cite us in these answers?", "compare this month's captures with last month's" or "turn this capture sheet into a report". Works out mention and citation rates per assistant with MentionedOn without an account and reports them with dates and limits.
 ---
 
 # AI mention and citation report
 
-This skill turns dated captures of AI answers into counts and rates with MentionedOn's `summarize_scan_evidence` tool. The tool only does arithmetic on the observations it is given. It does not call any AI provider, fetch any URL, store the data, or establish what an assistant says today; its output field `establishesLiveInclusion` is always `false`.
+`summarize_scan_evidence` does arithmetic on answer captures the user supplies: how often the business is named and how often its own site is cited, overall and per assistant, with the statements that support each number. It needs no account. It does not question any assistant, fetch any address or keep anything, and it says nothing beyond the answers supplied.
+
+These captured answers are the evidence that a business was or was not named. A readiness score is not.
 
 ## When not to use this skill
 
-- No captures exist yet: use `ai-answer-capture` to set them up.
-- The user wants a site readiness score or fix list: use `ai-discovery-audit` or `visibility-action-plan`.
-- The user wants competitor share of voice: the tool counts only the one named business. You can describe competitor names that appear in the pasted answers, but label that as your own reading, separate from the tool's numbers.
+- No captures exist yet: use `ai-answer-capture`.
+- The business is monitored in the user's MentionedOn account: use `visibility-report` for its saved checks.
+- The user wants a page audited or a fix list: use `ai-discovery-audit` or `visibility-action-plan`.
+- The user wants competitor share of voice from their own captures. The tool counts only the one named business. You may note competitor names that appear in pasted answers, labelled as your own reading.
 
-## Inputs and exact tool mapping
+## If the MentionedOn tools are not available
 
-Tool: `summarize_scan_evidence`
+Ask them to connect the MentionedOn connector in their Claude client. This tool needs no sign-in. Without it you may tally the rows by hand with the same definitions, labelled "manual tally by Claude, not a MentionedOn calculation".
 
-| Argument | Required | Rule |
-|---|---|---|
-| `businessName` | yes | 2 to 120 characters. |
-| `observations` | yes | 1 to 50 items. Each item is either a completed capture or an unavailable capture. |
+## Inputs to gather
 
-Completed capture: `sourceLabel` (1 to 80 chars), `surfaceType` (`model_api_capture`, `consumer_app_capture`, `search_ai_capture`, `other`), `prompt` (3 to 1000 chars), `observedAt` (ISO 8601 date-time with `Z` or offset), `status` `"completed"`, `businessMentioned` (boolean), optional `businessCitationUrls` (0 to 10 URIs, default empty), optional `position` (integer 1 to 100), optional `sentiment` (`positive`, `neutral`, `negative`, `mixed`, `not_scored`).
+| Ask the user for | Goes to | Rules |
+| --- | --- | --- |
+| Business name | `businessName` | Required. 2 to 120 characters. |
+| The captures | `observations` | Required. 1 to 50 rows, each a completed capture or an unavailable one. |
 
-Unavailable capture: `sourceLabel`, `surfaceType`, `prompt`, `observedAt`, `status` (`error` or `skipped`), `reason` (3 to 500 chars). No other fields.
-
-Full row rules and the log format are in `../ai-answer-capture/SKILL.md` and `../ai-answer-capture/references/capture-log-template.md`.
+Every row needs the assistant label, the capture method, the exact prompt, the date and time with a zone, and a status. A completed row also says whether the business was named, and may carry up to 10 links to the business, a place in a list and a tone. An unavailable row carries a reason and nothing else. The row-by-row mapping is in the `ai-answer-capture` skill.
 
 ## Workflow
 
-1. **Get the captures.** Accept a pasted table, CSV, or a list of answers. Every row must come from a real capture by the user (or a capture they asked you to make and that you labeled as such). If a row lacks a date and time, ask for it; if they only know the day, ask for an approximate time and timezone and say in the report that times are approximate. Never fill gaps with guesses.
-2. **Normalize and check.** Convert rows to observations. Keep `sourceLabel` values consistent (merge "ChatGPT" and "chatgpt app" only if the user confirms they are the same surface). Check every URL in `businessCitationUrls` is a full URL and really points to the business's site or a page specifically about it. Remove any field not in the schema.
-3. **Confirm questionable judgments** with the user, especially `businessMentioned` when the answer used a variant name, and `sentiment`.
-4. **Split if needed.** Over 50 observations, or more than one period: make one call per period (for example one per monthly session). Do not mix periods in one call when the goal is a comparison.
-5. **Call the tool.** It is deterministic and stateless, so retries with the same input are safe. On a validation error, read the path in the message (for example `observations[7].observedAt`), fix that row with the user's information, and retry.
-6. **Present** with the template below. For comparisons, follow `references/reading-results.md`.
-7. **Suggest next steps** that follow from the data: for low citation rates, `visibility-action-plan` with `goal` `strengthen_citation_evidence`; for many unavailable rows, fix the capture setup before the next session.
+1. **Get the captures.** Accept a pasted table, a spreadsheet or a list of answers. Every row must come from a real capture. If a row lacks a date and time, ask. If the user only knows the day, ask for an approximate time and zone, and say in the report that times are approximate. Never fill a gap with a guess.
+2. **Tidy and check.** Keep assistant labels consistent, merging two only if the user confirms they are the same surface. Check each cited link is a full address that really points to the business's own site or a page specifically about it.
+3. **Confirm doubtful judgments** with the user, especially whether a variant name counts as a mention, and tone.
+4. **Split when needed.** More than 50 rows, or more than one period: one call per period. Do not mix periods in one call when the aim is a comparison.
+5. **Call `summarize_scan_evidence`.** On an input error, fix the row it names using the user's information and call again.
+6. **Present** with the template. For comparisons, follow `references/reading-results.md`.
+7. **Suggest a next step the data supports:** for a low citation rate, `visibility-action-plan` with the goal `strengthen_citation_evidence`. For many unavailable rows, fix the capture routine first.
 
-## Reading the output
+## Reading the results
 
-- `scope` is always `caller_supplied_captures_only`; `establishesLiveInclusion` is always `false`. Say both in plain words.
-- `observationCount` = all rows; `completedCount` = rows with status `completed`; `unavailableCount` = `error` plus `skipped`.
-- `mentionCount` and `mentionRatePercent`: completed rows with `businessMentioned` true, over `completedCount`. Unavailable rows are not in the denominator. `null` when there were no completed rows.
-- `businessCitationCount` and `businessCitationRatePercent`: completed rows with at least one `businessCitationUrls` entry, over `completedCount`. A row can count as a citation even when `businessMentioned` is false (a source link without the name in the text). Point that out if it happens.
-- `observedAtRange` gives `earliest` and `latest` timestamps, or `null`.
-- `uniqueBusinessCitationHosts`: the distinct hostnames among citation URLs. Useful to show which of the business's pages or profiles assistants cite.
-- `sentimentBreakdown`: counts for `positive`, `neutral`, `negative`, `mixed`, `notScored`. Completed rows without a sentiment count as `notScored`.
-- `bySource`: per `sourceLabel`, the same counts and rates. A source with only unavailable rows has `null` rates.
-- `unavailable`: the error and skipped rows, with reasons.
-- `evidenceStatements`: plain sentences the tool generated. Quote them as they are.
-- `limitations`: always show them.
+- The mention rate is completed rows that named the business over all completed rows. Unavailable rows are not in the total.
+- The citation rate is completed rows with at least one link to the business over all completed rows. A row can count as cited even when the business is not named in the text. Point that out when it happens.
+- Per-assistant figures use the same definitions. An assistant with only unavailable rows has no rate.
+- The tool returns plain supporting statements and limitations. Quote them as they are.
+- Always show the count next to a rate: "3 of 8", not just a percentage.
 
-## Answer template
+Output template:
 
 ```
-**AI answer summary: <businessName>**
-Captures from <observedAtRange.earliest> to <observedAtRange.latest>, supplied by <the user>. MentionedOn calculated these numbers from those captures only; it did not query any assistant, and this is not proof of what assistants say today.
+AI answer summary for <business>
+Captures from <first date> to <last date>, supplied by you. MentionedOn worked these numbers out from those captures only. It did not question any assistant, and this is not what assistants say today.
 
-- Mentioned in <mentionCount> of <completedCount> completed captures (<mentionRatePercent>%).
-- Business citation link in <businessCitationCount> of <completedCount> (<businessCitationRatePercent>%).
-- Not captured: <unavailableCount> (<short reasons>).
+- Named in <count> of <completed count> completed captures (<mention rate>)
+- Own link cited in <count> of <completed count> (<citation rate>)
+- Not captured: <count> (<short reasons>)
 
-| Assistant | Completed | Mentioned | Mention rate | Cited | Citation rate |
-(one row per bySource item)
+| Assistant | Completed | Named | Mention rate | Cited | Citation rate |
+| <assistant> | <count> | <count> | <rate> | <count> | <rate> |
 
-Cited hosts: <uniqueBusinessCitationHosts>
-Sentiment when scored: <positive> positive, <neutral> neutral, <negative> negative, <mixed> mixed (<notScored> not scored)
+Cited sites: <hosts>
+Tone when judged: <counts>
 
-**What the tool says**
-- <each evidenceStatements item>
+What the tool says
+- <supporting statement>
 
-**Limits**
-- <each limitations item>
-- Sample size: <completedCount> answers. Small samples move a lot between sessions.
+Limits
+- <limitation>
+- Sample size: <completed count> answers. Small samples move a lot between sessions.
 ```
 
 ## Guardrails
 
-- Never add, alter, or "correct" captures to improve the numbers. Report what was captured.
-- Never state or imply that the business is or is not recommended by an assistant in general. Say "in these captures".
-- Do not claim that a site change caused a change in rates. At most say the rates differed between two sets of captures and list what else changed (prompts, assistants, account state, dates).
-- Do not promise future mentions, citations, rankings, traffic, or revenue.
-- Keep observations (the numbers) and your interpretation in separate sections.
-
-## If the MentionedOn tools are not connected
-
-If `summarize_scan_evidence` is not available, tell the user the MentionedOn connector is not connected. Ask them to connect the MentionedOn connector in their Claude client; the public tools need no sign-in. You may still tally the rows by hand using the same definitions, but label the result "manual tally by Claude, not a MentionedOn calculation", and do not present `evidenceStatements` or `limitations` as if the tool returned them.
+- Never add, change or "correct" captures to improve the numbers.
+- Never say the business is or is not recommended by an assistant in general. Say "in these captures".
+- Never claim a site change caused a change in rates. Say the rates differed between two sets of captures and list what else changed.
+- Do not promise future mentions, citations, rankings, traffic or revenue.
+- Keep the numbers and your own interpretation in separate sections.
 
 ## Worked example
 
-User pastes three rows from a session on 2026-10-18: ChatGPT app mentioned the business at position 2 with a positive tone and cited `https://example.com/`; Perplexity web answered without naming it; Gemini app was skipped because it required sign-in.
-
-Call:
-
-```json
-{
-  "businessName": "Sample Plumbing Co",
-  "observations": [
-    {"sourceLabel": "ChatGPT app", "surfaceType": "consumer_app_capture", "prompt": "best plumber in Sacramento", "observedAt": "2026-10-18T17:00:00Z", "status": "completed", "businessMentioned": true, "businessCitationUrls": ["https://example.com/"], "position": 2, "sentiment": "positive"},
-    {"sourceLabel": "Perplexity web", "surfaceType": "search_ai_capture", "prompt": "best plumber in Sacramento", "observedAt": "2026-10-18T17:05:00Z", "status": "completed", "businessMentioned": false},
-    {"sourceLabel": "Gemini app", "surfaceType": "consumer_app_capture", "prompt": "best plumber in Sacramento", "observedAt": "2026-10-18T17:10:00Z", "status": "skipped", "reason": "Gemini required sign-in on this device."}
-  ]
-}
-```
-
-The live tool returns `completedCount` 2, `unavailableCount` 1, `mentionRatePercent` 50, `businessCitationRatePercent` 50, `uniqueBusinessCitationHosts` `["example.com"]`, sentiment 1 positive and 1 not scored, and `bySource` rows of 100% for ChatGPT, 0% for Perplexity, and `null` for Gemini. Present: "Mentioned in 1 of 2 completed captures (50%) on 2026-10-18; Gemini was not captured (sign-in required). Two answers is far too few to call a trend; the monthly session with the full prompt set will say more."
+A user pastes three rows from one morning: the ChatGPT app named their plumbing company second in a list, warmly, and cited the company's home page. Perplexity on the web answered without naming it. The Gemini app was skipped because it required a sign-in. Confirm the three rows, then call `summarize_scan_evidence` with the business name and those rows, two completed and one skipped with its reason. Suppose it returns one mention in two completed captures, one citation in two, one row unavailable, and per-assistant figures of one of one for ChatGPT and none of one for Perplexity. Present: "Named in 1 of 2 completed captures on that date. Gemini was not captured because it required a sign-in. Two answers are far too few to call a trend. The monthly session with the full prompt list will say more."

@@ -5,14 +5,15 @@ description: Use when the user wants an Ocolta Deep Review result read or explai
 
 # Read and explain an Ocolta review summary
 
-This skill calls `get_review_summary` for one recoverable Deep Review and explains the result in plain language for the person who has to decide what to do next: a leasing manager, an underwriter, a small landlord. The summary is categorical (labels and counts). It contains no document text, applicant details or indicator descriptions.
+This skill calls `get_review_summary` for one recoverable Deep Review and explains the result in plain language for the person who has to decide what to do next: a leasing manager, an underwriter, a small landlord. The summary is categorical (labels and counts). It contains no document text, applicant details or indicator wording.
 
 Every explanation must keep one idea intact: these are signals that tell a human where to look, not findings about a person.
 
 ## When not to use this skill
 
 - The user does not have a review ID yet: run `find-recoverable-reviews` first.
-- The user wants the specific indicators, page locations or explanations: those are only in the full report in the Ocolta workspace (the purchasing browser, within 24 hours) or in the JSON report they downloaded. The connection does not return them.
+- The user has no Deep Review and describes something odd they noticed in a document: use `explain-document-anomaly`.
+- The user wants the specific indicators, page locations or explanations: those are only in the full report in the Ocolta workspace (the purchasing browser, within 24 hours) or in the report file they saved from the workspace. The connection does not return them.
 - The user wants to know what to do next with the applicant or institution: use `verification-follow-up` after this skill.
 - The user asks Claude to decide whether a document is fake, whether to approve or deny, or whether someone committed fraud. Explain that the summary cannot answer that and offer the follow-up checklist instead.
 
@@ -20,21 +21,21 @@ Every explanation must keep one idea intact: these are signals that tell a human
 
 Say the Ocolta connection is not active and ask the user to connect the Ocolta connector in their Claude client and approve it in the browser where the purchase was made.
 
-If the user pastes values from a downloaded Ocolta report, you can explain those values with the same rules, and say the explanation is based on what they pasted, not on a live read.
+If the user pastes values from a saved Ocolta report, you can explain those values with the same rules, and say the explanation is based on what they pasted, not on a live read.
 
 ## Inputs to gather
 
 | Need | Tool argument | Rules |
 | --- | --- | --- |
-| Which review | `get_review_summary.review_id` | Required, the only argument. Must match `^ent_[a-f0-9]{32}(?:c[0-9]{2,3})?$`, exactly as returned by `list_recent_reviews`. |
+| Which review | `review_id` on `get_review_summary` | Required, the only argument. It starts with ent and an underscore, followed by 32 lowercase hexadecimal characters, and may end with the letter c and two or three digits. Use it exactly as returned by `list_recent_reviews`. |
 
-If the user says "the latest one" or gives no ID, call `list_recent_reviews` with `{}` and use the first `review_id` (most recent). If they describe a review by applicant or file name, explain that the connection returns no names, list the available IDs, and ask which one. Never construct or edit an ID.
+If the user says "the latest one" or gives no ID, call `list_recent_reviews` with no arguments and use the first `review_id` (most recent). If they describe a review by applicant or file name, explain that the connection returns no names, list the available IDs, and ask which one. Never construct or edit an ID.
 
 ## Workflow
 
 1. Resolve the `review_id` (above).
-2. Optionally call `get_connected_purchase` with `{}` once per conversation, so you know whether `synthetic` is true.
-3. Call `get_review_summary` with `{ "review_id": "<id>" }`.
+2. Optionally call `get_connected_purchase` with no arguments once per conversation, so you know whether `synthetic` is true.
+3. Call `get_review_summary` with `review_id` set to that exact ID.
 4. Handle errors:
    - "Use the exact review ID from your recoverable reviews." The ID was malformed. Re-list and use an exact ID.
    - "That review is unavailable to this connection or its recovery period has expired." It is older than 24 hours, belongs to another purchase, or never completed. Say so; do not retry.
@@ -45,27 +46,27 @@ If the user says "the latest one" or gives no ID, call `list_recent_reviews` wit
 
 ## Reading the output
 
-Fields from `get_review_summary` (all always present):
+Every result from `get_review_summary` carries the same parts:
 
-- `status`: `completed`, `unable_to_determine` or `refused`.
-- `reviewPriority`: `low`, `moderate`, `high` or `unable_to_determine`.
-- `confidence`: `low`, `medium`, `high` or `unable_to_determine`.
-- `fraudAssessment` and `aiGenerationAssessment`: `no_supported_indicators`, `indicators_present` or `unable_to_determine`.
-- `fraudIndicatorCount`, `aiGenerationIndicatorCount`, `limitationCount`: whole numbers, 0 or more.
-- `disclaimer`: a fixed sentence. Quote it verbatim at the end of every explanation.
+- A status: completed, unable to determine, or refused.
+- A review priority: low, moderate, high, or unable to determine.
+- A confidence level: low, medium, high, or unable to determine.
+- Two assessments, one for fraud risk and one for AI generation: no supported indicators, indicators present, or unable to determine.
+- Three whole-number counts, 0 or more: fraud-risk indicators, AI-generation indicators, and limitations.
+- A fixed disclaimer sentence. Quote it verbatim at the end of every explanation.
 
-What each value means, and does not mean, is in `references/summary-fields.md`. Read it before explaining a result you have not explained before in this conversation.
+The exact field names and values, with what each value means and does not mean, are in `references/summary-fields.md`. Read it before explaining a result you have not explained before in this conversation.
 
 ## Output template
 
 ```
-Ocolta review <review_id><" (synthetic test data)" if synthetic>
+Ocolta review <review ID> <"(synthetic test data)" when the purchase is synthetic>
 Status: <status in words>
 Review priority: <priority>. <one line on what it means for workload>
 Confidence: <confidence>. <one line: how well supported the review's own observations are>
-Fraud-risk signals: <assessment in words>, <fraudIndicatorCount> indicator(s)
-AI-generation signals: <assessment in words>, <aiGenerationIndicatorCount> indicator(s)
-Limitations noted: <limitationCount>
+Fraud-risk signals: <assessment in words>, <number of fraud-risk indicators> indicator(s)
+AI-generation signals: <assessment in words>, <number of AI-generation indicators> indicator(s)
+Limitations noted: <number of limitations>
 
 What this means: <2 to 4 plain sentences combining the values, from the reference>
 What it does not tell you: <1 to 2 sentences: no proof either way; details are in the full report>
@@ -90,9 +91,8 @@ For several reviews, use a compact table (ID, status, priority, confidence, frau
 
 User: "Explain my latest Ocolta review for the leasing team."
 
-1. `list_recent_reviews` with `{}` returns `{ "reviews": [ { "review_id": "ent_9a1b2c3d4e5f60718293a4b5c6d7e8f9" } ], "recoveryWindow": "24 hours after completion" }`.
-2. `get_review_summary` with `{ "review_id": "ent_9a1b2c3d4e5f60718293a4b5c6d7e8f9" }` returns:
-   `{ "status": "completed", "reviewPriority": "high", "confidence": "medium", "fraudAssessment": "indicators_present", "aiGenerationAssessment": "unable_to_determine", "fraudIndicatorCount": 2, "aiGenerationIndicatorCount": 0, "limitationCount": 1, "disclaimer": "This review identifies document-level signals for human follow-up. It does not prove fraud, authenticity, intent, identity, account ownership, or AI generation." }`
+1. `list_recent_reviews` with no arguments returns one review, ent_9a1b2c3d4e5f60718293a4b5c6d7e8f9, and a recovery window of 24 hours after completion.
+2. `get_review_summary` with that `review_id` returns a completed status, high priority, medium confidence, fraud-risk indicators present with a count of 2, AI generation unable to determine with a count of 0, 1 limitation, and the disclaimer "This review identifies document-level signals for human follow-up. It does not prove fraud, authenticity, intent, identity, account ownership, or AI generation."
 3. Reply:
 
 ```

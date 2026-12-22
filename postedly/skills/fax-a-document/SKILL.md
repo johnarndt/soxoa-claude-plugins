@@ -49,7 +49,9 @@ Quote arguments:
 - `recipient`: `name` (fill in); `fax` (the US number in +1 format); `country` `US`
 - `sender`: `name` (fill in); `state` `TX`; `postalCode` 78701; `country` `US`
 
-A quote is for one document and one recipient. To fax the same file to two numbers, make two separate quotes, each approved by the user.
+A quote is for one document and one recipient. To fax the same file to two numbers, make two separate quotes, each approved by the user. Fax is not available in a batch.
+
+For an official office looked up with `postedly_directory`, pass its entry id as `directoryEntryId` and leave `recipient` out; see the find-official-recipient skill.
 
 ## Reading the output
 

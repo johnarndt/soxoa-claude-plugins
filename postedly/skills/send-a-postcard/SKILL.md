@@ -5,13 +5,12 @@ description: Use when the user wants a printed postcard mailed to a US address t
 
 # Send a postcard with Postedly
 
-Print and mail one two-sided postcard to one US address. The input is a two-page landscape PDF (front, then back) that matches the live postcard template. Postedly places the address on the back. The user reviews both final sides and the total on a private Postedly page, approves, and pays on hosted Stripe Checkout.
+Print and mail one two-sided postcard to one US address. The input is a two-page landscape PDF (front, then back) that matches the live postcard template, or a postcard composed with `postedly_design_postcard` when the user has no PDF. Postedly places the address on the back. The user reviews both final sides and the total on a private Postedly page, approves, and pays on hosted Stripe Checkout.
 
 Do not use this skill when:
 - The user wants a handwritten card in real pen. Use the handwritten card skill.
-- The user has only a message or a single image. That is not a postcard file yet. You can build the two-page PDF with them first (see `references/postcard-artwork.md`).
 - The address is outside the 50 states and DC.
-- The user wants many postcards to a list. Each postcard is one quote, one recipient and one approval.
+- The user wants many postcards to a list. Each postcard here is one quote, one recipient and one approval. For a list, use the send-a-batch skill.
 
 If the Postedly tools are not available, read `references/approval-and-errors.md` (Connection) and tell the user how to connect. You can still help make the artwork. Never claim a quote or mailing exists.
 
@@ -24,7 +23,7 @@ If the Postedly tools are not available, read `references/approval-and-errors.md
 | Sender name and full return address | the sender `name`, `address1`, `address2`, `city`, `state`, `postalCode`, `country` | Same rules |
 | Sender email | the sender `email` | Omit it. The connected account's verified email is used |
 
-The message belongs in the artwork (on the back, inside the safe area). Do not put it in the `message` option.
+With a finished PDF, the message belongs in the artwork (on the back, inside the safe area). Do not put it in the `message` option. With a composed postcard, the message is typed text; see "Design a postcard without a PDF".
 
 ## Workflow
 
@@ -43,6 +42,18 @@ The message belongs in the artwork (on the back, inside the safe area). Do not p
 6. **Review the proof.** The quote's `document` is the two-page final proof with the postal address placed on the back. Check both pages for overlaps between your design and the address block.
 7. **Review link.** `postedly_checkout` with `quoteId` `<quote id>`. Give the user the `url`. Stop and wait.
 8. **Track** later with `postedly_order_status` or `postedly_orders`.
+
+## Design a postcard without a PDF
+
+Use this path when the user has only a message, a photo or an idea. It replaces steps 2 to 4 above; quote, proof and review link stay the same.
+
+1. **Show designs first.** Call `postedly_products` with `service` `postcard`. Show about three designs with their image and price before asking for addresses. Some are ready-made fronts; some are photo frames that take the sender's photo. Use only designs marked available.
+2. **Agree the words.** The back carries a typed `message` of at most 450 characters, about 15 lines of 30 characters with a greeting and signature, or 18 lines without. An optional `greeting` and `signature` take up to 30 characters each. Latin letters, digits and common punctuation only. Show the exact text and get an OK.
+3. **Compose.** Call `postedly_design_postcard` with `message`, the chosen `designId`, and the optional `greeting` and `signature`. For a photo frame, add the user's photo as `imageBase64`, or as `imageDocumentId` when the photo was added through `postedly_prepare_document`. To use one image as the whole front, leave `designId` out.
+4. **Check the result.** It returns a private document ID, the page count, a preview that needs sign-in and the postcard price. If the text does not fit or the image is too small or the wrong shape, relay the exact error and fix it with the user. Nothing is shrunk for you.
+5. **Quote.** Pass that document ID as `documentId` in step 5 above.
+
+A front image is artwork with no words on it; Postedly sets every word as type. Use only the user's own or licensed images, with no copyrighted characters, logos or another person's likeness without permission. Composing creates no quote, payment or send.
 
 ## Reading the output
 

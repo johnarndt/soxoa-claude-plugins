@@ -1,14 +1,14 @@
 {
   "name": "regsentry",
   "displayName": "RegSentry",
-  "version": "1.1.1",
-  "description": "Check which trackers a website you own loads before and after cookie consent: static and browser-based inspections, evidence grading, before/after comparisons, plain-text reports and tracker playbooks. Technical evidence only, never legal advice.",
+  "version": "1.2.0",
+  "description": "Check which trackers a public website you own or are authorized to test attempts to load before consent, after Reject All and after Accept All. Turn the observations into a developer ticket with reproduction steps, retest after a fix, compare two checks and export a dated plain-text report. No account needed. Technical evidence only, never legal advice.",
   "author": {
     "name": "Soxoa LLC",
     "email": "hello@soxoa.com",
     "url": "https://regsentry.com"
   },
-  "homepage": "https://regsentry.com/agents",
+  "homepage": "https://regsentry.com",
   "repository": "https://github.com/johnarndt/soxoa-claude-plugins",
   "license": "MIT",
   "keywords": [
@@ -17,10 +17,12 @@
     "cookie-banner",
     "tracking",
     "website-trackers",
-    "evidence"
+    "evidence",
+    "developer-ticket",
+    "retest"
   ],
   "privacyPolicyUrl": "https://regsentry.com/privacy",
-  "documentationUrl": "https://regsentry.com/agents",
+  "documentationUrl": "https://regsentry.com/mcp-guide",
   "supportUrl": "https://regsentry.com/support",
   "termsOfServiceUrl": "https://regsentry.com/terms"
 }

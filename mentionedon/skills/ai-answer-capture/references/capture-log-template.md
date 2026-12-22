@@ -1,41 +1,44 @@
 # Capture log template
 
-Give this to the user as a spreadsheet (CSV) or Markdown table. Column names match the `summarize_scan_evidence` observation fields so the rows convert directly.
+Give this to the user as a spreadsheet or a table. The columns match what `summarize_scan_evidence` accepts, so rows convert directly.
 
-## Header block (top of the log)
+## Header block, at the top of the log
 
 ```
-Business: <name>            Variants counted as a mention: <list>
-Own domain: <domain>        Profiles counted as business citations: <URLs>
-Prompt set version: v1 (frozen <date>)
-Assistants and labels: ChatGPT app | Claude app | Gemini app | Perplexity web | Grok app | Copilot app
-Account state: <signed out / signed in, memory off>
-Location setting: <city or "not set">
+Business: <business>            Variants counted as a mention: <variants>
+Own domain: <domain>            Profiles counted as business citations: <profile pages>
+Prompt list frozen on: <date>
+Assistants and labels: <labels, written the same way every session>
+Account state: <signed out, or signed in with memory off>
+Location: <city or "not shown">
 Next session: <date>
 ```
 
-## CSV columns
+## Columns
 
-```
-sourceLabel,surfaceType,prompt,observedAt,status,businessMentioned,businessCitationUrls,position,sentiment,reason,notes
-```
+| Column | Goes to | Notes |
+| --- | --- | --- |
+| Assistant label | `sourceLabel` | Same wording every session. |
+| Capture method | `surfaceType` | One of the four values the tool lists. |
+| Prompt | `prompt` | Exact text. |
+| Date and time | `observedAt` | Full ISO 8601 with Z or an offset. |
+| Status | `status` | Completed, error or skipped. |
+| Named | `businessMentioned` | True or false, completed rows only. |
+| Own links cited | `businessCitationUrls` | At most 10, completed rows only. |
+| Place in list | `position` | Blank when not a list. |
+| Tone | `sentiment` | Blank when not judged. |
+| Reason | `reason` | Error or skipped rows only. |
+| Notes | not sent | For the user only, for example "listed under other options". |
 
-- `businessCitationUrls`: separate multiple URLs with a space; at most 10.
-- `position`, `sentiment`: leave blank when not applicable.
-- `reason`: only for `error` or `skipped` rows.
-- `notes`: for the user only (for example "listed under 'other options'"). Not sent to the tool.
+## Example rows, in words
 
-## Example rows
+- ChatGPT app, consumer app capture, "best family dentist in Boise", 18 October 2026 at 10:05 Mountain time, completed, named, the practice's own home page cited, place three, positive.
+- Perplexity web, search AI capture, same prompt, four minutes later, completed, not named, no links, note that six other dentists were named.
+- Gemini app, consumer app capture, same prompt, skipped, reason: sign-in required on this device.
 
-```
-ChatGPT app,consumer_app_capture,best family dentist in Boise,2026-10-18T10:05:00-06:00,completed,true,https://brightsmile.example/,3,positive,,
-Perplexity web,search_ai_capture,best family dentist in Boise,2026-10-18T10:09:00-06:00,completed,false,,,,,named 6 other dentists
-Gemini app,consumer_app_capture,best family dentist in Boise,2026-10-18T10:12:00-06:00,skipped,,,,,Sign-in required on this device,
-```
+## Converting rows for the tool
 
-## Converting rows to tool input
-
-- Completed row: include `sourceLabel`, `surfaceType`, `prompt`, `observedAt`, `status` ("completed"), `businessMentioned` (true or false), and `businessCitationUrls` (array), `position` (integer), `sentiment` only when filled.
-- Error or skipped row: include only `sourceLabel`, `surfaceType`, `prompt`, `observedAt`, `status`, `reason`. Any extra field makes the call fail.
-- Drop the `notes` column.
-- Check every `observedAt` has a timezone (`Z` or `+hh:mm` / `-hh:mm`).
+- A completed row sends the label, method, prompt, time, status and whether the business was named, plus the links, place and tone only when filled in.
+- An error or skipped row sends only the label, method, prompt, time, status and reason. Any extra detail makes the call fail.
+- Leave the notes column out.
+- Check every time has a zone.

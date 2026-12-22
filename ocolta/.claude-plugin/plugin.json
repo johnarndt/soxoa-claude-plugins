@@ -1,8 +1,8 @@
 {
   "name": "ocolta",
   "displayName": "Ocolta",
-  "version": "1.1.2",
-  "description": "Read categorical summaries from your recoverable Ocolta Deep Reviews and turn them into careful, non-accusatory follow-up steps for a human document reviewer.",
+  "version": "1.2.0",
+  "description": "Describe a document anomaly in redacted words to explore possible ordinary explanations and draft a neutral verification memo, with no account. Sign in to read categorical summaries from your recoverable Ocolta Deep Reviews and turn them into careful, non-accusatory follow-up steps for a human document reviewer.",
   "author": {
     "name": "Soxoa LLC",
     "email": "hello@ocolta.com",

@@ -6,51 +6,69 @@
     "url": "https://soxoa.com"
   },
   "metadata": {
-    "description": "Claude plugins for Soxoa LLC's eight products (MentionedOn, Intakra, Soxoa, Postedly, Portravo, Ocolta, RegSentry and VitalHound), each pairing the product's live remote MCP server with skills, plus two skills-only plugins: Soxoa Ops (operating routines) and Soxoa Growth (SEO, GEO and AEO checks and competitor teardowns).",
-    "version": "1.1.0"
+    "description": "Claude plugins for Soxoa LLC's eleven products (MentionedOn, Intakra, Soxoa, Postedly, Portravo, Ocolta, RegSentry, Dokyumi, Dibatto, Afterglow and VitalHound), each pairing the product's live remote MCP server with skills, plus two skills-only plugins: Soxoa Ops (operating routines) and Soxoa Growth (SEO, GEO and AEO checks and competitor teardowns).",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "mentionedon",
       "source": "./mentionedon",
-      "description": "See how AI assistants mention your business: saved checks, share of voice, results, articles, referrals and website fixes, plus free evidence scoring.",
+      "description": "See how AI assistants mention your business: audit a public page, compare competitors and draft a schema and FAQ pack with no account, then saved checks, share of voice, results, articles, referrals and website fixes when you sign in.",
       "category": "marketing"
     },
     {
       "name": "intakra",
       "source": "./intakra",
-      "description": "Today's leads, account changes and who to reach from your Intakra list, plus free scoring of buying-signal evidence you supply.",
+      "description": "Rank a few company domains against what you sell and prepare a dated evidence brief with no account, then today's leads, account changes and who to reach from your Intakra list when you sign in.",
       "category": "sales"
     },
     {
       "name": "soxoa",
       "source": "./soxoa",
-      "description": "Estimate illustrative automation ROI, rank workflows for automate, assist or discovery, and draft a reviewable pilot plan.",
+      "description": "Find the three decisions that stall without the owner, stress-test a rule against four cases, compare how the team would decide, and save one approved company rule.",
       "category": "productivity"
     },
     {
       "name": "postedly",
       "source": "./postedly",
-      "description": "Send real faxes, letters, certified mail, postcards, handwritten cards and paper checks, approved and paid by you on Postedly's review page.",
+      "description": "Draft a letter and compare prices with no account, then send real faxes, letters, certified mail, postcards and handwritten cards, approved and paid by you on Postedly's review page.",
       "category": "productivity"
     },
     {
       "name": "portravo",
       "source": "./portravo",
-      "description": "Turn construction plan PDFs into reviewed takeoffs and Excel estimates in your Portravo account, with approval of the exact credits first.",
+      "description": "Scan a bid excerpt for scope gaps and draft RFIs with no account, then turn construction plan PDFs into reviewed takeoffs and Excel estimates, with your approval of the exact credits first.",
       "category": "productivity"
     },
     {
       "name": "ocolta",
       "source": "./ocolta",
-      "description": "Read categorical summaries from your recoverable Ocolta Deep Reviews and plan fair document-verification follow-up.",
+      "description": "Get possible ordinary reasons for a document anomaly and a neutral follow-up from redacted observations, and read categorical summaries from your recoverable Ocolta Deep Reviews.",
       "category": "productivity"
     },
     {
       "name": "regsentry",
       "source": "./regsentry",
-      "description": "Check which trackers a site you own loads before and after consent, compare runs, export reports and get playbooks. Technical evidence, not legal advice.",
+      "description": "Check which trackers a site you own loads before and after consent, turn the evidence into a developer ticket, retest after a release and export a report. Technical evidence, not legal advice.",
       "category": "security"
+    },
+    {
+      "name": "dokyumi",
+      "source": "./dokyumi",
+      "description": "Turn redacted invoice text into typed rows and flag math errors with no account, then run approved document extractions, review the results and export them from your Dokyumi workspace.",
+      "category": "productivity"
+    },
+    {
+      "name": "dibatto",
+      "source": "./dibatto",
+      "description": "Build a timed episode plan, rehearse exchanges in text and pick transcript clip candidates with no account, then read your shows, rundowns and transcripts from Dibatto.",
+      "category": "productivity"
+    },
+    {
+      "name": "afterglow",
+      "source": "./afterglow",
+      "description": "Practical organizing after a separation: pick three manageable tasks for the week, prepare questions for a professional meeting, and keep your Afterglow checklist up to date. Not legal, financial or medical advice.",
+      "category": "productivity"
     },
     {
       "name": "vitalhound",

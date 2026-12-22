@@ -1,87 +1,93 @@
-![Soxoa Automation Planning](assets/icon.png)
+# Soxoa for Claude
 
-# Soxoa Automation Planning
+Soxoa helps a business owner find the work that stalls when they are not there, and turn the unwritten rules behind it into something a team can follow. Start with a public company homepage or one sentence about what keeps landing on your desk. Soxoa ranks three likely bottlenecks, tests one decision against four scenarios, compares how your team would answer the same cases, and drafts a procedure.
 
-Soxoa is an AI automation studio for small and mid-size businesses: you talk through how your team works and get a plan for what to build. This plugin brings that planning into Claude. It connects Claude to Soxoa's three public, read-only planning tools and adds six skills that interview you about your recurring work, rank a backlog of workflows into automate, assist, or discovery, estimate illustrative hours and capacity value, write a business case memo with explicit assumptions, and scope and draft a small, reversible first pilot. Every number comes from facts you supply. Nothing is guessed, and every result is an illustrative planning estimate, not guaranteed savings or professional advice.
+This plugin connects Claude to Soxoa's server and adds nine skills that guide each step: finding and sorting bottlenecks, putting your own numbers on one, stress-testing a rule, running a team comparison, writing a memo, planning and checking a small trial, and keeping one approved rule in your Soxoa workspace. Four of the five tools work without an account. Claude asks before anything is created or saved.
 
 ## What it connects to
 
 | Item | Detail |
-|---|---|
-| MCP server | `https://soxoa.com/mcp` (the only endpoint this plugin contacts) |
-| Transport | Streamable HTTP |
-| Authentication | None. No account, API key, or OAuth. |
-| Data sent | Only the tool arguments Claude builds from what you type: workflow names, weekly hours, low/medium/high ratings, system counts, headcount, hourly labor cost, and optional reclaimable share, working weeks, and implementation cost. For a pilot plan: the workflow's trigger, inputs, desired output, source and destination system names, current steps, review owner, risk level, a sensitive-data yes/no, success checks, and optional constraints. |
-| Data not sent | No files, emails, passwords, or system access. The skills tell Claude not to put customer names, account numbers, or secrets into workflow names. |
-
-The server calculates from the inputs in each request. According to the [MCP guide](https://soxoa.com/mcp-guide), it does not access a customer workspace, fetch external data, start a job, send a message, implement an automation, or persist business inputs. As with any website, the hosting provider processes ordinary request information such as IP address and request time (see the [privacy policy](https://soxoa.com/privacy)). The plugin runs no code on your computer and sends data nowhere else.
+| --- | --- |
+| Server | `https://soxoa.com/mcp`, the only address this plugin contacts |
+| Sign-in | Not needed for four of the five tools. Saving or testing a workspace rule needs you to sign in to Soxoa when Claude asks. You sign in on Soxoa's own page, never in the chat |
+| Data sent | Only what Claude builds from what you type: a public homepage address, one sentence about work that stalls, optional people, weekly hours and hourly cost, a decision title, your four choices, one or two redacted excerpts, and one redacted scenario to test |
+| Data returned | Three ranked bottlenecks with fixes and limits, four judgment calls, a draft rule with conflicts and edge cases, a draft procedure, a participant link and a private report link for a team check, a comparison of answers by role, and the result of saving or testing a rule |
+| Data kept by Soxoa | A team check is kept for 30 days with its four cases, any owner choices, the workload assumptions and the answers people submit. One approved rule is kept in your workspace after you sign in and confirm it. The stress test does not keep your excerpts |
+| Public pages read | When you give a homepage, Soxoa may read that public page. It reads nothing behind a sign-in |
+| Charges | None. No tool here takes payment or spends credits |
 
 ## Tools
 
-| Tool | What it does | Access |
-|---|---|---|
-| `estimate_automation_roi` | From people, weekly hours per person, and loaded hourly cost, returns illustrative weekly and annual hours reclaimed, annual capacity value, and payback months when you supply an implementation cost. Defaults to 60% reclaimable share and 48 working weeks when you give none. | Read-only |
-| `prioritize_automation_workflows` | Ranks 1 to 12 workflows by hours, predictability, judgment required, error cost, data sensitivity, and systems touched. Returns a score, an automate, assist, or discovery recommendation, a human-review flag, a suggested first workflow, and guardrails. | Read-only |
-| `build_workflow_pilot` | From one workflow's current steps, trigger, inputs, desired output, source and destination systems, review owner, risk level, sensitive-data flag, and success checks, returns proposed steps, tools, a drafting prompt, review gates, acceptance checks, a rollout, and a Markdown plan. It does not connect accounts, store the plan, send messages, or run the workflow. | Read-only |
-
-All three tools are deterministic and idempotent: the same inputs always return the same result.
+| Tool | What it does | Sign-in | Read-only or write |
+| --- | --- | --- | --- |
+| `xray_company_bottlenecks` | Ranks three likely bottlenecks from a public homepage or one sentence, with adjustable capacity assumptions, practical fixes and limits on what should stay with a person | Not needed | Read-only |
+| `stress_test_decision_rules` | Returns four judgment calls for a decision. Given your four answers or one or two redacted excerpts, returns a draft escalation policy, conflicts, edge cases and project instructions | Not needed | Read-only |
+| `create_team_drift_check` | Creates a 30-day team check with four scenarios, an optional owner baseline, a participant link and a private report. It invites nobody | Not needed | Write, creates a stored check |
+| `get_team_drift_matrix` | Reads an existing check by its private session ID, compares owner and role answers, estimates rework from your assumptions and suggests rule edits | Not needed | Read-only |
+| `check_company_rule` | Saves one approved rule in your connected workspace, replaces the saved rule only with a separate confirmation, or tests a redacted scenario against it | Needed | Write when saving or replacing, read-only when testing |
 
 ## Skills
 
-| Skill | Triggers when you |
-|---|---|
-| `process-discovery-interview` | want help figuring out what to automate and do not have clean numbers yet |
-| `workflow-backlog-triage` | have a list of manual processes and ask which to automate first |
-| `automation-roi-estimate` | ask what automating one task is worth, how many hours it frees up, or the payback on a quote |
-| `automation-business-case` | need a one-page memo for an owner, manager, or partner, optionally with your own best and worst case values |
-| `draft-workflow-pilot` | want a concrete pilot plan for one workflow drafted with `build_workflow_pilot`, after confirming its eleven facts with you |
-| `pilot-scoping-checklist` | have picked a first workflow and want a safe, reversible pilot plan (optionally drafted with `build_workflow_pilot`) |
+| Skill | Use it when you | Tools |
+| --- | --- | --- |
+| `process-discovery-interview` | want to find what stalls without you and have no list yet | `xray_company_bottlenecks` |
+| `workflow-backlog-triage` | have a list of stuck tasks and want to know where to start | `xray_company_bottlenecks` |
+| `automation-roi-estimate` | want an illustrative capacity estimate from your own people, hours and hourly cost | `xray_company_bottlenecks` |
+| `decision-stress-test` | want one decision or written rule tested against four cases, with a draft procedure | `stress_test_decision_rules` |
+| `team-decision-check` | want teammates to answer the same cases, or want to read their answers by role | `create_team_drift_check`, `get_team_drift_matrix` |
+| `save-company-rule` | want one approved rule kept in your workspace, replaced, or tested against a case | `check_company_rule` |
+| `automation-business-case` | need a one-page memo for a partner or manager, written by Claude from the results | `xray_company_bottlenecks`, `stress_test_decision_rules` |
+| `draft-workflow-pilot` | want a step-by-step trial plan for one rule, written by Claude from a stress test | `stress_test_decision_rules` |
+| `pilot-scoping-checklist` | want a readiness check before handing a decision to the team | `xray_company_bottlenecks` |
 
-## Setup
+The memo, the trial plan and the readiness check are written by Claude. Soxoa has no tool that returns them, and each skill says so in its output.
 
-Add Soxoa Automation Planning from the Claude plugin directory. The connector is added automatically and needs no sign-in. Claude Code marketplace and connector-only setup are in the repository README.
+## Signing in
 
-After connecting, Claude should list the three tools above.
+You can use the x-ray, the stress test and the team check without an account. Claude does not ask you to sign in for them.
+
+Sign-in is needed only when you ask to save a rule to your Soxoa workspace, replace the saved rule, or test a case against it. At that point Claude shows a Soxoa sign-in step, and you approve the connection on Soxoa's page. The plugin holds no private details of yours, and Claude never asks you to type sign-in details into the chat.
 
 ## Example prompts
 
-- "Interview me about our office admin work and figure out what we could automate."
-- "Here are six manual processes with hours per week. Which should we automate first?"
-- "Three coordinators each spend 8 hours a week on scheduling at $38 an hour loaded. What could automating it be worth?"
-- "Write a one-page business case for automating invoice entry. The quote is $12,000. Also show it if only 40% is automatable."
-- "We picked maintenance request intake. Scope a pilot we can roll back."
-
-### Test prompts with expected outcomes (synthetic data)
-
-1. "Three coordinators each spend 8 hours a week on scheduling at $38 an hour loaded. What could automating it be worth?"
-   Expected: one `estimate_automation_roi` call with `people` 3, `weeklyHoursPerPerson` 8, `loadedHourlyCost` 38 and no optional fields; illustrative hours and capacity value using the 60% and 48-week defaults, stated as assumptions, and no payback because no cost was given.
-2. "Rank these: invoice entry, 10 h/week, high predictability, low judgment, medium error cost, medium sensitivity, 2 systems; contract review, 6 h/week, low predictability, high judgment, high error cost, high sensitivity, 3 systems."
-   Expected: one `prioritize_automation_workflows` call with two workflows; a score, recommendation, and human-review flag for each, a recommended first workflow, and guardrails.
-3. "Draft a pilot plan for maintenance request intake using the synthetic fixture."
-   Expected: one `build_workflow_pilot` call with the exact arguments in [`skills/pilot-scoping-checklist/references/build-workflow-pilot-fixture.md`](skills/pilot-scoping-checklist/references/build-workflow-pilot-fixture.md); proposed steps, review gates, acceptance checks, rollout, and a Markdown plan. Nothing is connected, stored, sent, or run.
+1. "Review my website for work that might stall if I took two weeks off."
+   Uses `xray_company_bottlenecks` with your homepage. You get three ranked bottlenecks, a first fix and a human limit for each, and capacity assumptions you can change. No account is asked for.
+2. "Every change order lands on my desk. Stress-test the unwritten rules my team uses for approvals."
+   Uses `stress_test_decision_rules` twice: once to get four cases, then again with your four choices, asked one at a time. You get a draft rule, open conflicts, edge cases and a draft procedure to copy. Nothing is saved.
+3. "Build a short leadership exercise to see where my team makes a different call than I do."
+   Claude explains what a team check stores and who can open its links, and asks first. After your yes it uses `create_team_drift_check` and gives you an invitation with the participant link, and separately your private report link and session ID. Nothing is sent to anyone.
+4. "Show the decision matrix for the check we created. Which case did Ops answer differently?"
+   Uses `get_team_drift_matrix` with your private session ID. You get a case-by-case comparison by role, an illustrative rework estimate with its assumptions, and suggested rule edits.
+5. "Save this rule to my workspace, then test a 12 percent discount with verified margin."
+   Claude shows the exact rule text and waits for your yes, then asks you to sign in. It uses `check_company_rule` to save, and again to test the case. You see the saved rule and where the case would be routed. No discount is issued and nothing is sent.
 
 ## Limits and boundaries
 
-- Results are illustrative planning estimates. They are not guaranteed savings, implementation quotes, forecasts, or financial, legal, or other professional advice, and they do not replace process discovery.
-- The tools only calculate from what you provide. They do not inspect your systems, staff, or data, and they do not build or run any automation.
-- Required inputs that are missing are asked for, never invented. Optional reclaimable share and working weeks are left to the server defaults (60% and 48) unless you give your own values, which are kept exactly.
-- Value inputs must fall within the tool limits: 1 to 500 people, 0.5 to 60 hours per person per week, and 10 to 500 hourly cost in your currency. Triage takes 1 to 12 workflows per request. A pilot plan takes one workflow with 1 to 8 current steps, 1 to 6 success checks, and up to 6 constraints.
-- A pilot plan is a draft for people to review. The drafting prompt and tool suggestions it returns are not run by the plugin.
-- Sensitivity scenarios are run only with alternate values you supply.
-- Regulated, safety-critical, financial, medical, or legal judgment is never planned for full automation.
-- Do not enter passwords or sensitive business data. The tools need only names, numbers, and ratings.
+- Results are hypotheses and illustrative estimates. They are not measured losses, savings, forecasts, quotes or professional advice.
+- The x-ray reads at most a public homepage and the sentence you give. It has no access to your records, staff or systems.
+- Claude never infers your choices in the four cases. It asks.
+- Creating a team check needs your yes each time, because it stores a session and returns links other people can open.
+- The invitation and the private report are always kept apart. Anyone with the full participant link can answer. Anyone with the full report link can read the answers and manage the report. Answers are grouped by role and may be recognizable in a small team.
+- The plugin never invites, emails or messages anyone. You send the invitation yourself.
+- Saving a rule needs your yes to the exact rule text. Replacing a saved rule needs a second, separate yes. The workspace holds one rule.
+- Testing a case against a saved rule decides nothing and changes nothing outside Soxoa.
+- A report can be read only with the private session ID from your own check. Claude will not look for other people's reports.
+- Leave names, customer details and private details out of sentences, excerpts and scenarios. Claude removes them before sending and tells you.
 
-## Soxoa builds MCP servers too
+## Troubleshooting
 
-These tools are a small example of Soxoa's own work. If you want your own SaaS product usable by AI assistants (a production MCP server with OAuth sign-in and directory listings), see https://soxoa.com/agent-ready. The skills never pitch this; Claude mentions it only if you ask.
+- **Claude says the Soxoa tools are not available.** Connect the Soxoa connector in your Claude client, then ask again.
+- **Saving a rule asks you to sign in.** That is expected. It is the only step that needs an account. The other tools keep working without one.
+- **The team comparison cannot find your check.** Give Claude the private session ID from when the check was created, not the participant link. Checks last 30 days.
+- **A number is refused.** People must be from 1 to 150, weekly hours per person from half an hour to 60, and hourly cost from 10 to 500 USD. Give a corrected value and Claude will run it again.
 
 ## Privacy, terms, support
 
 - Privacy: https://soxoa.com/privacy
 - Terms: https://soxoa.com/terms
-- Support: https://soxoa.com/support or hello@soxoa.com
-- Tool guide: https://soxoa.com/mcp-guide
+- Support: https://soxoa.com/support
+- Guide: https://soxoa.com/mcp-guide
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See the LICENSE file in this folder.

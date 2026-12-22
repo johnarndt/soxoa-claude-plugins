@@ -11,6 +11,7 @@ This skill calls `get_connected_purchase` and tells the user, in one or two line
 
 - The user wants to see their completed reviews: use `find-recoverable-reviews`.
 - The user wants a specific review explained: use `explain-review-summary`.
+- The user describes something odd they noticed in a document and has no review to read: use `explain-document-anomaly`.
 - The user wants to buy reviews, upload a document or run a new review. None of that is possible through the connection. Point them to the Ocolta workspace, in the browser where they bought their reviews.
 
 ## If the Ocolta tools are not available
@@ -23,13 +24,13 @@ Do not guess a review count or a purchase label. Without the tool you can only e
 
 ## Inputs to gather
 
-None. `get_connected_purchase` takes no arguments; call it with `{}`. Do not pass any field, not even a purchase name: the server rejects arguments with "This tool takes no arguments."
+None. `get_connected_purchase` takes no arguments; call it with none. Do not pass any field, not even a purchase name: the server rejects arguments with "This tool takes no arguments."
 
 The purchase was fixed when the user approved the connection. To read a different purchase, the user must disconnect and reconnect, choosing the other purchase on Ocolta's consent page.
 
 ## Workflow
 
-1. Call `get_connected_purchase` with `{}`.
+1. Call `get_connected_purchase` with no arguments.
 2. If it succeeds, read the fields below and answer with the template.
 3. If the call fails with an authorization error (the client asks to sign in again, or reports HTTP 401): the connection expired (connections last up to 30 days), was revoked, or the purchase is no longer active (for example after a refund). Ask the user to reconnect Ocolta and approve it in their purchasing browser. Do not retry in a loop.
 4. If the result says "Connection request limit reached. Try again in a minute.", wait and try once more only if the user asks.
@@ -39,7 +40,7 @@ The purchase was fixed when the user approved the connection. To read a differen
 | Field | Meaning |
 | --- | --- |
 | `label` | "Ocolta existing review purchase" for a normal purchase, or "Ocolta synthetic reviewer fixture" for the app-review test purchase. |
-| `synthetic` | `true` only for the reviewer fixture. Its reviews are labeled test data, not customer documents. |
+| `synthetic` | True only for the reviewer fixture. Its reviews are labeled test data, not customer documents. |
 | `availableReviews` | Unused Deep Reviews left on this purchase. Completed reviews are not counted here. |
 | `access` | Always "Categorical summaries from recoverable completed reviews". It describes what the connection can read. |
 
@@ -48,8 +49,8 @@ No payment details, receipt, email or account identifier is returned. If the use
 ## Output template
 
 ```
-Connected: <label><" (synthetic test data)" if synthetic>
-Unused Deep Reviews: <availableReviews>
+Connected: <purchase label> <"(synthetic test data)" when the purchase is synthetic>
+Unused Deep Reviews: <number of unused reviews>
 Claude can read categorical summaries from completed reviews that are still within 24 hours of completion. New reviews and purchases happen in the Ocolta workspace.
 ```
 
@@ -65,8 +66,8 @@ If `availableReviews` is 0, say so plainly. It does not mean the connection is b
 
 User: "Is Ocolta connected? How many reviews do I have?"
 
-1. Call `get_connected_purchase` with `{}`.
-2. Result: `{ "label": "Ocolta existing review purchase", "synthetic": false, "availableReviews": 3, "access": "Categorical summaries from recoverable completed reviews" }`.
+1. Call `get_connected_purchase` with no arguments.
+2. Result: the label is "Ocolta existing review purchase", `synthetic` is false, `availableReviews` is 3, and `access` reads "Categorical summaries from recoverable completed reviews".
 3. Reply:
 
 ```

@@ -1,6 +1,6 @@
 ---
 name: prioritize-tracked-accounts
-description: Use when the user wants to know which companies on their Intakra list to target, for example "who should I target from my list?", "are any of these companies showing buying signals?", "rank my accounts", "is acme.com on my list?", or "what do we know about acme.com?". Ranks tracked accounts by their best open lead from saved records. Needs a connected Intakra workspace. For accounts the user describes by pasting evidence, use account-list-triage instead.
+description: Use when the user wants to know which companies on their Intakra list to target, for example "who should I target from my list?", "are any of these companies showing buying signals?", "rank my accounts", "is acme.com on my list?", or "what do we know about acme.com?". Ranks tracked accounts by their best open lead from saved records. Needs a connected Intakra workspace. For accounts the user describes by pasting evidence, use account-list-triage instead. For one to three domains compared against an offering without a workspace, use compare-target-accounts instead.
 ---
 
 # Prioritize tracked accounts

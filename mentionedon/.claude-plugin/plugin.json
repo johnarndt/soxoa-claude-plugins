@@ -1,8 +1,8 @@
 {
   "name": "mentionedon",
   "displayName": "MentionedOn",
-  "version": "1.1.1",
-  "description": "See how AI assistants talk about your business: saved visibility checks, share of voice, before/after results, drafted articles, AI-referred visits and reviewed website fixes for MentionedOn customers, plus free readiness scoring and answer summaries for anyone.",
+  "version": "1.2.0",
+  "description": "Check how ready a business website is to be cited by AI assistants: audit the public page, compare two competitors, draft schema markup and FAQs from facts the owner confirms, then recheck the page, all without an account. Sign in to read saved AI answers, share of voice, results, drafted articles and saved website fixes.",
   "author": {
     "name": "Soxoa LLC",
     "email": "hello@mentioned-on.com",

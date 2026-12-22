@@ -24,6 +24,7 @@ Shared reference for every Postedly sending skill. Load it when a tool call fail
 3. Give the user the `url`. On that private Postedly page they review the exact proof or card, recipient, total and terms, verify their receipt email if needed, approve, and then pay on hosted Stripe Checkout.
 4. You cannot approve or pay for the user. Payment details never go in chat. OAuth consent and tool approval in Claude are not order approval.
 5. Keep the review link private: do not post it anywhere public.
+6. When the user says they paid, call `postedly_checkout_status` with the same `quoteId`. It returns the recorded outcome of checkout, with the order ID and the payment and fulfillment states when they exist. It is read-only.
 
 ## Address problems (letter, certified, postcard)
 
@@ -47,7 +48,7 @@ Tool failures come back with `isError` true and `structuredContent.error.{code, 
 | `SERVICE_UNAVAILABLE` or `available` false | Report it. Do not quote or check out that channel. |
 | A failed `postedly_services` call | Availability is unknown, not false. Retry once; if it fails again, say availability is unconfirmed. |
 | `INVALID_INPUT` or a layout or page error | Relay the message and fix the input or file with the user. |
-| `INTERNAL_ERROR`, timeout or any uncertain result after checkout | Do not repeat a send or payment. Call `postedly_orders` or `postedly_order_status` first and report what exists. |
+| `INTERNAL_ERROR`, timeout or any uncertain result after checkout | Do not repeat a send or payment. Call `postedly_checkout_status` with the quote ID, or `postedly_orders` or `postedly_order_status`, first and report what exists. |
 
 A tool failure is never permission to silently change the document, card, text, address or service.
 

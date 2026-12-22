@@ -1,94 +1,103 @@
 # Signal checklist
 
-How to observe each of the ten `signal` values and choose a `status`. Every `present`, `partial`, or `missing` status needs a short `evidence` note (3 to 500 characters) that says where you looked and what you saw. If you did not look, the status is `unknown`.
+How to observe each of the ten values of `signal` for `analyze_discovery_readiness`, and how to choose a `status`. Every present, partial or missing status needs a short `evidence` note, 3 to 500 characters, saying where you looked and what you saw. If you did not look, the status is unknown.
 
-Good evidence notes are specific and checkable:
-- Good: "Home page H1 says 'Rivera Roofing'; title tag says 'Home'; footer says 'Rivera Roofing LLC'."
-- Weak: "Branding looks fine." (not checkable)
-- Not allowed: anything you did not observe or the user did not tell you.
+Good evidence notes are specific and checkable.
 
-When the user told you a fact you could not see yourself, say so in the evidence, for example "Per owner: Google Business Profile claimed, same phone as site."
+- Good: "Home page main heading says Rivera Roofing; the page title says Home; the footer says Rivera Roofing LLC."
+- Weak: "Branding looks fine." It cannot be checked.
+- Not allowed: anything you did not observe and the user did not tell you.
 
----
+When the user told you a fact you could not see yourself, say so in the note, for example "Per owner: business profile claimed, same phone as the site."
 
-## business_identity: Canonical business identity (weight 12)
+The weights below are the ones the tool reported when this checklist was written. The tool's own result always wins.
 
-Look at: the title tag, the main heading, visible name in header and footer, the name in any JSON-LD, the name on profiles the user controls.
-- present: one name used consistently across those places.
-- partial: name varies (LLC vs no LLC is minor; a different trading name or an old name is not), or the title tag is generic like "Home".
-- missing: no clear business name on the page (logo image only, no text).
+## `business_identity`: canonical business identity (weight 12)
 
-## service_location: Service and location specificity (weight 14)
+Look at the page title, the main heading, the name in the header and footer, the name in any structured data, and the name on profiles the user controls.
 
-Look at: the home page, service pages, service-area or location pages.
-- present: the page says in plain text what the business does and where (city, region, or "online, US only").
-- partial: services named but no place, place named only in the footer or address, or only some of the service area is named.
-- missing: neither the services nor the place can be read from the page.
+- Present: one name used consistently across those places.
+- Partial: the name varies in a way that matters (an old or different trading name), or the page title is generic.
+- Missing: no clear business name in text, for example a logo image only.
 
-## page_description: Descriptive page copy (weight 10)
+## `service_location`: service and location specificity (weight 14)
 
-Look at: the first screen of text on the home page and the about page.
-- present: a self-contained factual description (who, what, for whom, where, what makes it different) that makes sense without the images.
-- partial: some facts, mostly slogans or stock phrases.
-- missing: slogans or images only.
+Look at the home page, service pages and any service-area or location pages.
 
-## contact_details: Accessible contact details (weight 8)
+- Present: the page says in plain text what the business does and where.
+- Partial: services named but no place, a place named only in the footer, or only part of the area named.
+- Missing: neither the services nor the place can be read from the page.
 
-Look at: header, footer, contact page.
-- present: phone, email or form, and address or service area as real text, and they match what the user says their profiles show.
-- partial: contact details only inside an image, only behind a form, or different from profiles.
-- missing: no way to contact the business on the page.
+## `page_description`: descriptive page copy (weight 10)
 
-## structured_data: Structured business data (weight 14)
+Look at the first screen of text on the home page and the about page.
 
-Look at: `<script type="application/ld+json">` blocks in the page source, or a structured-data test result the user pastes.
-- present: Organization or LocalBusiness (or a more specific subtype) with name, URL, and contact or address facts that match the visible page.
-- partial: JSON-LD exists but is the wrong type, is missing core facts, or disagrees with visible content.
-- missing: no JSON-LD in the source.
-- unknown: you only saw rendered text, or the site may inject JSON-LD with JavaScript and you could not see the rendered DOM. Say which in the evidence.
+- Present: a self-contained factual description (who, what, for whom, where) that makes sense without the images.
+- Partial: some facts, mostly slogans.
+- Missing: slogans or images only.
 
-## corroborating_profiles: Corroborating authoritative profiles (weight 10)
+## `contact_details`: accessible contact details (weight 8)
 
-Look at: profiles the user controls or that are authoritative for their category (for example a Google Business Profile, Bing Places, Apple Business Connect, Yelp, BBB, a state license lookup, industry associations, LinkedIn for B2B). Ask the user which ones they have. Do not search the web for them unless the user asks you to.
-- present: at least a few authoritative profiles exist and their name, phone, address, and services agree with the site.
-- partial: profiles exist but facts conflict (old phone, old address, different name).
-- missing: the user confirms there are none.
+Look at the header, the footer and the contact page.
 
-## crawlability: Crawlability and indexability (weight 12)
+- Present: phone, email or form, and an address or service area as real text, matching what the user says their profiles show.
+- Partial: contact details only inside an image, only behind a form, or different from the profiles.
+- Missing: no way to contact the business on the page.
 
-Look at: `/robots.txt`, any `noindex` meta tag or header the user can show, the canonical tag, whether page text is present without JavaScript.
-- present: page returns normally, not blocked for crawlers in robots.txt, no `noindex`, main text present in the HTML.
-- partial: some AI or search crawlers blocked by name, key pages behind JavaScript only, or canonical pointing elsewhere.
-- missing: site-wide `Disallow: /`, `noindex` on key pages, or content not available without login.
-- Note: blocking specific AI crawlers can be a deliberate business choice. Record it, do not judge it.
+## `structured_data`: structured business data (weight 14)
 
-## buyer_faq: Buyer-question coverage (weight 8)
+Look at the structured data blocks in the page source, or a structured data test result the user pastes.
 
-Look at: FAQ page or sections, service pages.
-- present: direct answers to real buyer questions (cost range, timing, coverage area, licensing, warranty, what to expect), specific to this business.
-- partial: a few generic answers, or answers hidden in accordions you could not open.
-- missing: no Q&A content.
+- Present: an organization or local business type, or a more specific one, with a name, address of the site, and contact or location facts that match the visible page.
+- Partial: structured data exists but is the wrong type, lacks core facts or disagrees with the visible page.
+- Missing: none in the page source.
+- Unknown: you only saw the rendered text, or the site may add structured data after the page loads and you could not see that. Say which in the note.
 
-## first_party_evidence: First-party evidence (weight 8)
+## `corroborating_profiles`: corroborating authoritative profiles (weight 10)
 
-Look at: qualifications, license numbers, insurance, policies, methods, dated case studies or project write-ups, named team members.
-- present: material claims ("licensed", "20 years", "award-winning") are backed by checkable details on the site.
-- partial: some claims backed, others unsupported.
-- missing: claims with no support, or no claims at all.
+Look at profiles the user controls or that are authoritative for their category, such as map listings, review sites, a licensing board lookup or trade associations. Ask the user which they have. Do not go looking for them unless the user asks.
 
-## machine_summary: Machine-readable summary (weight 4)
+- Present: several authoritative profiles exist and their name, phone, address and services agree with the site.
+- Partial: profiles exist but facts conflict.
+- Missing: the user confirms there are none.
 
-Look at: `/llms.txt`, a plain summary or "at a glance" page, a current facts page with services, area, hours, and pricing approach.
-- present: a concise, current summary exists and agrees with the site.
-- partial: exists but is outdated or thin.
-- missing: none found at `/llms.txt` and no equivalent page.
+## `crawlability`: crawlability and indexability (weight 12)
+
+Look at the robots rules, any no-index instruction the user can show, the canonical address, and whether the page text is present without running page code.
+
+- Present: the page answers normally, is not blocked for crawlers, carries no no-index instruction, and its main text is in the HTML.
+- Partial: some crawlers blocked by name, key pages built only in the browser, or a canonical address pointing elsewhere.
+- Missing: the whole site blocked, key pages marked no-index, or content only behind a sign-in.
+- Blocking particular AI crawlers can be a deliberate business choice. Record it and do not judge it.
+
+## `buyer_faq`: buyer-question coverage (weight 8)
+
+Look at FAQ pages or sections and service pages.
+
+- Present: direct answers to real buyer questions (cost, timing, area, licensing, warranty), specific to this business.
+- Partial: a few generic answers, or answers you could not open.
+- Missing: no question and answer content.
+
+## `first_party_evidence`: first-party evidence (weight 8)
+
+Look at qualifications, license numbers, insurance, policies, dated case studies and named team members.
+
+- Present: material claims are backed by checkable details on the site.
+- Partial: some claims backed, others not.
+- Missing: claims with no support, or no claims at all.
+
+## `machine_summary`: machine-readable summary (weight 4)
+
+Look for a short plain-text summary for machines at the root of the site, or a simple facts page with services, area, hours and how pricing works.
+
+- Present: a concise, current summary exists and agrees with the site.
+- Partial: it exists but is thin or out of date.
+- Missing: none found.
 - This carries the smallest weight. Do not oversell it.
-
----
 
 ## Common mistakes
 
-- Marking a signal `missing` because you did not check it. Use `unknown`.
-- Copying marketing copy into `evidence`. Describe what you saw instead.
-- Sending the same signal twice (the server rejects duplicates). Combine notes into one item.
-- Writing evidence over 500 characters. Trim to the deciding facts.
+- Marking a signal missing because you did not check it. Use unknown.
+- Copying marketing copy into the note. Describe what you saw.
+- Sending the same signal twice. The server refuses duplicates, so combine the notes.
+- Writing a note over 500 characters. Trim to the deciding facts.
