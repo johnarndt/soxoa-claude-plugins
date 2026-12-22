@@ -1,6 +1,6 @@
 ---
 name: account-changes
-description: Use when the user asks what changed at the companies they track in Intakra, for example "anything happening on my list?", "what changed at these companies this week?", "new findings since Monday?", or "any news on acme.com and globex.com?". Reads findings Intakra recorded since a date. Needs a connected Intakra workspace.
+description: Use when the user asks what changed at the companies they track in Intakra, for example "anything happening on my list?", "what changed at these companies this week?", "new findings since Monday?", or "any news on Acme and Globex?". Reads findings Intakra recorded since a date. Needs a connected Intakra workspace.
 ---
 
 # What changed on my account list

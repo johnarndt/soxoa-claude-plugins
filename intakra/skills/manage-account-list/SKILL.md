@@ -1,6 +1,6 @@
 ---
 name: manage-account-list
-description: Use when the user wants to change or grow the list of companies Intakra tracks, for example "add stripe.com and ramp.com to my Intakra list", "which companies am I tracking?", "which accounts did Intakra suggest?", or "find more companies like our best customers". Lists, adds and requests accounts. Needs a connected Intakra workspace.
+description: Use when the user wants to change or grow the list of companies Intakra tracks, for example "add Stripe and Ramp to my Intakra list", "which companies am I tracking?", "which accounts did Intakra suggest?", or "find more companies like our best customers". Lists, adds and requests accounts. Needs a connected Intakra workspace.
 ---
 
 # Manage the tracked account list

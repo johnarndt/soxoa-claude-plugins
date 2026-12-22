@@ -87,6 +87,6 @@ Check both sides before you approve. Payment happens on that page, not in this c
 User: "Make a postcard that says 'Happy 40th anniversary, Mom and Dad! Love, Sam' with this photo, and mail it to them at 88 Lake Rd, Madison WI 53703. I'm Sam Ortiz, 9 Elm St, Denver CO 80203."
 
 1. `postedly_services`: postcard available; requirements say 2 pages, landscape, 6 x 4 finished, 6.25 x 4.25 artwork, 0.125 bleed (example values; use what the call returns).
-2. Build `anniversary-postcard.pdf`: page 1 the photo full-bleed at 6.25 x 4.25 in, page 2 the message on the left half, the address area on the right left blank per the template. Render both pages and check them. Show the user and get an OK.
+2. Build the postcard PDF: page 1 the photo full-bleed at 6.25 x 4.25 in, page 2 the message on the left half, the address area on the right left blank per the template. Render both pages and check them. Show the user and get an OK.
 3. Upload with `service` `postcard`, quote with the recipient "Mom and Dad Ortiz" (ask the user for the exact name line they want) and the sender address.
 4. Present the total and the review link, and remind the user to check both sides.

@@ -108,6 +108,6 @@ The user writes: "Walk me through what still needs review on the Riverside works
 
 Find the project with `list_projects`, then call `get_review_queue`. It returns three lines and says lines need review. Show the first: "Duplex receptacle, 15A", 24 each, page 2, in the queue because it is pending review, with its link. The user says "I counted 26 on sheet E2, change it." Read back "Change it from 24 each to 26 each and record that you checked it on the drawing. Save it?" After the yes, call `update_takeoff_line` with the line id, `quantity` set to 26, `human_confirmed_source` set to true and a new key. Report the new status.
 
-The second line, "Gypsum board, interior walls", has no assembly. Call `search_assemblies` with the words gypsum board, the trade drywall and the line's unit. Show the priceable matches. The user picks one. Read it back, get a yes, and call `update_takeoff_line` with that assembly id.
+The second line, "Drywall sheets, interior walls", has no assembly. Call `search_assemblies` with the words drywall sheets, the trade drywall and the line's unit. Show the priceable matches. The user picks one. Read it back, get a yes, and call `update_takeoff_line` with that assembly id.
 
 The third line is flagged for a recount and the user has not looked at it. Give them its link and leave it pending. Say two lines are saved and one is waiting for their check.

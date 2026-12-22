@@ -1,7 +1,7 @@
 {
   "name": "portravo",
   "displayName": "Portravo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Scan a bid excerpt for scope gaps and draft RFIs, check trades and credits, then run plan takeoffs you approve, review and fix lines, price the estimate and export it.",
   "author": {
     "name": "Soxoa LLC",

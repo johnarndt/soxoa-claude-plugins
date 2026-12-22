@@ -85,7 +85,7 @@ Check every page, including the cover, before you approve. Payment happens on th
 User: "Fax the attached referral form to Dr. Lee's office at 512-555-0147. I'm Maria Santos in Austin, 78701."
 
 1. `postedly_services` with no arguments returns fax with `available` true.
-2. The PDF `referral-form.pdf` has 2 pages and is filled in. Upload with `service` `fax`, `filename` `referral-form.pdf`, `contentBase64` "<real base64>", `expectedSha256` "<real hash>". The result shows 2 pages and a matching hash.
+2. The referral form PDF has 2 pages and is filled in. Upload with `service` `fax`, `filename` set to the file name, `contentBase64` "<real base64>", `expectedSha256` "<real hash>". The result shows 2 pages and a matching hash.
 3. Quote:
 
 - `service`: `fax`

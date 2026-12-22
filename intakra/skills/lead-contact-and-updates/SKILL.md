@@ -1,6 +1,6 @@
 ---
 name: lead-contact-and-updates
-description: Use when the user asks about open leads in Intakra or one lead in particular, for example "which accounts have an open buying signal?", "which leads are closing soon?", "who should I reach about this lead, and why?", "who owns this at acme.com?", or "what changed on that lead?". Needs a connected Intakra workspace.
+description: Use when the user asks about open leads in Intakra or one lead in particular, for example "which accounts have an open buying signal?", "which leads are closing soon?", "who should I reach about this lead, and why?", "who owns this at Acme?", or "what changed on that lead?". Needs a connected Intakra workspace.
 ---
 
 # Open leads, who to reach, and what changed

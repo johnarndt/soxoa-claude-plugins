@@ -42,7 +42,7 @@ This plugin connects Claude to RegSentry's eight tools, none of which needs an a
 
 ## Signing in
 
-No sign-in is needed. Add RegSentry from the Claude plugin directory and the eight tools are ready. Claude will still ask you to say that you own a site or are authorized to test it before it inspects that site.
+No sign-in is needed. Claude will still ask you to say that you own a site or are authorized to test it before it inspects that site.
 
 ## Example prompts
 

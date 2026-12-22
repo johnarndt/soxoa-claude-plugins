@@ -10,7 +10,7 @@ Every field below comes from `get_review_summary`. Ocolta normalizes the stored 
 | `unable_to_determine` | "inconclusive" | The review could not reach a supported assessment of this document. This is a normal outcome, not a fault and not a warning sign. |
 | `refused` | "declined by the model" | The model declined to review the file for safety reasons. Nothing can be read from it about the document. |
 
-A completed, inconclusive or declined result each used one review credit, under Ocolta's terms. If the user asks about a refund or retry, point them to hello@ocolta.com with the Stripe receipt (never the document).
+A completed, inconclusive or declined result each used one review credit, under Ocolta's terms. If the user asks about a refund or retry, point them to Ocolta support by email with the Stripe receipt (never the document).
 
 ## `reviewPriority`
 

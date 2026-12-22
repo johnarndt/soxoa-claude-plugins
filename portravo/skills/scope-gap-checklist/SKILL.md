@@ -93,7 +93,7 @@ Leave out empty sections. Keep each RFI to one question.
 User: "Make me an RFI list for the Riverside workshop takeoff. I'm the GC."
 
 1. `get_takeoff` with the project id prj_7k2m9q returns status `review`, 1 file with 4 pages, and lines including:
-   - drywall "Gypsum board, interior walls", 2032 sq ft, confidence 40 percent, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
+   - drywall "Drywall sheets, interior walls", 2032 sq ft, confidence 40 percent, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
    - roofing "Asphalt shingles", 1450 sq ft, confidence 65 percent, notes "plan area, pitch and overhang not applied"
    - lines on pages 1 to 3, none on page 4
 2. `get_takeoff_status` reports these completion limitations: "Sheet A0 is a title block, skipped. No insulation or paint shown on wall types; not taken off."
@@ -104,11 +104,11 @@ Scope check: Riverside workshop  (18 lines, 1 plan file, 4 pages)
 Based only on Portravo's takeoff notes and confidence. Verify against the plans.
 
 Assumptions to confirm
-- Gypsum board, interior walls (2032 sq ft, page 2): "254 linear feet of wall, 8 feet high, ceiling height assumed". Confirm ceiling height.
+- Drywall sheets, interior walls (2032 sq ft, page 2): "254 linear feet of wall, 8 feet high, ceiling height assumed". Confirm ceiling height.
 - Asphalt shingles (1450 sq ft, page 3): "plan area, pitch and overhang not applied". Confirm pitch and overhang.
 
 Not mapped to an assembly
-- Gypsum board, interior walls
+- Drywall sheets, interior walls
 
 Scope Portravo did not take off
 - No insulation or paint shown on wall types, so none was taken off.
@@ -124,7 +124,7 @@ Draft RFIs
    Why it matters: drywall area is calculated from it.
 2. RFI: Roof pitch and overhang
    Reference: page 3
-   Question: Please confirm roof pitch and eave and rake overhang dimensions.
+   Question: Please confirm roof pitch and eave and gable-end overhang dimensions.
    Why it matters: roofing area was taken from plan area only.
 3. RFI: Wall insulation and finishes
    Reference: wall types

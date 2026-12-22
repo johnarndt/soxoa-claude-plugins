@@ -44,7 +44,7 @@ The purchase was fixed when the user approved the connection. To read a differen
 | `availableReviews` | Unused Deep Reviews left on this purchase. Completed reviews are not counted here. |
 | `access` | Always "Categorical summaries from recoverable completed reviews". It describes what the connection can read. |
 
-No payment details, receipt, email or account identifier is returned. If the user asks for those, say the connection does not expose them and that purchase support is at hello@ocolta.com (with the Stripe receipt, never the document).
+No payment details, receipt, email or account identifier is returned. If the user asks for those, say the connection does not expose them and that purchase support is Ocolta support, by email (with the Stripe receipt, never the document).
 
 ## Output template
 

@@ -1,6 +1,6 @@
 # Fit criteria patterns
 
-Each `criterion` string is at most 240 characters and is paired, per account, with `assessment` (`match`, `mismatch`, `unknown`) and `evidence` (1 to 600 characters). A set holds at most 8 criteria.
+Each `criterion` text is at most 240 characters and is paired, per account, with `assessment` (`match`, `mismatch`, `unknown`) and `evidence` (1 to 600 characters). A set holds at most 8 criteria.
 
 ## Good and weak criteria
 
@@ -11,7 +11,7 @@ Each `criterion` string is at most 240 characters and is paired, per account, wi
 | "Uses modern tools and is growing" | Two traits joined | Split into "Uses a cloud EHR" and a growth signal (growth is a signal, not a fit trait) |
 | "Has budget for software" | Budget is not observable fit and must not be asserted | Drop it. Budget is never a fit criterion |
 | "Decision maker is open to change" | About a person and intent | Drop it |
-| "Recently raised money" | Event, not a trait | Move to `signals` with `kind: funding` and a date |
+| "Recently raised money" | Event, not a trait | Move to `signals` as a signal of kind `funding` with a date |
 
 Rule of thumb: fit criteria are stable traits; signals are dated events. If it has a date, it is a signal.
 

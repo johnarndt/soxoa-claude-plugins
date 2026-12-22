@@ -11,7 +11,7 @@ Reads the leads in today's Intakra note. Each lead is a dated, linked reason to 
 
 1. Call `get_daily_brief` (no arguments). If no note went out yet today it returns what the next one would hold. An empty result on a quiet day is normal; say so plainly, do not pad it. Keep accounts still waiting for their first check apart from accounts that were checked with no eligible signals.
 2. For each lead, show the account, what was found with its date and source link, what it usually means for what the user sells (keep the tool's "usually" or "often" wording), who to reach and why, and the rough time frame.
-3. If the user asks who to contact for a lead, call `get_best_contact` with that lead's `opportunity_id` (`eop_...` or `rh_...`). Show the name, role, LinkedIn and work email only as returned. When nobody is named, give the LinkedIn search the tool returns. Follow the contact details rules below.
+3. If the user asks who to contact for a lead, call `get_best_contact` with that lead's `opportunity_id` (an id that begins with eop or rh and an underscore). Show the name, role, LinkedIn and work email only as returned. When nobody is named, give the LinkedIn search the tool returns. Follow the contact details rules below.
 4. If the user asks what changed on a lead, call `get_project_updates` with its `opportunity_id`.
 
 ## Contact details

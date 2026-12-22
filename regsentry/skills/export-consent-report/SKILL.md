@@ -64,4 +64,4 @@ This is a technical record of request attempts. It is not a compliance certifica
 
 ## Worked example
 
-After a runtime check of example.com earlier in the conversation, the user writes: "Export that as a report for my developer." Claude calls `export_consent_report` with that result as `snapshot` and shows the text. The Reject All phase was `control_not_found`, so Claude points out that the report lists it as not tested. The user asks for a file, Claude asks where to save it, and saves it there. Claude adds that the report is a technical record and offers a developer ticket with reproduction steps.
+After a runtime check of the Harbor Bikes shop site earlier in the conversation, the user writes: "Export that as a report for my developer." Claude calls `export_consent_report` with that result as `snapshot` and shows the text. The Reject All phase was `control_not_found`, so Claude points out that the report lists it as not tested. The user asks for a file, Claude asks where to save it, and saves it there. Claude adds that the report is a technical record and offers a developer ticket with reproduction steps.
