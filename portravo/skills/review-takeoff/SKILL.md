@@ -37,8 +37,8 @@ Optional focus the user may give: a trade ("just electrical"), a confidence cuto
 ## Workflow
 
 1. Resolve the project id (above).
-2. Call `get_takeoff` with `{ "project_id": "<id>" }`.
-3. Check `project.status` first:
+2. Call `get_takeoff` with the project id.
+3. Check the project status first:
    - `draft`: no takeoff yet. If `files` is empty, no plan is attached. Offer `start-plan-takeoff`.
    - `extracting`: the takeoff is running. Call `get_takeoff_status` for its progress, report what it shows, and offer to check again later. Do not summarize lines until it is done.
    - `failed`: the last run failed and its credit reservation was refunded. Point to `reviewUrl`. A new run needs a fresh `preflight_takeoff` quote and the user's fresh yes (`start-plan-takeoff`).
@@ -52,7 +52,7 @@ Top level fields from `get_takeoff`:
 
 - `project`: `id`, `name`, `address`, `status`, `metroCode`, `chargedAt` (when a credit was used, or null), `updatedAt`.
 - `lines`: each has `id`, `page`, `trade`, `category`, `description`, `qty`, `unit`, `confidence`, `status`, `assemblyId`, `notes`.
-- `files`: each plan file has `id`, `filename`, `sizeBytes`, `contentType`, `pageCount`.
+- `files`: one entry per plan file, with its id, name, size, type and page count.
 - `metro`: the pricing market (`code`, `name`, `state`, `costIndex`, `hasDirectPrices`) or null.
 - `reviewRequired`: true when at least one line is still `pending`. False only means no line is pending. It does not prove assemblies are mapped or prices are set.
 - `reviewUrl`: the project page in Portravo.
@@ -63,14 +63,13 @@ Line `status` values: `pending` (not yet reviewed), `confirmed`, `edited` (the e
 
 ```
 <project name> (<status>, <metro name or "no market set">)
-Plan: <filename> (<pageCount> pages)   Lines: <total> (<pending> pending, <confirmed+edited> reviewed, <rejected> rejected)
+Plan: <plan name> (<number of pages> pages)   Lines: <total> (<pending> pending, <confirmed or edited> reviewed, <rejected> rejected)
 
 By trade
-- <trade>: <n> lines. Biggest items: <description> <qty> <unit> (<confidence>%), ...
+- <trade>: <n> lines. Biggest items: <description>, <quantity with its unit> (<confidence>%), and so on
 
 Check first
-1. <description>: <qty> <unit>, <confidence>% confidence, page <page>. Why: <low confidence / note says assumed / no assembly mapped>.
-2. ...
+1. <description>: <quantity with its unit>, <confidence>% confidence, page <page>. Why: <low confidence, a note that says assumed, or no assembly mapped>.
 
 Before pricing
 - <pending count> lines still pending review
@@ -93,9 +92,9 @@ Keep it short. For a large takeoff, show at most 5 items per trade and at most 1
 
 User: "What still needs review on the Riverside workshop takeoff?"
 
-1. `list_projects` with `{}` returns a project `{ "id": "prj_7k2m9q", "name": "Riverside workshop", "status": "review", ... }`.
-2. `get_takeoff` with `{ "project_id": "prj_7k2m9q" }` returns 18 lines; 11 `pending`, 6 `confirmed`, 1 `edited`; `reviewRequired` is true. Among the pending lines:
-   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 0.4, notes "254 lin ft x 8 ft, ceiling height assumed", `assemblyId` null
+1. `list_projects` with no arguments returns a project named Riverside workshop, with the id prj_7k2m9q and the status `review`.
+2. `get_takeoff` with that project id returns 18 lines; 11 `pending`, 6 `confirmed`, 1 `edited`; `reviewRequired` is true. Among the pending lines:
+   - `drywall` "Gypsum board, interior walls" 2032 sq ft, confidence 0.4, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
    - `roofing` "Asphalt shingles" 1450 sq ft, confidence 0.65, notes "plan area, pitch and overhang not applied"
    - `electrical` "Duplex receptacle, 15A" 24 each, confidence 0.92
 3. Reply:
@@ -105,7 +104,7 @@ Riverside workshop (review, Sacramento, CA)
 Plan: workshop plans (4 pages)   Lines: 18 (11 pending, 7 reviewed, 0 rejected)
 
 Check first
-1. Gypsum board, interior walls: 2032 sq ft, 40% confidence. The note says the ceiling height was assumed (254 lin ft x 8 ft), and no assembly is mapped.
+1. Gypsum board, interior walls: 2032 sq ft, 40% confidence. The note says the ceiling height was assumed (254 linear feet of wall, 8 feet high), and no assembly is mapped.
 2. Asphalt shingles: 1450 sq ft, 65%. Plan area only; pitch and overhang were not applied.
 3. Duplex receptacle, 15A: 24 each, 92%. Likely from the schedule; a quick count check is enough.
 

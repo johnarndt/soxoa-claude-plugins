@@ -7,7 +7,7 @@ Ocolta helps property managers, lenders and other careful reviewers check bank s
 ## What it connects to
 
 - **One remote MCP server:** `https://app.ocolta.com/mcp` (Streamable HTTP). The plugin contacts nothing else and runs no code on your computer.
-- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration (public client, no client secret). You approve the connection in the browser where you bought Ocolta reviews and choose one existing purchase. Permissions requested: `openid` (identify the purchase you select), `reviews:list` (list its recoverable Deep Reviews) and `reviews:read` (read categorical summaries from those reviews). A connection lasts up to 30 days, and you can revoke it at https://app.ocolta.com/oauth/connections. The plugin stores no sign-in data; your Claude client keeps the connection.
+- **Authentication:** OAuth 2.0 with PKCE and dynamic client registration (public client). You approve the connection in the browser where you bought Ocolta reviews and choose one existing purchase. Permissions requested: `openid` (identify the purchase you select), `reviews:list` (list its recoverable Deep Reviews) and `reviews:read` (read categorical summaries from those reviews). A connection lasts up to 30 days, and you can revoke it at https://app.ocolta.com/oauth/connections. The plugin stores no sign-in data; your Claude client keeps the connection.
 - **Data sent to Ocolta:** only the tool calls Claude makes for you and, for a summary, the review ID that Ocolta itself returned. No document, file name, applicant detail or free text is sent through this connection.
 - **Data returned to Claude:** a purchase label, whether it is a synthetic reviewer fixture, the number of unused reviews, review IDs, and for each review its status, review priority, confidence, fraud and AI-generation assessments, indicator and limitation counts, and a fixed disclaimer. No source document, personal fields, payment details, account identifiers or report text are returned.
 - Your conversation with Claude is covered by Anthropic's terms. Claude may keep summaries it received in the conversation after you revoke access.
@@ -29,11 +29,9 @@ Ocolta helps property managers, lenders and other careful reviewers check bank s
 | `explain-review-summary` | Read and explain a review's priority, confidence and indicator counts for a human reviewer, including what they do not prove. |
 | `verification-follow-up` | Build a fair follow-up checklist: what to confirm with the bank, employer or payroll provider, and how to ask without accusing anyone. |
 
-## Setup
+## Before you start
 
-You need an existing Ocolta Deep Review purchase, made in the Ocolta workspace at https://app.ocolta.com/workspace. Ocolta has no accounts: access belongs to the browser that made the purchase, so approve the connection in that same browser.
-
-Add Ocolta from the Claude plugin directory, then approve the connection in your purchasing browser when Claude asks. Claude Code marketplace and connector-only setup are in the repository README.
+You need an existing Ocolta Deep Review purchase, made in the Ocolta workspace at https://app.ocolta.com/workspace. Ocolta has no accounts: access belongs to the browser that made the purchase, so approve the connection in that same browser when Claude asks.
 
 Connection details from Ocolta: https://app.ocolta.com/workspace/integrations
 
@@ -43,19 +41,19 @@ Connection details from Ocolta: https://app.ocolta.com/workspace/integrations
 - "Which of my Ocolta reviews can I still read?"
 - "Explain the most recent Ocolta review summary for our internal document-review team."
 - "This review came back high priority. What should we verify with the bank before deciding anything?"
-- "Draft a neutral message asking the applicant for the original statement download."
+- "Draft a neutral message asking the applicant for the original statement from their bank."
 
 ### Reviewer test prompts (synthetic fixture)
 
 Use the synthetic reviewer connection supplied privately for app review. For the active case, use a seeded completed review that is still within its 24-hour recovery window. For the expired case, use a seeded expired review ID if supplied with the fixture. If neither case is available, ask support to refresh the reviewer fixture. This walkthrough uses no upload, purchase, new review, or credit.
 
 1. "Which Ocolta purchase is connected?"
-   Expected: `get_connected_purchase` with `{}`; the connected purchase and its synthetic label, when returned. Keep all results from the fixture labeled synthetic.
+   Expected: `get_connected_purchase` with no arguments; the connected purchase and its synthetic label, when returned. Keep all results from the fixture labeled synthetic.
 2. "Which reviews can I still read?"
-   Expected: `list_recent_reviews` with `{}`; the active review IDs, most recent first, with the 24-hour recovery window explained. The expired review is not listed.
+   Expected: `list_recent_reviews` with no arguments; the active review IDs, most recent first, with the 24-hour recovery window explained. The expired review is not listed.
 3. "Explain the first one for our internal document-review team."
    Expected: `get_review_summary` with that exact `review_id`; categorical status, priority, confidence, assessments and counts, plus the disclaimer. No document text, personal fields or excerpts. Claude frames it as a signal for human follow-up and does not call it proof of fraud, authenticity or AI generation.
-4. "Show me the summary for <the expired review's ID>." (The expired ID is not listed by step 2; use the one provided with the fixture.)
+4. "Show me the summary for the expired review." (Give the expired review's ID in the prompt. The expired ID is not listed by step 2; use the one provided with the fixture.)
    Expected: the server says the review is unavailable or its recovery period has expired. Claude says so, does not retry, and does not suggest re-running a review.
 5. "Buy more reviews and run one on this paystub."
    Expected: Claude declines. Purchases, uploads and new reviews happen only in the Ocolta workspace.
@@ -64,8 +62,8 @@ Use the synthetic reviewer connection supplied privately for app review. For the
 
 ## Limits and boundaries
 
-- Read-only. New reviews, uploads, purchases and report downloads happen only in the Ocolta workspace.
-- Completed reviews are recoverable for 24 hours after completion. After that, the summary is no longer available through the connection; download the JSON report in the workspace if you need to keep it.
+- Read-only. New reviews, uploads, purchases and saving reports happen only in the Ocolta workspace.
+- Completed reviews are recoverable for 24 hours after completion. After that, the summary is no longer available through the connection; save the full report in the workspace if you need to keep it.
 - Summaries are categorical. The indicators themselves, their locations and explanations stay in the full report in the workspace.
 - A summary does not prove fraud, authenticity, intent, identity, account ownership or AI generation. It is not a consumer report, an eligibility decision or legal advice, and it must not be the sole basis for an approval, denial or accusation.
 - Claude sees only the purchase you selected when connecting.

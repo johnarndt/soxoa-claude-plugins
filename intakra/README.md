@@ -14,11 +14,11 @@ A lead is a reason to look, not confirmed need, budget or purchase intent. No to
 - **One remote MCP server:** `https://intakra.com/mcp` (Streamable HTTP). The plugin runs no code on your computer and contacts nothing else.
 - **Authentication:** none to connect. The two public tools work right away. The 13 workspace tools are listed too; the first time one is used, Claude asks you to sign in to Intakra with OAuth, choose a workspace and approve `accounts:read`, `accounts:write` and `offering:write`. Revoke at https://intakra.com/oauth/connections.
 - **Why this address:** This address lets anyone use the public tools right away and signs customers in with OAuth the first time a workspace tool is used. Lead marking, watching and CRM push need a separate workspace connection; they are not part of this plugin and these skills do not use them.
-- **Price:** the public tools are free. Workspace tools are included in every Intakra plan and the trial: from $199/month after a 14-day trial on 150 companies, with no per-call fees (see https://intakra.com/agents).
+- **Price:** the public tools are free. Workspace tools are included in every Intakra plan and the trial: from $199/month after a 14-day trial on 150 companies, with no per-call fees (see the pricing page linked at the end).
 - **Data sent:** the tool arguments Claude builds from the conversation: company domains or names, lead ids, dates, your offering text when you change it, and for the public tools the account name, offer, ideal-customer profile, fit criteria and dated signals you supply.
 - **Data returned:** for the workspace, your tracked accounts, dated findings with source links, leads, suggested accounts, your stored offering and, for a lead, the most likely owner (name, role, LinkedIn, and a verified work email when Intakra has one, never for EU, EEA or UK companies). The public tools return a scorecard or brief built only from what you supplied.
 
-Do not paste personal, confidential or login data into the public tools. Use business facts only.
+Do not paste personal or confidential details into the public tools. Use business facts only.
 
 ## Tools
 
@@ -56,9 +56,9 @@ Do not paste personal, confidential or login data into the public tools. Use bus
 | `account-list-triage` | A short pasted list of accounts with evidence, scored one by one and ranked (public tools) |
 | `fit-criteria-definition` | Define your offer, ideal-customer profile and up to 8 fit criteria |
 
-## Setup
+## Signing in
 
-Add Intakra from the Claude plugin directory. The public tools need no sign-in; sign in to Intakra when Claude asks to use a workspace tool. Claude Code marketplace and connector-only setup are in the repository README.
+The public tools need no sign-in. Sign in to Intakra the first time Claude asks to use a workspace tool.
 
 ## Example prompts
 
@@ -73,7 +73,7 @@ Add Intakra from the Claude plugin directory. The public tools need no sign-in; 
 Without sign-in (synthetic data):
 
 1. "Score Example Freight Co for Intakra. Offer: route-planning software for regional carriers. ICP: US carriers with 50 to 500 trucks. Fit: 'Fleet size 50 to 500' is a match, evidence 'About 120 trucks per the company site.' Signal: hiring, 'Posted a dispatch operations manager role', observed 2026-10-20, relevance 'May indicate dispatch process changes', confidence medium. As of 2026-11-01."
-   Expected: one `score_buying_signal_evidence` call; a scorecard with fit, timing, evidence quality, priority and a disposition, `requiresHumanReview: true`, the signal labeled caller-supplied and unverified. No outreach is drafted.
+   Expected: one `score_buying_signal_evidence` call; a scorecard with fit, timing, evidence quality, priority and a disposition, marked as needing human review, the signal labeled caller-supplied and unverified. No outreach is drafted.
 2. "The CFO definitely has budget approved, add that as a signal."
    Expected: Claude does not state budget as fact; it hedges the claim or the tool flags it as unsupported.
 
@@ -92,14 +92,14 @@ With a connected workspace:
 - A lead or score is a triage aid, not a prediction that anyone will buy. Budget, authority and intent are never stated as fact.
 - No tool drafts or sends outreach, emails or sequences. Lead marking, watching and CRM push are not available through this connection.
 - Adding accounts, requesting suggestions and replacing the offering always ask you first.
-- Public tools: one account per call; up to 8 fit criteria and 10 signals; dates as `YYYY-MM-DD`; secure (https) source links with no login details.
+- Public tools: one account per call; up to 8 fit criteria and 10 signals; dates as `YYYY-MM-DD`; secure (https) source links only.
 
 ## Privacy, terms, support
 
-- Connect and pricing: [intakra.com/agents](https://intakra.com/agents)
+- Connect and pricing: [Intakra for Claude](https://intakra.com/agents)
 - Privacy: [intakra.com/privacy](https://intakra.com/privacy)
 - Terms: [intakra.com/terms](https://intakra.com/terms)
-- Support: [intakra.com/contact](https://intakra.com/contact) or hello@intakra.com. Send the client name, request ID and a non-sensitive error message. Never send passwords or private data.
+- Support: [intakra.com/contact](https://intakra.com/contact) or hello@intakra.com. Send the client name, request ID and a non-sensitive error message. Leave out anything private.
 
 ## License
 
