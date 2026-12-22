@@ -35,28 +35,28 @@ If the user pastes takeoff lines or Portravo's scope notes, build the checklist 
 ## Workflow
 
 1. Resolve the project id (`list_projects`, paging with `nextOffset`, if the user gave a name).
-2. Call `get_takeoff` with `{ "project_id": "<id>" }`. If `project.status` is `draft`, `extracting`, or `failed`, there is nothing to check yet; say so. Otherwise call `get_takeoff_status` with the same `project_id` for any completion limitations.
+2. Call `get_takeoff` with the project id. If the project status is `draft`, `extracting`, or `failed`, there is nothing to check yet; say so. Otherwise call `get_takeoff_status` with the same `project_id` for any completion limitations.
 3. Collect evidence, ignoring lines whose status is `rejected`:
    - **Assumptions:** lines whose `notes` say a value was assumed, inferred, or not applied.
    - **Low confidence:** lines with `confidence` below 0.60 (or the user's cutoff).
-   - **Unmapped:** lines with `assemblyId` null.
+   - **Unmapped:** lines with no assembly mapped (`assemblyId` is empty).
    - **Scope notes:** completion limitations (if reported) about skipped sheets or scope left out because the plans did not show it.
    - **Trades with no lines:** only for trades the user says they bid. "No electrical lines" is a question, not a finding of missing work.
-   - **Coverage:** compare `files[].pageCount` with the `page` values that appear on lines; pages with no lines may be title, notes, or detail sheets, or may be unread.
+   - **Coverage:** compare each plan file's page count with the page numbers that appear on lines; pages with no lines may be title, notes, or detail sheets, or may be unread.
 4. Turn each item into a checklist entry and, where a document answer is needed, a draft RFI. Use `references/rfi-patterns.md` for wording.
 5. Present with the template below and end with `reviewUrl`.
 
 ## Output template
 
 ```
-Scope check: <project name>  (<lines> lines, <files> plan file(s), <pageCount> pages)
+Scope check: <project name>  (<number of lines> lines, <number of plan files> plan file(s), <number of pages> pages)
 Based only on Portravo's takeoff notes and confidence. Verify against the plans.
 
 Assumptions to confirm
-- [ ] <description> (<qty> <unit>, page <page>): <quoted note>. Confirm <the assumed value>.
+- [ ] <description> (<quantity with its unit>, page <page>): <quoted note>. Confirm <the assumed value>.
 
 Low confidence
-- [ ] <description> (<qty> <unit>, <confidence>%): <why, from notes>.
+- [ ] <description> (<quantity with its unit>, <confidence>%): <why, from notes>.
 
 Not mapped to an assembly (cannot be priced yet)
 - [ ] <description>
@@ -90,8 +90,8 @@ Leave out empty sections. Keep each RFI to one question.
 
 User: "Make me an RFI list for the Riverside workshop takeoff. I'm the GC."
 
-1. `get_takeoff` with `{ "project_id": "prj_7k2m9q" }` returns status `review`, 1 file with 4 pages, and lines including:
-   - drywall "Gypsum board, interior walls", 2032 sq ft, confidence 0.4, notes "254 lin ft x 8 ft, ceiling height assumed", `assemblyId` null
+1. `get_takeoff` with the project id prj_7k2m9q returns status `review`, 1 file with 4 pages, and lines including:
+   - drywall "Gypsum board, interior walls", 2032 sq ft, confidence 0.4, notes "254 linear feet of wall, 8 feet high, ceiling height assumed", no assembly mapped
    - roofing "Asphalt shingles", 1450 sq ft, confidence 0.65, notes "plan area, pitch and overhang not applied"
    - lines on pages 1 to 3, none on page 4
 2. `get_takeoff_status` reports these completion limitations: "Sheet A0 is a title block, skipped. No insulation or paint shown on wall types; not taken off."
@@ -102,7 +102,7 @@ Scope check: Riverside workshop  (18 lines, 1 plan file, 4 pages)
 Based only on Portravo's takeoff notes and confidence. Verify against the plans.
 
 Assumptions to confirm
-- [ ] Gypsum board, interior walls (2032 sq ft, page 2): "254 lin ft x 8 ft, ceiling height assumed". Confirm ceiling height.
+- [ ] Gypsum board, interior walls (2032 sq ft, page 2): "254 linear feet of wall, 8 feet high, ceiling height assumed". Confirm ceiling height.
 - [ ] Asphalt shingles (1450 sq ft, page 3): "plan area, pitch and overhang not applied". Confirm pitch and overhang.
 
 Not mapped to an assembly
